@@ -46,22 +46,26 @@ jobs:
       - name: Run complete test suite
         run: python -m pytest -q
       - name: Prepare validated data commit
-        id: prepare
         run: |
           python python/verify_data.py
-          git add -- data/processed/*.csv data/lookups/*.csv data/lookups/boundaries.topojson data/metadata/*.csv
+          git add -- data/processed/*.csv data/lookups/*.csv data/lookups/boundaries.topojson data/metadata/coverage.csv data/metadata/data_quality.csv
           if git diff --cached --quiet; then
             echo 'No reporting changes. Retained the published snapshot.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            git restore -- data/metadata/source_manifest.json
+            export DATA_CHANGED=false
+          else
+            git add -- data/metadata/source_manifest.json
+            export DATA_CHANGED=true
           fi
-          git add -- data/metadata/source_manifest.json
+          python python/verify_data.py
+          python python/record_refresh.py
+          git add -- data/metadata/refresh_history.csv
           git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Refresh UK property data (Actions run $GITHUB_RUN_ID)"
-          echo 'changed=true' >> "$GITHUB_OUTPUT"
+          git commit -m "Check UK property data (Actions run $GITHUB_RUN_ID)"
+          echo "Reporting data changed: $DATA_CHANGED" >> "$GITHUB_STEP_SUMMARY"
       - name: Publish validated files to main
-        if: steps.prepare.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

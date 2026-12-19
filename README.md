@@ -12,6 +12,8 @@ This fictional engagement explores how a change in investment priorities could a
 
 [Explore the data](01-property-market-intelligence/data/) · [Reproduce the refresh](01-property-market-intelligence/documentation/refresh.md)
 
+[Weekly data refresh and run history](01-property-market-intelligence/documentation/automation.md) · [Latest successful checks](01-property-market-intelligence/data/metadata/refresh_history.csv)
+
 **In development** · Source discovery and [Python environment setup](01-property-market-intelligence/documentation/python-setup.md) are complete. The [UK House Price Index](01-property-market-intelligence/documentation/hpi-collection.md) and [Bank Rate](01-property-market-intelligence/documentation/bank-rate-collection.md) collectors are available on demand.
 
 [Data sources, coverage checks and screening rules](01-property-market-intelligence/documentation/data-sources.md)

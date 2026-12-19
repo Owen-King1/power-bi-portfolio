@@ -12,7 +12,7 @@ if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
 git status --short
 ~~~
 
-The command downloads and builds locally. It never commits or pushes. Review updated coverage and failed checks before publishing. Run one process at a time. GitHub scheduling and semantic model refresh are separate steps.
+The command downloads and builds locally. It never commits or pushes. Review updated coverage and failed checks before publishing. Run one process at a time. The [weekly workflow](automation.md) handles GitHub publication. The Power BI service refresh is a separate step.
 
 ## Workflow
 

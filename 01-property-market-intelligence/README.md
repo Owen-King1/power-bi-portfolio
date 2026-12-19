@@ -2,6 +2,10 @@
 
 # UK Property Market Intelligence
 
+[![UK property data refresh](https://github.com/Owen-King1/power-bi-portfolio/actions/workflows/refresh-property-data.yml/badge.svg)](https://github.com/Owen-King1/power-bi-portfolio/actions/workflows/refresh-property-data.yml)
+
+[Weekly refresh guide](documentation/automation.md) · [Successful checks](data/metadata/refresh_history.csv)
+
 A residential investment committee needs a shortlist of up to five local markets each quarter. An analyst must be able to explain why each area qualified and how the shortlist changes when the committee prioritises affordability or price stability.
 
 **[Business requirements, scoring rules and acceptance tests](documentation/business-requirements.md)**
@@ -28,7 +32,7 @@ A residential investment committee needs a shortlist of up to five local markets
 
 The target is January 2000 onwards where reliable series exist. Discovery confirmed headline price coverage in the [UK House Price Index](https://www.gov.uk/government/publications/about-the-uk-house-price-index/quality-and-methodology). [Check coverage by measure](data/metadata/coverage.csv).
 
-The brief, data source register and [Python setup guide](documentation/python-setup.md) are available now. [Power BI input files](data/) and [refresh instructions](documentation/refresh.md) are available. The report and scheduled refresh are in development. No investment recommendations have been issued.
+The brief, data source register and [Python setup guide](documentation/python-setup.md) are available now. [Power BI input files](data/) and [refresh instructions](documentation/refresh.md) are available. [GitHub Actions](documentation/automation.md) checks the data weekly. The Power BI report is in development. No investment recommendations have been issued.
 
 [Data sources, coverage checks and screening rules](documentation/data-sources.md)
 

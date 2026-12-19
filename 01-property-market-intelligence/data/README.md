@@ -40,3 +40,7 @@ Source: Office for National Statistics licensed under the Open Government Licenc
 Contains OS data © Crown copyright and database right 2025. [Geographic terms](https://www.ons.gov.uk/methodology/geography/licences) · [Districts](https://www.arcgis.com/home/item.html?id=837dd9c41a7b458c974caf6e4ca56e7b) · [Regions](https://www.arcgis.com/home/item.html?id=1c17a07ff8fc44218883049f0afa3de1).
 
 Bank Rate data from the [Bank of England Database](https://www.bankofengland.co.uk/legal/). ONS sources include D7BT, ASHE Table 8 and PIPR. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The transformations and screening rules are project calculations.
+
+## Refresh monitoring
+
+[Successful checks](metadata/refresh_history.csv) contains one row per successful hosted publication since tracking began. Use CheckedUTC to show when the sources were checked and the separate source periods to show data freshness. DataChanged is false when only this log was updated. The log is maintained separately from the 18-file bundle, so its manifest checksum can refer to the published snapshot without circular dependencies. [All attempts and failure logs](https://github.com/Owen-King1/power-bi-portfolio/actions/workflows/refresh-property-data.yml).
