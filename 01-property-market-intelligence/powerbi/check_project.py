@@ -45,6 +45,18 @@ def check(root):
     for setting in ("culture: en-GB", "sourceQueryCulture: en-GB",
                     "discourageImplicitMeasures", "annotation __PBI_TimeIntelligenceEnabled = 0"):
         require(setting in lines, f"Check model setting {setting}")
+    expressions = (definition / "expressions.tmdl").read_text(encoding="utf-8-sig")
+    require("queryGroup '00 Parameters'" in lines, "Missing parameter group")
+    for name in ("pGitHubOwner", "pRepository", "pGitHubRef", "pDataFolder", "pStartDate"):
+        label = f"expression {name} = "
+        require(expressions.count(label) == 1, f"Expected one {name}")
+        block = expressions.split(label)[1].split("\nexpression ")[0]
+        kind = "Date" if name == "pStartDate" else "Text"
+        for token in ("IsParameterQuery=true", "IsParameterQueryRequired=true",
+                      f'Type="{kind}"', "queryGroup: '00 Parameters'"):
+            require(token in block, f"Check {name} metadata: {token}")
+    require("expression cfgDataPath =" in expressions, "Missing GitHub relative path")
+    print("Verified five required Power Query parameters and the path query.")
     print(f"Verified project references, {len(MAIN)} main canvases and model defaults.")
 
 

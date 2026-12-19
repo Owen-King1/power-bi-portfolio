@@ -1,7 +1,11 @@
 model Model
 	culture: en-GB
 	defaultPowerBIDataSourceVersion: powerBI_V3
-	sourceQueryCulture: en-GB
 	discourageImplicitMeasures
+	sourceQueryCulture: en-GB
 
-	annotation __PBI_TimeIntelligenceEnabled = 0
+queryGroup '00 Parameters'
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["pGitHubOwner","pRepository","pGitHubRef","pDataFolder","pStartDate","cfgDataPath"]

@@ -6,7 +6,25 @@
 
 Keep the complete [project folder](project/) together. Open **UKProperty.pbip** in Power BI Desktop. For a new checkout, use a short local path to leave room for nested visual files. The entry file points to UKProperty.Report, which uses a relative path to UKProperty.SemanticModel. No Python installation is needed to open the report.
 
-**Phase 6.1** · Verified in Power BI Desktop 2.160.1151.0. The opening page is Executive Overview. All eight canvases are intentionally empty. Desktop shows its add-data prompt until the first queries are loaded. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
+**Phase 6.2** · Verified in Power BI Desktop 2.160.1151.0. The opening page is Executive Overview. All eight canvases are intentionally empty. Desktop shows its add-data prompt until the first queries are loaded. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
+
+## GitHub connection parameters
+
+Phase 5 is approved. GitHub Actions checks the upstream files weekly. In Desktop, open **Transform data → Home → Manage Parameters**. The **00 Parameters** group contains five required inputs and a derived text query named cfgDataPath. Select that query to preview the relative folder.
+
+| Parameter | Type | Default | Use |
+|---|---|---|---|
+| pGitHubOwner | Text | Owen-King1 | Public organisation or user |
+| pRepository | Text | power-bi-portfolio | Repository name only |
+| pGitHubRef | Text | main | Follow the published branch or pin a commit for repeatable review |
+| pDataFolder | Text | 01-property-market-intelligence/data | Repository-relative folder without surrounding slashes |
+| pStartDate | Date | 1 January 2000 | Inclusive reporting start for later transformations |
+
+For a reproducible check, set pGitHubRef to `7bc7a0d0bd313e6141d3ae465ca00bb4d2ed8aad`. Check that cfgDataPath includes this revision, then return to main for live releases. Use simple branch names or full commit hashes. Keep credentials outside these public definitions.
+
+The generated path ends with a slash. For example, appending `processed/inflation.csv` selects the CPI file. The [next reader functions](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data) will use the literal host `https://raw.githubusercontent.com` with the RelativePath option. Keep the host fixed so queries share a single source. The date parameter is independent of the URL. Apply it only after retaining necessary history for growth and rate calculations.
+
+**Verification** · Desktop evaluated the default relative path. An independent anonymous HTTP check matched the CPI file to the published SHA-256 manifest on main and the pinned revision. At this milestone the project contains no web request, loaded tables or service refresh configuration.
 
 ## Page plan
 

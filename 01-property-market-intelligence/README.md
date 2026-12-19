@@ -10,7 +10,7 @@ A residential investment committee needs a shortlist of up to five local markets
 
 **[Business requirements, scoring rules and acceptance tests](documentation/business-requirements.md)**
 
-[Open the Power BI project and development standards](powerbi/) · Eight blank report pages are ready for the first Power Query connections.
+[Open the Power BI project and development standards](powerbi/) · Five [Power Query parameters](powerbi/#github-connection-parameters) define the GitHub location and reporting start. The eight main pages are ready for development.
 
 ## How the report will support the decision
 

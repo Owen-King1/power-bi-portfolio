@@ -1,0 +1,41 @@
+/// Public GitHub account or organisation that owns the data repository.
+expression pGitHubOwner = "Owen-King1" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2174fd4f-29ec-4335-a46e-783ce2ba099a
+	queryGroup: '00 Parameters'
+
+	annotation PBI_ResultType = Text
+
+/// Repository name without the owner or URL.
+expression pRepository = "power-bi-portfolio" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 16d8e258-5812-4917-a6f3-8a1870cf24b6
+	queryGroup: '00 Parameters'
+
+	annotation PBI_ResultType = Text
+
+/// Branch, tag or full commit SHA. Use main for current published data.
+expression pGitHubRef = "main" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d236075a-c184-46ae-98f5-ead30c54ccd9
+	queryGroup: '00 Parameters'
+
+	annotation PBI_ResultType = Text
+
+/// Repository-relative data folder, without a leading or trailing slash.
+expression pDataFolder = "01-property-market-intelligence/data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2c3e443d-7e04-4e8f-8cb5-f39a64c87dde
+	queryGroup: '00 Parameters'
+
+	annotation PBI_ResultType = Text
+
+/// Inclusive reporting start. Retain earlier rows needed for opening rates or growth calculations.
+expression pStartDate = #date(2000, 1, 1) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: 31ac1439-f640-4dde-a874-d2daff7668d3
+	queryGroup: '00 Parameters'
+
+	annotation PBI_ResultType = Date
+
+/// Relative folder for Web.Contents on the fixed raw.githubusercontent.com host. No network request is made here.
+expression cfgDataPath = Text.Combine({pGitHubOwner, pRepository, pGitHubRef, pDataFolder}, "/") & "/"
+	lineageTag: 2e4577b7-ad36-4a8d-aa77-1340c23b342f
+	queryGroup: '00 Parameters'
+
+	annotation PBI_ResultType = Text
