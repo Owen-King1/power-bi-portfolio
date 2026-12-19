@@ -1,0 +1,13 @@
+# Power BI consulting portfolio
+
+Each case study starts with a decision a business needs to make. Follow the work from the client brief through data preparation, modelling and report design.
+
+## [01 · UK Property Market Intelligence](01-property-market-intelligence/)
+
+**Which five local markets should a residential investment team investigate next?**
+
+This fictional engagement explores how a change in investment priorities could alter a shortlist. The planned report will let analysts compare local house prices with the UK benchmark, inspect the factors behind each ranking and test financing assumptions.
+
+[Read the business brief and KPI definitions](01-property-market-intelligence/documentation/business-requirements.md) · [Explore the project](01-property-market-intelligence/)
+
+**In development** · Requirements agreed. Data coverage and refresh files are pending validation.

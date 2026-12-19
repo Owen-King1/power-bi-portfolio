@@ -1,0 +1,31 @@
+[Portfolio](../) / 01
+
+# UK Property Market Intelligence
+
+A residential investment committee needs a shortlist of up to five local markets each quarter. An analyst must be able to explain why each area qualified and how the shortlist changes when the committee prioritises affordability or price stability.
+
+**[Business requirements, scoring rules and acceptance tests](documentation/business-requirements.md)**
+
+## How the report will support the decision
+
+| Decision | Planned Power BI experience |
+|---|---|
+| Where should we look? | Compare geographic trends with a UK benchmark and drill through to a local profile. |
+| Why did this market rank highly? | Inspect five weighted factors and switch between balanced, growth-focused and risk-averse presets. |
+| Could the purchase fit our budget? | Compare mortgage payments, cash flow and equity under three scenarios. |
+
+## Project files
+
+| Location | Intended contents |
+|---|---|
+| [Documentation](documentation/) | Approved brief, KPI definitions and test cases |
+| [Python](python/) and [tests](tests/) | Collection scripts and independent validation |
+| [Data](data/) | Validated refresh files, geography lookups and release metadata |
+| [Power BI](powerbi/) | Report and version-controlled semantic model |
+| [Screenshots](screenshots/) | Guided report preview |
+
+## Coverage and availability
+
+The target is January 2000 onwards where reliable series exist. The first source to assess is the [UK House Price Index](https://www.gov.uk/government/publications/about-the-uk-house-price-index/quality-and-methodology). Coverage will be checked separately for each geography and measure.
+
+The brief is available now. Report downloads, data files and scheduled refresh are planned. No investment recommendations have been issued.
