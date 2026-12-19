@@ -31,3 +31,5 @@ The target is January 2000 onwards where reliable series exist. Discovery confir
 The brief, data source register and [Python setup guide](documentation/python-setup.md) are available now. Report downloads, data files and scheduled refresh are planned. No investment recommendations have been issued.
 
 [Data sources, coverage checks and screening rules](documentation/data-sources.md)
+
+[Run the UK House Price Index collector](documentation/hpi-collection.md) · [Python source](python/fetch_hpi.py) · [Offline tests](tests/test_fetch_hpi.py)
