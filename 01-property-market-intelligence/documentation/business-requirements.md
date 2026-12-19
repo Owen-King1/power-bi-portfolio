@@ -108,3 +108,7 @@ Use a fixed-rate repayment mortgage with monthly payments, a constant nominal an
 | Risk averse | 15% | 25% | 20% | 35% | 5% |
 
 Use Balanced by default. Confirm the earliest reliable date for each series during data discovery and label any differences in coverage.
+
+### Phase 3 decisions
+
+The scope includes January 2000 onward where available, buyer types, financing methods, new builds versus existing homes, and rent comparisons where areas match. The monthly shortlist starts from the 349 Great Britain authorities identified in the discovery snapshot and applies eligibility checks at each refresh. Flag fewer than 500 annual sales without automatically excluding the market. Add a historical events timeline to Market Trends, with dated sources and no assumption of causation.

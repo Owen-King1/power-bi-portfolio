@@ -10,6 +10,6 @@ This fictional engagement explores how a change in investment priorities could a
 
 [Read the business brief and KPI definitions](01-property-market-intelligence/documentation/business-requirements.md) · [Explore the project](01-property-market-intelligence/)
 
-**In development** · Requirements agreed. Data coverage and refresh files are pending validation.
+**In development** · Source discovery and [Python environment setup](01-property-market-intelligence/documentation/python-setup.md) are complete. Data collection and report development are planned.
 
 [Data sources, coverage checks and screening rules](01-property-market-intelligence/documentation/data-sources.md)

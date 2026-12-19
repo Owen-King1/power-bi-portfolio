@@ -1,0 +1,21 @@
+[report]
+start_date = 2000-01-01
+currency = "GBP"
+historical_events_timeline = true
+include_buyer_types = true
+include_purchase_methods = true
+include_build_status = true
+rents = "matched_geographies_only"
+
+[screening]
+# Monthly GB local authorities only. Never include overlapping national totals.
+area_prefixes = ["E06", "E07", "E08", "E09", "W06", "S12"]
+warn_below_annual_sales = 500
+shortlist_size = 5
+default_strategy = "balanced"
+
+# Percentages from the approved brief
+[weights]
+balanced = { growth = 30, affordability = 25, activity = 20, stability = 15, momentum = 10 }
+growth_focused = { growth = 45, affordability = 15, activity = 15, stability = 5, momentum = 20 }
+risk_averse = { growth = 15, affordability = 25, activity = 20, stability = 35, momentum = 5 }

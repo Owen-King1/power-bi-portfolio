@@ -2,7 +2,7 @@
 
 [Project overview](../) · [Business requirements](business-requirements.md)
 
-**Phase 3 review · 19 December 2026** | Discovery snapshot. Production refresh is pending.
+**Phase 3 approved · 19 December 2026** | Discovery snapshot. Production refresh is pending.
 
 ## What can we compare from 2000?
 
@@ -38,9 +38,9 @@ Counts use E06, E07, E08, E09, W06, S12 and N09 prefixes. January 2000, 2004, 20
 - UK HPI is published under the [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The [Bank database terms](https://www.bankofengland.co.uk/legal/) allow reuse under the OGL. Credit HM Land Registry and the UK HPI producers, ONS and the Bank of England for their respective series. Check individual workbook notices and [geographic attribution requirements](https://www.ons.gov.uk/methodology/geography/licences) before distribution.
 - HPI snapshot SHA-256 is `5E8AF0B316C6A7AB2495D85F36445B86B758F826F2DAC272A5D37FC44D573E35`.
 
-## Proposed screening rules for review
+## Screening rules
 
 1. Keep UK and four-nation comparisons in the overview. Use completed quarters and the official Northern Ireland quarterly series for quarterly totals. Never add repeated monthly copies.
 2. Start monthly screening with 349 Great Britain areas. All had 24 populated sales months from September 2024 to August 2026. Use August as the latest candidate common month in this snapshot. Show provisional warnings and rerun after revisions. Require five years of price history, full volatility and sales windows and valid matched earnings. Report exclusions before showing scores.
-3. The four lowest trailing 12-month counts were 128, 253, 327 and 338. The next was 582. Flag fewer than 500 sales as thin activity for review. This proposed warning is a judgement call. Do not automatically remove small markets or change approved weights. Compare shortlist sensitivity with and without flagged areas.
+3. The four lowest trailing 12-month counts were 128, 253, 327 and 338. The next was 582. Flag fewer than 500 sales as thin activity for review. This warning is a judgement call. Do not automatically remove small markets or change approved weights. Compare shortlist sensitivity with and without flagged areas.
 4. Keep the full score unavailable if comparable earnings cannot be obtained. Offer budget comparisons separately. Show the year of earnings used and avoid presenting current rankings as historical backtests.
