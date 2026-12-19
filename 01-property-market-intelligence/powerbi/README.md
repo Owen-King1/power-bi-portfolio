@@ -6,7 +6,9 @@
 
 Keep the complete [project folder](project/) together. Open **UKProperty.pbip** in Power BI Desktop. For a new checkout, use a short local path to leave room for nested visual files. The entry file points to UKProperty.Report, which uses a relative path to UKProperty.SemanticModel. No Python installation is needed to open the report.
 
-**Phase 6.3** · Verified in Power BI Desktop 2.160.1151.0. The opening page is Executive Overview. All eight canvases are intentionally empty. Desktop shows its add-data prompt until the first queries are loaded. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
+**Phase 6.4** · Verified in Power BI Desktop 2.160.1151.0. The opening page is Executive Overview. All eight canvases are intentionally empty. Desktop shows its add-data prompt until the first queries are loaded. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
+
+[18 GitHub staging queries](staging.md) are connected in Power Query with model loading disabled.
 
 ## GitHub connection parameters
 

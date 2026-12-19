@@ -8,6 +8,8 @@ queryGroup '00 Parameters'
 
 queryGroup '01 Functions'
 
+queryGroup '02 Staging'
+
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["pGitHubOwner","pRepository","pGitHubRef","pDataFolder","pStartDate","cfgDataPath","fnGetFile","fnReadCsv","fnReadJson","fnValidateSchema","fnApplyDataTypes"]
+annotation PBI_QueryOrder = ["pGitHubOwner","pRepository","pGitHubRef","pDataFolder","pStartDate","cfgDataPath","fnGetFile","fnReadCsv","fnReadJson","fnValidateSchema","fnApplyDataTypes","stgHousePrices","stgSalesVolumes","stgPropertyPrices","stgBuyerTypes","stgPurchaseMethods","stgPropertyConditions","stgInterestRates","stgBankRateChanges","stgInflation","stgEarnings","stgRentalPrices","stgGeography","stgPropertyTypes","stgEvents","stgDataQuality","stgRefreshHistory","stgCoverage","stgSourceManifest"]

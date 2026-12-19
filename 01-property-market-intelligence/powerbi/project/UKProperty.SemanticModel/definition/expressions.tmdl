@@ -140,3 +140,383 @@ expression fnApplyDataTypes =
 	queryGroup: '01 Functions'
 
 	annotation PBI_ResultType = Function
+
+/// processed/house_prices.csv | One source row per reporting period and area code. Preserve published values and nulls.
+expression stgHousePrices =
+		let
+		    File = "processed/house_prices.csv",
+		    Types = {
+		        {"Date", type date},
+		        {"AreaCode", type text},
+		        {"AveragePrice", Currency.Type},
+		        {"Index", type number},
+		        {"IndexSA", type number},
+		        {"AveragePriceSA", Currency.Type},
+		        {"MonthlyChangePct", type number},
+		        {"AnnualChangePct", type number}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: 08564981-8895-4489-940e-c4b43a6507f3
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// processed/sales_volumes.csv | One source row per reporting period and area code. Preserve published values and nulls.
+expression stgSalesVolumes =
+		let
+		    File = "processed/sales_volumes.csv",
+		    Types = {
+		        {"Date", type date},
+		        {"AreaCode", type text},
+		        {"SalesVolume", Int64.Type}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: 3f22a2f4-9f04-40f9-946c-36f6a6e18987
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// processed/property_prices.csv | One source row per reporting period and area code. Preserve published values and nulls.
+expression stgPropertyPrices =
+		let
+		    File = "processed/property_prices.csv",
+		    Types = {
+		        {"Date", type date},
+		        {"AreaCode", type text},
+		        {"DetachedPrice", Currency.Type},
+		        {"DetachedIndex", type number},
+		        {"SemiDetachedPrice", Currency.Type},
+		        {"SemiDetachedIndex", type number},
+		        {"TerracedPrice", Currency.Type},
+		        {"TerracedIndex", type number},
+		        {"FlatPrice", Currency.Type},
+		        {"FlatIndex", type number}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: dc1e38a7-aee5-4226-9ed7-0d7fea682629
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// processed/buyer_types.csv | One source row per reporting period and area code. Preserve published values and nulls.
+expression stgBuyerTypes =
+		let
+		    File = "processed/buyer_types.csv",
+		    Types = {
+		        {"Date", type date},
+		        {"AreaCode", type text},
+		        {"FTBPrice", Currency.Type},
+		        {"FTBIndex", type number},
+		        {"FOOPrice", Currency.Type},
+		        {"FOOIndex", type number}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: 38ab9998-b20f-44bb-bd01-ec58a2c897d7
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// processed/purchase_methods.csv | One source row per reporting period and area code. Preserve published values and nulls.
+expression stgPurchaseMethods =
+		let
+		    File = "processed/purchase_methods.csv",
+		    Types = {
+		        {"Date", type date},
+		        {"AreaCode", type text},
+		        {"CashPrice", Currency.Type},
+		        {"CashIndex", type number},
+		        {"MortgagePrice", Currency.Type},
+		        {"MortgageIndex", type number},
+		        {"CashSalesVolume", Int64.Type},
+		        {"MortgageSalesVolume", Int64.Type}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: 2ef75159-f83e-400b-a6cb-6a745da45b5c
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// processed/property_conditions.csv | One source row per reporting period and area code. Preserve published values and nulls.
+expression stgPropertyConditions =
+		let
+		    File = "processed/property_conditions.csv",
+		    Types = {
+		        {"Date", type date},
+		        {"AreaCode", type text},
+		        {"NewPrice", Currency.Type},
+		        {"NewIndex", type number},
+		        {"OldPrice", Currency.Type},
+		        {"OldIndex", type number},
+		        {"NewSalesVolume", Int64.Type},
+		        {"OldSalesVolume", Int64.Type}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: 396bf795-c854-440a-b237-a8a6064cf359
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// processed/interest_rates.csv | Completed calendar months, rates in percentage points.
+expression stgInterestRates =
+		let
+		    File = "processed/interest_rates.csv",
+		    Types = {
+		        {"Date", type date},
+		        {"month_end", type date},
+		        {"effective_date", type date},
+		        {"bank_rate_pct", type number}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: ab2e4f3d-d77e-4f69-816e-52b137330136
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// processed/bank_rate_changes.csv | All rate changes, including pre-2000 opening history.
+expression stgBankRateChanges =
+		let
+		    File = "processed/bank_rate_changes.csv",
+		    Types = {
+		        {"effective_date", type date},
+		        {"bank_rate_pct", type number}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: ef94d14e-0dc0-49d2-bc40-81122b3a92c7
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// processed/inflation.csv | Monthly UK CPI index D7BT.
+expression stgInflation =
+		let
+		    File = "processed/inflation.csv",
+		    Types = {
+		        {"Date", type date},
+		        {"CPI", type number}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: f0314f0c-9c8f-4e94-9791-d637e0079bf1
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// processed/earnings.csv | Annual median earnings and uncertainty by area. Preserve suppressed values.
+expression stgEarnings =
+		let
+		    File = "processed/earnings.csv",
+		    Types = {
+		        {"Year", Int64.Type},
+		        {"AreaCode", type text},
+		        {"MedianPayGBP", Currency.Type},
+		        {"CVPct", type number},
+		        {"Edition", type text}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: 54ec0bfd-6111-40db-8ccb-54b07881f906
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// processed/rental_prices.csv | One source row per reporting period and area code. Preserve published values and nulls.
+expression stgRentalPrices =
+		let
+		    File = "processed/rental_prices.csv",
+		    Types = {
+		        {"Date", type date},
+		        {"AreaCode", type text},
+		        {"MonthlyRentGBP", Currency.Type},
+		        {"RentIndex", type number}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: e52358d7-2acd-4efc-95f3-723287fe19bf
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// lookups/geography.csv | One row per HPI code, including aggregate levels.
+expression stgGeography =
+		let
+		    File = "lookups/geography.csv",
+		    Types = {
+		        {"AreaCode", type text},
+		        {"RegionName", type text},
+		        {"Level", type text},
+		        {"Country", type text},
+		        {"EnglishRegionCode", type text},
+		        {"EnglishRegion", type text},
+		        {"ScreeningArea", type logical}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: ea6c2543-1240-44d5-a165-7efbb0ea6df2
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// lookups/property_types.csv | Source prefixes and labels.
+expression stgPropertyTypes =
+		let
+		    File = "lookups/property_types.csv",
+		    Types = {
+		        {"Prefix", type text},
+		        {"Label", type text}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: d60db51f-3bf2-43e1-94a4-d5181862e070
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// lookups/events.csv | Dated historical context with source links.
+expression stgEvents =
+		let
+		    File = "lookups/events.csv",
+		    Types = {
+		        {"Date", type date},
+		        {"Event", type text},
+		        {"Source", type text}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: 5346ba5f-e5c0-4e3f-92bc-398bd3244d45
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// metadata/data_quality.csv | One row per GB screening district.
+expression stgDataQuality =
+		let
+		    File = "metadata/data_quality.csv",
+		    Types = {
+		        {"AreaCode", type text},
+		        {"MedianPayGBP", Currency.Type},
+		        {"CVPct", type number},
+		        {"PayYear", Int64.Type},
+		        {"SalesThrough", type date},
+		        {"SalesMonths", Int64.Type},
+		        {"Sales12M", Int64.Type},
+		        {"ThinMarket", type logical},
+		        {"PriceMonths", Int64.Type},
+		        {"MissingPay", type logical}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: c7781e24-28a3-46c7-91ca-30dc8cf92230
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// metadata/refresh_history.csv | One row per successful published refresh check. Run IDs are text.
+expression stgRefreshHistory =
+		let
+		    File = "metadata/refresh_history.csv",
+		    Types = {
+		        {"CheckedUTC", type datetimezone},
+		        {"RunID", type text},
+		        {"Attempt", Int64.Type},
+		        {"Trigger", type text},
+		        {"DataChanged", type logical},
+		        {"HPIPeriod", type text},
+		        {"UKSalesThrough", type text},
+		        {"InputCommit", type text},
+		        {"ManifestSHA256", type text},
+		        {"RunURL", type text}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: 90a96e0a-2a45-4f48-81ee-363494aa0d48
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// metadata/coverage.csv | First and Last retain mixed year and date precision.
+expression stgCoverage =
+		let
+		    File = "metadata/coverage.csv",
+		    Types = {
+		        {"Table", type text},
+		        {"Rows", Int64.Type},
+		        {"Areas", Int64.Type},
+		        {"First", type text},
+		        {"Last", type text}
+		    },
+		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
+		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
+		in
+		    Typed
+	lineageTag: b56cee4d-f435-42df-b97b-181b2d1e3746
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+/// Published source register with retrieval times, links and nested source details. Retain the bundle checksums for audit.
+expression stgSourceManifest =
+		let
+		    File = "metadata/source_manifest.json",
+		    Manifest = fnReadJson(File),
+		    Valid = Manifest is record and Record.HasFields(Manifest, {"built_utc", "sources", "files"})
+		        and Manifest[sources] is record and Manifest[files] is record
+		        and Record.HasFields(Manifest[sources], {"hpi", "bank_rate", "cpi", "rents"})
+		        and Record.HasFields(Manifest[files], {"processed/house_prices.csv", "lookups/geography.csv"}),
+		    Sources = if Valid then Record.ToTable(Manifest[sources])
+		        else error Error.Record("SchemaMismatch", "Invalid source manifest.", [File=File]),
+		    Records = Table.TransformColumns(Sources, {{"Value", each if _ is record then _ else error "Expected a source record", type record}}),
+		    Named = Table.RenameColumns(Records, {{"Name", "SourceKey"}, {"Value", "Details"}}),
+		    Checked = Table.AddColumn(Named, "RetrievedUTC", each [Details][retrieved_utc], type text),
+		    Links = Table.AddColumn(Checked, "SourceURL", each [Details][url]? ?? [Details][csv_url]? ?? [Details][source]?, type text),
+		    Built = Table.AddColumn(Links, "BuiltUTC", each Manifest[built_utc], type text),
+		    Files = Table.AddColumn(Built, "FileHashes", each Manifest[files], type record),
+		    Contract = fnValidateSchema(Files, {"SourceKey", "Details", "RetrievedUTC", "SourceURL", "BuiltUTC", "FileHashes"}, true, File),
+		    Typed = fnApplyDataTypes(Contract, {{"SourceKey", type text}, {"SourceURL", type text}, {"RetrievedUTC", type datetimezone}, {"BuiltUTC", type datetimezone}}, "en-GB", File),
+		    Result = if Table.IsEmpty(Table.SelectRows(Typed, each not ([Details] is record) or [RetrievedUTC] = null or [BuiltUTC] = null or [SourceURL] = null))
+		        then Typed else error Error.Record("SchemaMismatch", "Missing source metadata.", [File=File])
+		in
+		    Result
+	lineageTag: c7a57fb9-dc41-4723-927b-62d7b6d9fd34
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table

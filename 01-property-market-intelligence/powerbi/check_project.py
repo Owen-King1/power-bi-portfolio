@@ -63,6 +63,23 @@ def check(root):
         block = expressions.split(label)[1].split("\nexpression ")[0]
         for token in ("=>", "queryGroup: '01 Functions'", "PBI_ResultType = Function"):
             require(token in block, f"Check {name} metadata: {token}")
+    require("queryGroup '02 Staging'" in lines, "Missing staging group")
+    queries = [x for x in expressions.split("\nexpression ") if x.startswith("stg")]
+    require(len(queries) == 18, "Expected 18 staging queries")
+    paths = set()
+    for block in queries:
+        name = block.split()[0]
+        for token in ("queryGroup: '02 Staging'", "PBI_ResultType = Table", "fnApplyDataTypes("):
+            require(token in block, f"Check {name} metadata: {token}")
+        file = block.split('File = "', 1)[1].split('"', 1)[0]
+        paths.add(file)
+        require(("fnReadJson(" if file.endswith(".json") else "fnReadCsv(") in block,
+                f"Check {name} reader")
+    data = root.parents[1] / "data"
+    expected = {file.relative_to(data).as_posix() for file in data.glob("*/*.csv")
+                if file.parent.name in {"processed", "lookups", "metadata"}}
+    require(paths == expected | {"metadata/source_manifest.json"}, "Unexpected staging files")
+    print("Verified 18 staging queries against the published file list.")
     print("Verified the five shared M function definitions.")
     print("Verified five required Power Query parameters and the path query.")
     print(f"Verified project references, {len(MAIN)} main canvases and model defaults.")
