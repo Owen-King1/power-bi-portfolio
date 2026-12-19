@@ -176,7 +176,7 @@ def write_bundle(folder, frames, topo, records):
         folder / "metadata/coverage.csv", index=False, lineterminator="\n")
     hashes = {p.relative_to(folder).as_posix(): digest(p) for p in folder.glob("*/*")}
     manifest = dict(built_utc=datetime.now(timezone.utc).isoformat(), sources=records, files=hashes)
-    (folder / "metadata/source_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n",encoding="utf8")
+    (folder / "metadata/source_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf8", newline="\n")
 
 
 def publish(folder, destination):

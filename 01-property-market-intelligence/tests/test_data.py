@@ -104,3 +104,7 @@ def test_quarterly_ni_prices():
     ni = prices[prices.AreaCode.str.startswith("N")]
     assert set(ni.Date.str[5:7]) == {"03","06","09","12"}
     assert ni.MonthlyChangePct.isna().all()
+
+
+def test_manifest_matches_git_line_endings():
+    assert b"\r" not in (DATA / "metadata/source_manifest.json").read_bytes()
