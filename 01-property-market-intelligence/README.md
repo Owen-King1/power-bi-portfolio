@@ -33,3 +33,5 @@ The brief, data source register and [Python setup guide](documentation/python-se
 [Data sources, coverage checks and screening rules](documentation/data-sources.md)
 
 [Run the UK House Price Index collector](documentation/hpi-collection.md) · [Python source](python/fetch_hpi.py) · [Offline tests](tests/test_fetch_hpi.py)
+
+[Run the Bank of England rate collector](documentation/bank-rate-collection.md) · [Python source](python/fetch_bank_rate.py) · [Offline tests](tests/test_fetch_bank_rate.py)
