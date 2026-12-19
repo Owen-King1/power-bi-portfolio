@@ -2,7 +2,7 @@
 
 [Project overview](../) · [Business requirements](business-requirements.md)
 
-**Phase 3 approved · 19 December 2026** | Discovery snapshot. Production refresh is pending.
+**Phase 3 approved · 19 December 2026** | Discovery snapshot. [Phase 4 refresh results](refresh.md) supersede the access checks in this historical discovery snapshot.
 
 ## What can we compare from 2000?
 

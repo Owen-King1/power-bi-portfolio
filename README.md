@@ -10,6 +10,8 @@ This fictional engagement explores how a change in investment priorities could a
 
 [Read the business brief and KPI definitions](01-property-market-intelligence/documentation/business-requirements.md) · [Explore the project](01-property-market-intelligence/)
 
+[Explore the data](01-property-market-intelligence/data/) · [Reproduce the refresh](01-property-market-intelligence/documentation/refresh.md)
+
 **In development** · Source discovery and [Python environment setup](01-property-market-intelligence/documentation/python-setup.md) are complete. The [UK House Price Index](01-property-market-intelligence/documentation/hpi-collection.md) and [Bank Rate](01-property-market-intelligence/documentation/bank-rate-collection.md) collectors are available on demand.
 
 [Data sources, coverage checks and screening rules](01-property-market-intelligence/documentation/data-sources.md)

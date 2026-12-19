@@ -17,7 +17,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ~~~
 
-Use the last two commands to check an existing environment. Expect no broken requirements and five passing tests at this milestone. Activation is optional. Select the same virtual environment interpreter in your editor.
+Use the last two commands to check an existing environment. Expect no broken requirements and all tests passing. Activation is optional. Select the same virtual environment interpreter in your editor.
 
 The pinned package list was tested in two Windows environments on one machine. Recheck the lock on the chosen GitHub Actions runner before enabling automation.
 

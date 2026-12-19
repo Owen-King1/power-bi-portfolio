@@ -1,0 +1,16 @@
+Table,Rows,Areas,First,Last
+house_prices,126026,405,2000-01-01,2026-10-01
+sales_volumes,124068,393,2000-01-01,2026-08-01
+property_prices,124941,394,2000-01-01,2026-10-01
+buyer_types,70172,392,2011-01-01,2026-10-01
+purchase_methods,69776,392,2012-01-01,2026-10-01
+property_conditions,124154,394,2000-01-01,2026-08-01
+interest_rates,323,,2000-01-01,2026-11-01
+bank_rate_changes,259,,1975-01-20,2026-11-05
+inflation,323,,2000-01-01,2026-11-01
+earnings,5721,394,2002,2026
+rental_prices,47331,331,2015-01-01,2026-11-01
+geography,405,405,,
+data_quality,349,349,,
+property_types,4,,,
+events,8,,2008-11-06,2024-08-01

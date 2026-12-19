@@ -1,0 +1,197 @@
+{
+  "built_utc": "2026-12-19T20:24:36.455708+00:00",
+  "sources": {
+    "cpi": {
+      "url": "https://www.ons.gov.uk/generator?uri=/economy/inflationandpriceindices/timeseries/d7bt/mm23&format=csv",
+      "sha256": "1bb6207612e7d345956b6b3a04dfc49aca95b4e007520993e21247ae986c160a",
+      "retrieved_utc": "2026-12-19T20:24:17.105749+00:00"
+    },
+    "regions": {
+      "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/LAD25_RGN25_EN_LU_v2/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+      "sha256": "68d554bdb33219d086b1c3dc09c584ca6c88f64a0dad10ab7f37f12e2593552f",
+      "retrieved_utc": "2026-12-19T20:24:17.818863+00:00"
+    },
+    "boundaries": {
+      "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_DEC_2025_Boundaries_UK_BUC/FeatureServer/0/query?where=1%3D1&outFields=LAD25CD,LAD25NM&outSR=4326&geometryPrecision=5&f=geojson",
+      "sha256": "969eb25d064a9f757afc7f24e15169929d3b696b20f548ea3be94d71b737131a",
+      "retrieved_utc": "2026-12-19T20:24:18.424825+00:00"
+    },
+    "rents": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics/16december2026/priceindexofprivaterentsukmonthlypricestatistics.xlsx",
+      "sha256": "5eeaa376ed19835f0d40bf3d5cdf83e408b165befdfdf2b8ec7d6101e766328f",
+      "retrieved_utc": "2026-12-19T20:24:20.906850+00:00"
+    },
+    "pay2026": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+      "sha256": "35f86a3682ab3e7120011c4822dca47738eb00319d48f34f162111bbf1542253",
+      "retrieved_utc": "2026-12-19T20:24:21.516209+00:00"
+    },
+    "pay2025": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2025revised/ashetable82025revised.zip",
+      "sha256": "bb7d01146f926364867a4f33d635b267dd10e40e2450020445b1a79cf7ef3c85",
+      "retrieved_utc": "2026-12-19T20:24:22.144458+00:00"
+    },
+    "pay2024": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2024revised/ashetable82024revised.zip",
+      "sha256": "3e0702c4060c8cd3a5802f809af893b198003570dfc86d201b0bbc88fd9e85a4",
+      "retrieved_utc": "2026-12-19T20:24:22.784832+00:00"
+    },
+    "pay2023": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2023revised/ashetable82023revised.zip",
+      "sha256": "e70cd07f7339e7187b62b86090699b81577fae9887a88ffc35cdb6e2edc3b878",
+      "retrieved_utc": "2026-12-19T20:19:52.302822+00:00"
+    },
+    "pay2022": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2022revised/ashetable82022revised.zip",
+      "sha256": "c9b823b2e6baf36a372dfc058b2bc7095caad9d577a35a5f413e4b6f89adf8db",
+      "retrieved_utc": "2026-12-19T20:20:03.266518+00:00"
+    },
+    "pay2021": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2021revised/ashetable82021revised.zip",
+      "sha256": "254aca113b88599386a4c46847ba3eb94bf077f678ebfb71ba5f71f5fa9f7f7a",
+      "retrieved_utc": "2026-12-19T20:20:04.054235+00:00"
+    },
+    "pay2020": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2020revised/table82020revised.zip",
+      "sha256": "993af05b0fdcb42a1920f3293fe36cf0a12d059cb8783799eb3fef416ca4ff32",
+      "retrieved_utc": "2026-12-19T20:20:04.860230+00:00"
+    },
+    "pay2019": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2019revised/table82019revised.zip",
+      "sha256": "a2c8fd525a57c7dc8c712de4a8d2ef06b18f4874ea3aeed1eb40352303b77983",
+      "retrieved_utc": "2026-12-19T20:20:05.657121+00:00"
+    },
+    "pay2018": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2018revised/table82018revised.zip",
+      "sha256": "2b06cf710947adb8c1ebd9d5bb0c26aa35acd4d104b62583333873339828c0ff",
+      "retrieved_utc": "2026-12-19T20:20:16.602883+00:00"
+    },
+    "pay2017": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2017revised/table82017revised.zip",
+      "sha256": "f324aaa029b35b190022a27f5e563eaaf4327771c79b8088441d0933729b8cd0",
+      "retrieved_utc": "2026-12-19T20:20:17.434223+00:00"
+    },
+    "pay2016": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2016revised/table82016revised.zip",
+      "sha256": "c02abae1a93c654bd107e588d25436318c4e479cbac90bed31dfd3e9e45aa130",
+      "retrieved_utc": "2026-12-19T20:20:18.278923+00:00"
+    },
+    "pay2015": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2015/table82015revised.zip",
+      "sha256": "629e47fd684b7e8af6a12c9fb021eeb38f16f39deb437b076a7cf29a0a74531d",
+      "retrieved_utc": "2026-12-19T20:20:19.194333+00:00"
+    },
+    "pay2014": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2014revised/rft-8%281%29.zip",
+      "sha256": "4ff2909b4213b7781b7bf15e61299b4d67c08ba1f7f2e4b94f214403eb627e80",
+      "retrieved_utc": "2026-12-19T20:20:20.060736+00:00"
+    },
+    "pay2013": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2013revised/2013-revised-table-8.zip",
+      "sha256": "3d9cbf83e520403bb74c3e65697a63d8c9824a9fcd08973d5f0411ce16cd6c77",
+      "retrieved_utc": "2026-12-19T20:20:31.108805+00:00"
+    },
+    "pay2012": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2012revised/2012-revised-table-8.zip",
+      "sha256": "d3217771fee4a25fee9d39fd375f6d2143bc221b199d3dcc99f07e3f0520e9b5",
+      "retrieved_utc": "2026-12-19T20:20:32.037987+00:00"
+    },
+    "pay2011": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2011revisedbasedonsoc2010/2011-provisional-table-8.zip",
+      "sha256": "f85f0a61b0e22bdc4f70612f5aa5e7e255a3e1a9f0d03c8cdc16edbf33bce956",
+      "retrieved_utc": "2026-12-19T20:20:32.885850+00:00"
+    },
+    "pay2010": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2010revised/2010-revised-table-8.zip",
+      "sha256": "8891a962f2fa51205f258ea48cd8a0a626b4b1ee7b15d6456c7bcdc265040797",
+      "retrieved_utc": "2026-12-19T20:20:33.721180+00:00"
+    },
+    "pay2009": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2009/2009-table-8.zip",
+      "sha256": "b75ca4b97725c9c7753a04bed265223eead4d8c3b9a6f840b2a3ba8226e2f422",
+      "retrieved_utc": "2026-12-19T20:20:34.532299+00:00"
+    },
+    "pay2008": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2008/2008-table-8.zip",
+      "sha256": "e4a7c68f5c689ee16ac6b646d797a40fd0796ee71d781347e80475d1e0530423",
+      "retrieved_utc": "2026-12-19T20:20:35.354061+00:00"
+    },
+    "pay2007": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2007/2007-table-8.zip",
+      "sha256": "f782821b7e1f4a67c4d3fe833a1c90242a415b032281a03735bf936a80a12f18",
+      "retrieved_utc": "2026-12-19T20:20:46.286356+00:00"
+    },
+    "pay2006": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2006consistentw_007methodology/2006-table-8.zip",
+      "sha256": "cd9e42f6f2214102a6937094d415b06f772fb3ea28e5b203b4ba151b7d30263a",
+      "retrieved_utc": "2026-12-19T20:20:47.101275+00:00"
+    },
+    "pay2005": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2005/2005-table-8.zip",
+      "sha256": "47e1b771796127e2532175bea5dce2e4dc03357b407b6c3f0e14129078be07d0",
+      "retrieved_utc": "2026-12-19T20:20:47.949817+00:00"
+    },
+    "pay2004": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2004/2004-table-8.zip",
+      "sha256": "e17a1afec33b497abb78feaa1ef889011c027fb432b1b875a5a13f35aa714cfb",
+      "retrieved_utc": "2026-12-19T20:20:48.768993+00:00"
+    },
+    "pay2003": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2003/2003-table-8.zip",
+      "sha256": "a03da3c1a6f9002614d294e59e10d1bd2b0085a15f7cf360d391a959ffc891c2",
+      "retrieved_utc": "2026-12-19T20:21:01.629504+00:00"
+    },
+    "pay2002": {
+      "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2002/2002-table-8.zip",
+      "sha256": "0fb40b35f4bce524daac571511637a500b81d7d99c741a9c980408c790c98b56",
+      "retrieved_utc": "2026-12-19T20:21:02.485667+00:00"
+    },
+    "hpi": {
+      "period": "2026-10",
+      "release_url": "https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-october-2026",
+      "csv_url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/UK-HPI-full-file-2026-10.csv",
+      "retrieved_utc": "2026-12-19T20:24:15.327596+00:00",
+      "sha256": "5e8af0b316c6a7ab2495d85f36445b86b758f826f2dac272a5d37fc44d573e35",
+      "file": "2026-10-5e8af0b316c6a7ab2495d85f36445b86b758f826f2dac272a5d37fc44d573e35/full.csv",
+      "rows": 153135,
+      "columns": 54,
+      "areas": 405,
+      "latest_areas": 405,
+      "latest_uk_sales": "2026-08"
+    },
+    "bank_rate": {
+      "source": "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp",
+      "retrieved_utc": "2026-12-19T20:24:16.079418+00:00",
+      "folder": "724c653f6edb9995799dac98386446d3ebfa43d0f02d8280cbac2ec66327ebe8",
+      "sha256": {
+        "changes.csv": "5d98dc02dcc177fd724503a4c4b8f91582ba832e5eb2a3f30f767a57cdd0b639",
+        "monthly.csv": "8a67a8b5cd329e569ed1ab1d63ac5374f16b0e110dad764dc763e607a00f400d"
+      },
+      "changes": 259,
+      "latest_change": "2026-11-05",
+      "current_rate_pct": "4.00",
+      "months": 323,
+      "first_month": "2000-01-01",
+      "last_month_end": "2026-11-30"
+    }
+  },
+  "files": {
+    "lookups/boundaries.topojson": "c6a1adf4f2e0162a10c5478ebbc587afd88e69aa2f02a1e743238b4056d11ed5",
+    "lookups/events.csv": "c3fde232a6c4a079cb2fff0f0ec919a7829e5ca7c9c85d116525d03ba3cba7ba",
+    "lookups/geography.csv": "779aaaa95bff3c5ece32c8da6a11aae5fc9dc6a2ee8cb6207d14fdccd860f1c4",
+    "lookups/property_types.csv": "4ae2a3f1483e7f80f1cc4c7f8a26bfefd62789287abb8df502609e35f006238a",
+    "metadata/coverage.csv": "3e939045e2beb7a269a870d3961c9389335d5b06692348cf468828294d1ad3b5",
+    "metadata/data_quality.csv": "ea72c830cc82782fb23fe82a1fd15468e50276ea43a24c90a78815834c374226",
+    "processed/bank_rate_changes.csv": "2d1bf0822b026572a75143e36be9bdc0888dacc52ffb70c706c19e4770f2e8e2",
+    "processed/buyer_types.csv": "6638e39f6af72ed497d64b98cf9bf9af9301d315545e32e5af98b735189eedac",
+    "processed/earnings.csv": "89205b6ae313bb0a4b1fa680d11f7a51d10bc45c6d4729d795e582d74b02bf16",
+    "processed/house_prices.csv": "e99461d18fae97512c93191909c0acf3eeed7517a60a28cd838c16899d6b53ae",
+    "processed/inflation.csv": "da331caa8843f54cc990e32a7623d910338f6a726a8241bfd572fbfd6fabd49a",
+    "processed/interest_rates.csv": "f517bbe65e88dc457f862d157d87d79809c58ad1c8d923a077272ae6b8983e48",
+    "processed/property_conditions.csv": "c159a35e5583671fe979d7dc452ffbbc2502c97177e6bdd4840205173efcea31",
+    "processed/property_prices.csv": "0278c1e56733500a797cba070242d219e621a6e0139d8b1a2a29e09391c09a05",
+    "processed/purchase_methods.csv": "6561951161b15a707c5c3abb3c36d894d5dcc4ac28449e3a627f0c7251c6d31b",
+    "processed/rental_prices.csv": "4689b673e8e897be86045c8832158d0a7b1222e92ea6e80dad0444a52ef3b286",
+    "processed/sales_volumes.csv": "b5d95e674509796ca3d7c087cbe5961a3c8c79751051ad9785dd0a884dd9e9a0"
+  }
+}

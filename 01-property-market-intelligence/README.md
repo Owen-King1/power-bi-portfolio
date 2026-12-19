@@ -26,9 +26,9 @@ A residential investment committee needs a shortlist of up to five local markets
 
 ## Coverage and availability
 
-The target is January 2000 onwards where reliable series exist. Discovery confirmed headline price coverage in the [UK House Price Index](https://www.gov.uk/government/publications/about-the-uk-house-price-index/quality-and-methodology). Coverage will be checked separately for each geography and measure.
+The target is January 2000 onwards where reliable series exist. Discovery confirmed headline price coverage in the [UK House Price Index](https://www.gov.uk/government/publications/about-the-uk-house-price-index/quality-and-methodology). [Check coverage by measure](data/metadata/coverage.csv).
 
-The brief, data source register and [Python setup guide](documentation/python-setup.md) are available now. Report downloads, data files and scheduled refresh are planned. No investment recommendations have been issued.
+The brief, data source register and [Python setup guide](documentation/python-setup.md) are available now. [Power BI input files](data/) and [refresh instructions](documentation/refresh.md) are available. The report and scheduled refresh are in development. No investment recommendations have been issued.
 
 [Data sources, coverage checks and screening rules](documentation/data-sources.md)
 

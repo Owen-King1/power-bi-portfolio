@@ -3,3 +3,6 @@
 *.py text eol=lf
 *.pbix binary
 *.pbit binary
+*.csv text eol=lf
+*.topojson text eol=lf
+*.json text eol=lf

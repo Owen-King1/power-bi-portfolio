@@ -1,0 +1,406 @@
+AreaCode,RegionName,Level,Country,EnglishRegionCode,EnglishRegion,ScreeningArea
+E06000001,Hartlepool,District,England,E12000001,North East,True
+E06000002,Middlesbrough,District,England,E12000001,North East,True
+E06000003,Redcar and Cleveland,District,England,E12000001,North East,True
+E06000004,Stockton-on-Tees,District,England,E12000001,North East,True
+E06000005,Darlington,District,England,E12000001,North East,True
+E06000006,Halton,District,England,E12000002,North West,True
+E06000007,Warrington,District,England,E12000002,North West,True
+E06000008,Blackburn with Darwen,District,England,E12000002,North West,True
+E06000009,Blackpool,District,England,E12000002,North West,True
+E06000010,City of Kingston upon Hull,District,England,E12000003,Yorkshire and The Humber,True
+E06000011,East Riding of Yorkshire,District,England,E12000003,Yorkshire and The Humber,True
+E06000012,North East Lincolnshire,District,England,E12000003,Yorkshire and The Humber,True
+E06000013,North Lincolnshire,District,England,E12000003,Yorkshire and The Humber,True
+E06000014,York,District,England,E12000003,Yorkshire and The Humber,True
+E06000015,City of Derby,District,England,E12000004,East Midlands,True
+E06000016,Leicester,District,England,E12000004,East Midlands,True
+E06000017,Rutland,District,England,E12000004,East Midlands,True
+E06000018,City of Nottingham,District,England,E12000004,East Midlands,True
+E06000019,Herefordshire,District,England,E12000005,West Midlands Region,True
+E06000020,Telford and Wrekin,District,England,E12000005,West Midlands Region,True
+E06000021,Stoke-on-Trent,District,England,E12000005,West Midlands Region,True
+E06000022,Bath and North East Somerset,District,England,E12000009,South West,True
+E06000023,City of Bristol,District,England,E12000009,South West,True
+E06000024,North Somerset,District,England,E12000009,South West,True
+E06000025,South Gloucestershire,District,England,E12000009,South West,True
+E06000026,City of Plymouth,District,England,E12000009,South West,True
+E06000027,Torbay,District,England,E12000009,South West,True
+E06000030,Swindon,District,England,E12000009,South West,True
+E06000031,City of Peterborough,District,England,E12000006,East of England,True
+E06000032,Luton,District,England,E12000006,East of England,True
+E06000033,Southend-on-Sea,District,England,E12000006,East of England,True
+E06000034,Thurrock,District,England,E12000006,East of England,True
+E06000035,Medway,District,England,E12000008,South East,True
+E06000036,Bracknell Forest,District,England,E12000008,South East,True
+E06000037,West Berkshire,District,England,E12000008,South East,True
+E06000038,Reading,District,England,E12000008,South East,True
+E06000039,Slough,District,England,E12000008,South East,True
+E06000040,Windsor and Maidenhead,District,England,E12000008,South East,True
+E06000041,Wokingham,District,England,E12000008,South East,True
+E06000042,Milton Keynes,District,England,E12000008,South East,True
+E06000043,Brighton and Hove,District,England,E12000008,South East,True
+E06000044,Portsmouth,District,England,E12000008,South East,True
+E06000045,Southampton,District,England,E12000008,South East,True
+E06000046,Isle of Wight,District,England,E12000008,South East,True
+E06000047,County Durham,District,England,E12000001,North East,True
+E06000049,Cheshire East,District,England,E12000002,North West,True
+E06000050,Cheshire West and Chester,District,England,E12000002,North West,True
+E06000051,Shropshire,District,England,E12000005,West Midlands Region,True
+E06000052,Cornwall,District,England,E12000009,South West,True
+E06000054,Wiltshire,District,England,E12000009,South West,True
+E06000055,Bedford,District,England,E12000006,East of England,True
+E06000056,Central Bedfordshire,District,England,E12000006,East of England,True
+E06000057,Northumberland,District,England,E12000001,North East,True
+E06000058,Bournemouth Christchurch and Poole,District,England,E12000009,South West,True
+E06000059,Dorset,District,England,E12000009,South West,True
+E06000060,Buckinghamshire,District,England,E12000008,South East,True
+E06000061,North Northamptonshire,District,England,E12000004,East Midlands,True
+E06000062,West Northamptonshire,District,England,E12000004,East Midlands,True
+E06000063,Cumberland,District,England,E12000002,North West,True
+E06000064,Westmorland and Furness,District,England,E12000002,North West,True
+E06000065,North Yorkshire,District,England,E12000003,Yorkshire and The Humber,True
+E06000066,Somerset,District,England,E12000009,South West,True
+E07000008,Cambridge,District,England,E12000006,East of England,True
+E07000009,East Cambridgeshire,District,England,E12000006,East of England,True
+E07000010,Fenland,District,England,E12000006,East of England,True
+E07000011,Huntingdonshire,District,England,E12000006,East of England,True
+E07000012,South Cambridgeshire,District,England,E12000006,East of England,True
+E07000032,Amber Valley,District,England,E12000004,East Midlands,True
+E07000033,Bolsover,District,England,E12000004,East Midlands,True
+E07000034,Chesterfield,District,England,E12000004,East Midlands,True
+E07000035,Derbyshire Dales,District,England,E12000004,East Midlands,True
+E07000036,Erewash,District,England,E12000004,East Midlands,True
+E07000037,High Peak,District,England,E12000004,East Midlands,True
+E07000038,North East Derbyshire,District,England,E12000004,East Midlands,True
+E07000039,South Derbyshire,District,England,E12000004,East Midlands,True
+E07000040,East Devon,District,England,E12000009,South West,True
+E07000041,Exeter,District,England,E12000009,South West,True
+E07000042,Mid Devon,District,England,E12000009,South West,True
+E07000043,North Devon,District,England,E12000009,South West,True
+E07000044,South Hams,District,England,E12000009,South West,True
+E07000045,Teignbridge,District,England,E12000009,South West,True
+E07000046,Torridge,District,England,E12000009,South West,True
+E07000047,West Devon,District,England,E12000009,South West,True
+E07000061,Eastbourne,District,England,E12000008,South East,True
+E07000062,Hastings,District,England,E12000008,South East,True
+E07000063,Lewes,District,England,E12000008,South East,True
+E07000064,Rother,District,England,E12000008,South East,True
+E07000065,Wealden,District,England,E12000008,South East,True
+E07000066,Basildon,District,England,E12000006,East of England,True
+E07000067,Braintree,District,England,E12000006,East of England,True
+E07000068,Brentwood,District,England,E12000006,East of England,True
+E07000069,Castle Point,District,England,E12000006,East of England,True
+E07000070,Chelmsford,District,England,E12000006,East of England,True
+E07000071,Colchester,District,England,E12000006,East of England,True
+E07000072,Epping Forest,District,England,E12000006,East of England,True
+E07000073,Harlow,District,England,E12000006,East of England,True
+E07000074,Maldon,District,England,E12000006,East of England,True
+E07000075,Rochford,District,England,E12000006,East of England,True
+E07000076,Tendring,District,England,E12000006,East of England,True
+E07000077,Uttlesford,District,England,E12000006,East of England,True
+E07000078,Cheltenham,District,England,E12000009,South West,True
+E07000079,Cotswold,District,England,E12000009,South West,True
+E07000080,Forest of Dean,District,England,E12000009,South West,True
+E07000081,Gloucester,District,England,E12000009,South West,True
+E07000082,Stroud,District,England,E12000009,South West,True
+E07000083,Tewkesbury,District,England,E12000009,South West,True
+E07000084,Basingstoke and Deane,District,England,E12000008,South East,True
+E07000085,East Hampshire,District,England,E12000008,South East,True
+E07000086,Eastleigh,District,England,E12000008,South East,True
+E07000087,Fareham,District,England,E12000008,South East,True
+E07000088,Gosport,District,England,E12000008,South East,True
+E07000089,Hart,District,England,E12000008,South East,True
+E07000090,Havant,District,England,E12000008,South East,True
+E07000091,New Forest,District,England,E12000008,South East,True
+E07000092,Rushmoor,District,England,E12000008,South East,True
+E07000093,Test Valley,District,England,E12000008,South East,True
+E07000094,Winchester,District,England,E12000008,South East,True
+E07000095,Broxbourne,District,England,E12000006,East of England,True
+E07000096,Dacorum,District,England,E12000006,East of England,True
+E07000098,Hertsmere,District,England,E12000006,East of England,True
+E07000099,North Hertfordshire,District,England,E12000006,East of England,True
+E07000102,Three Rivers,District,England,E12000006,East of England,True
+E07000103,Watford,District,England,E12000006,East of England,True
+E07000105,Ashford,District,England,E12000008,South East,True
+E07000106,Canterbury,District,England,E12000008,South East,True
+E07000107,Dartford,District,England,E12000008,South East,True
+E07000108,Dover,District,England,E12000008,South East,True
+E07000109,Gravesham,District,England,E12000008,South East,True
+E07000110,Maidstone,District,England,E12000008,South East,True
+E07000111,Sevenoaks,District,England,E12000008,South East,True
+E07000112,Folkestone and Hythe,District,England,E12000008,South East,True
+E07000113,Swale,District,England,E12000008,South East,True
+E07000114,Thanet,District,England,E12000008,South East,True
+E07000115,Tonbridge and Malling,District,England,E12000008,South East,True
+E07000116,Tunbridge Wells,District,England,E12000008,South East,True
+E07000117,Burnley,District,England,E12000002,North West,True
+E07000118,Chorley,District,England,E12000002,North West,True
+E07000119,Fylde,District,England,E12000002,North West,True
+E07000120,Hyndburn,District,England,E12000002,North West,True
+E07000121,Lancaster,District,England,E12000002,North West,True
+E07000122,Pendle,District,England,E12000002,North West,True
+E07000123,Preston,District,England,E12000002,North West,True
+E07000124,Ribble Valley,District,England,E12000002,North West,True
+E07000125,Rossendale,District,England,E12000002,North West,True
+E07000126,South Ribble,District,England,E12000002,North West,True
+E07000127,West Lancashire,District,England,E12000002,North West,True
+E07000128,Wyre,District,England,E12000002,North West,True
+E07000129,Blaby,District,England,E12000004,East Midlands,True
+E07000130,Charnwood,District,England,E12000004,East Midlands,True
+E07000131,Harborough,District,England,E12000004,East Midlands,True
+E07000132,Hinckley and Bosworth,District,England,E12000004,East Midlands,True
+E07000133,Melton,District,England,E12000004,East Midlands,True
+E07000134,North West Leicestershire,District,England,E12000004,East Midlands,True
+E07000135,Oadby and Wigston,District,England,E12000004,East Midlands,True
+E07000136,Boston,District,England,E12000004,East Midlands,True
+E07000137,East Lindsey,District,England,E12000004,East Midlands,True
+E07000138,Lincoln,District,England,E12000004,East Midlands,True
+E07000139,North Kesteven,District,England,E12000004,East Midlands,True
+E07000140,South Holland,District,England,E12000004,East Midlands,True
+E07000141,South Kesteven,District,England,E12000004,East Midlands,True
+E07000142,West Lindsey,District,England,E12000004,East Midlands,True
+E07000143,Breckland,District,England,E12000006,East of England,True
+E07000144,Broadland,District,England,E12000006,East of England,True
+E07000145,Great Yarmouth,District,England,E12000006,East of England,True
+E07000146,King's Lynn and West Norfolk ,District,England,E12000006,East of England,True
+E07000147,North Norfolk,District,England,E12000006,East of England,True
+E07000148,Norwich,District,England,E12000006,East of England,True
+E07000149,South Norfolk,District,England,E12000006,East of England,True
+E07000170,Ashfield,District,England,E12000004,East Midlands,True
+E07000171,Bassetlaw,District,England,E12000004,East Midlands,True
+E07000172,Broxtowe,District,England,E12000004,East Midlands,True
+E07000173,Gedling,District,England,E12000004,East Midlands,True
+E07000174,Mansfield,District,England,E12000004,East Midlands,True
+E07000175,Newark and Sherwood,District,England,E12000004,East Midlands,True
+E07000176,Rushcliffe,District,England,E12000004,East Midlands,True
+E07000177,Cherwell,District,England,E12000008,South East,True
+E07000178,Oxford,District,England,E12000008,South East,True
+E07000179,South Oxfordshire,District,England,E12000008,South East,True
+E07000180,Vale of White Horse,District,England,E12000008,South East,True
+E07000181,West Oxfordshire,District,England,E12000008,South East,True
+E07000192,Cannock Chase,District,England,E12000005,West Midlands Region,True
+E07000193,East Staffordshire,District,England,E12000005,West Midlands Region,True
+E07000194,Lichfield,District,England,E12000005,West Midlands Region,True
+E07000195,Newcastle-under-Lyme,District,England,E12000005,West Midlands Region,True
+E07000196,South Staffordshire,District,England,E12000005,West Midlands Region,True
+E07000197,Stafford,District,England,E12000005,West Midlands Region,True
+E07000198,Staffordshire Moorlands,District,England,E12000005,West Midlands Region,True
+E07000199,Tamworth,District,England,E12000005,West Midlands Region,True
+E07000200,Babergh,District,England,E12000006,East of England,True
+E07000202,Ipswich,District,England,E12000006,East of England,True
+E07000203,Mid Suffolk,District,England,E12000006,East of England,True
+E07000207,Elmbridge,District,England,E12000008,South East,True
+E07000208,Epsom and Ewell,District,England,E12000008,South East,True
+E07000209,Guildford,District,England,E12000008,South East,True
+E07000210,Mole Valley,District,England,E12000008,South East,True
+E07000211,Reigate and Banstead,District,England,E12000008,South East,True
+E07000212,Runnymede,District,England,E12000008,South East,True
+E07000213,Spelthorne,District,England,E12000008,South East,True
+E07000214,Surrey Heath,District,England,E12000008,South East,True
+E07000215,Tandridge,District,England,E12000008,South East,True
+E07000216,Waverley,District,England,E12000008,South East,True
+E07000217,Woking,District,England,E12000008,South East,True
+E07000218,North Warwickshire,District,England,E12000005,West Midlands Region,True
+E07000219,Nuneaton and Bedworth,District,England,E12000005,West Midlands Region,True
+E07000220,Rugby,District,England,E12000005,West Midlands Region,True
+E07000221,Stratford-on-Avon,District,England,E12000005,West Midlands Region,True
+E07000222,Warwick,District,England,E12000005,West Midlands Region,True
+E07000223,Adur,District,England,E12000008,South East,True
+E07000224,Arun,District,England,E12000008,South East,True
+E07000225,Chichester,District,England,E12000008,South East,True
+E07000226,Crawley,District,England,E12000008,South East,True
+E07000227,Horsham,District,England,E12000008,South East,True
+E07000228,Mid Sussex,District,England,E12000008,South East,True
+E07000229,Worthing,District,England,E12000008,South East,True
+E07000234,Bromsgrove,District,England,E12000005,West Midlands Region,True
+E07000235,Malvern Hills,District,England,E12000005,West Midlands Region,True
+E07000236,Redditch,District,England,E12000005,West Midlands Region,True
+E07000237,Worcester,District,England,E12000005,West Midlands Region,True
+E07000238,Wychavon,District,England,E12000005,West Midlands Region,True
+E07000239,Wyre Forest,District,England,E12000005,West Midlands Region,True
+E07000240,St Albans,District,England,E12000006,East of England,True
+E07000241,Welwyn Hatfield,District,England,E12000006,East of England,True
+E07000242,East Hertfordshire,District,England,E12000006,East of England,True
+E07000243,Stevenage,District,England,E12000006,East of England,True
+E07000244,East Suffolk,District,England,E12000006,East of England,True
+E07000245,West Suffolk,District,England,E12000006,East of England,True
+E08000001,Bolton,District,England,E12000002,North West,True
+E08000002,Bury,District,England,E12000002,North West,True
+E08000003,Manchester,District,England,E12000002,North West,True
+E08000004,Oldham,District,England,E12000002,North West,True
+E08000005,Rochdale,District,England,E12000002,North West,True
+E08000006,Salford,District,England,E12000002,North West,True
+E08000007,Stockport,District,England,E12000002,North West,True
+E08000008,Tameside,District,England,E12000002,North West,True
+E08000009,Trafford,District,England,E12000002,North West,True
+E08000010,Wigan,District,England,E12000002,North West,True
+E08000011,Knowsley,District,England,E12000002,North West,True
+E08000012,Liverpool,District,England,E12000002,North West,True
+E08000013,St Helens,District,England,E12000002,North West,True
+E08000014,Sefton,District,England,E12000002,North West,True
+E08000015,Wirral,District,England,E12000002,North West,True
+E08000017,Doncaster,District,England,E12000003,Yorkshire and The Humber,True
+E08000018,Rotherham,District,England,E12000003,Yorkshire and The Humber,True
+E08000021,Newcastle upon Tyne,District,England,E12000001,North East,True
+E08000022,North Tyneside,District,England,E12000001,North East,True
+E08000023,South Tyneside,District,England,E12000001,North East,True
+E08000024,Sunderland,District,England,E12000001,North East,True
+E08000025,Birmingham,District,England,E12000005,West Midlands Region,True
+E08000026,Coventry,District,England,E12000005,West Midlands Region,True
+E08000027,Dudley,District,England,E12000005,West Midlands Region,True
+E08000028,Sandwell,District,England,E12000005,West Midlands Region,True
+E08000029,Solihull,District,England,E12000005,West Midlands Region,True
+E08000030,Walsall,District,England,E12000005,West Midlands Region,True
+E08000031,Wolverhampton,District,England,E12000005,West Midlands Region,True
+E08000032,Bradford,District,England,E12000003,Yorkshire and The Humber,True
+E08000033,Calderdale,District,England,E12000003,Yorkshire and The Humber,True
+E08000034,Kirklees,District,England,E12000003,Yorkshire and The Humber,True
+E08000035,Leeds,District,England,E12000003,Yorkshire and The Humber,True
+E08000036,Wakefield,District,England,E12000003,Yorkshire and The Humber,True
+E08000037,Gateshead,District,England,E12000001,North East,True
+E08000038,Barnsley,District,England,E12000003,Yorkshire and The Humber,True
+E08000039,Sheffield,District,England,E12000003,Yorkshire and The Humber,True
+E09000001,City of London,District,England,E12000007,London,True
+E09000002,Barking and Dagenham,District,England,E12000007,London,True
+E09000003,Barnet,District,England,E12000007,London,True
+E09000004,Bexley,District,England,E12000007,London,True
+E09000005,Brent,District,England,E12000007,London,True
+E09000006,Bromley,District,England,E12000007,London,True
+E09000007,Camden,District,England,E12000007,London,True
+E09000008,Croydon,District,England,E12000007,London,True
+E09000009,Ealing,District,England,E12000007,London,True
+E09000010,Enfield,District,England,E12000007,London,True
+E09000011,Greenwich,District,England,E12000007,London,True
+E09000012,Hackney,District,England,E12000007,London,True
+E09000013,Hammersmith and Fulham,District,England,E12000007,London,True
+E09000014,Haringey,District,England,E12000007,London,True
+E09000015,Harrow,District,England,E12000007,London,True
+E09000016,Havering,District,England,E12000007,London,True
+E09000017,Hillingdon,District,England,E12000007,London,True
+E09000018,Hounslow,District,England,E12000007,London,True
+E09000019,Islington,District,England,E12000007,London,True
+E09000020,Kensington and Chelsea,District,England,E12000007,London,True
+E09000021,Kingston upon Thames,District,England,E12000007,London,True
+E09000022,Lambeth,District,England,E12000007,London,True
+E09000023,Lewisham,District,England,E12000007,London,True
+E09000024,Merton,District,England,E12000007,London,True
+E09000025,Newham,District,England,E12000007,London,True
+E09000026,Redbridge,District,England,E12000007,London,True
+E09000027,Richmond upon Thames,District,England,E12000007,London,True
+E09000028,Southwark,District,England,E12000007,London,True
+E09000029,Sutton,District,England,E12000007,London,True
+E09000030,Tower Hamlets,District,England,E12000007,London,True
+E09000031,Waltham Forest,District,England,E12000007,London,True
+E09000032,Wandsworth,District,England,E12000007,London,True
+E09000033,City of Westminster,District,England,E12000007,London,True
+E10000003,Cambridgeshire,Other aggregate,England,,,False
+E10000007,Derbyshire,Other aggregate,England,,,False
+E10000008,Devon,Other aggregate,England,,,False
+E10000011,East Sussex,Other aggregate,England,,,False
+E10000012,Essex,Other aggregate,England,,,False
+E10000013,Gloucestershire,Other aggregate,England,,,False
+E10000014,Hampshire,Other aggregate,England,,,False
+E10000015,Hertfordshire,Other aggregate,England,,,False
+E10000016,Kent,Other aggregate,England,,,False
+E10000017,Lancashire,Other aggregate,England,,,False
+E10000018,Leicestershire,Other aggregate,England,,,False
+E10000019,Lincolnshire,Other aggregate,England,,,False
+E10000020,Norfolk,Other aggregate,England,,,False
+E10000024,Nottinghamshire,Other aggregate,England,,,False
+E10000025,Oxfordshire,Other aggregate,England,,,False
+E10000028,Staffordshire,Other aggregate,England,,,False
+E10000029,Suffolk,Other aggregate,England,,,False
+E10000030,Surrey,Other aggregate,England,,,False
+E10000031,Warwickshire,Other aggregate,England,,,False
+E10000032,West Sussex,Other aggregate,England,,,False
+E10000034,Worcestershire,Other aggregate,England,,,False
+E11000001,Greater Manchester,Other aggregate,England,,,False
+E11000002,Merseyside,Other aggregate,England,,,False
+E11000003,South Yorkshire,Other aggregate,England,,,False
+E11000005,West Midlands,Other aggregate,England,,,False
+E11000006,West Yorkshire,Other aggregate,England,,,False
+E11000007,Tyne and Wear,Other aggregate,England,,,False
+E12000001,North East,Region,England,E12000001,North East,False
+E12000002,North West,Region,England,E12000002,North West,False
+E12000003,Yorkshire and The Humber,Region,England,E12000003,Yorkshire and The Humber,False
+E12000004,East Midlands,Region,England,E12000004,East Midlands,False
+E12000005,West Midlands Region,Region,England,E12000005,West Midlands Region,False
+E12000006,East of England,Region,England,E12000006,East of England,False
+E12000007,London,Region,England,E12000007,London,False
+E12000008,South East,Region,England,E12000008,South East,False
+E12000009,South West,Region,England,E12000009,South West,False
+E13000001,Inner London,Other aggregate,England,,,False
+E13000002,Outer London,Other aggregate,England,,,False
+E92000001,England,Nation,England,,,False
+K02000001,United Kingdom,UK,,,,False
+K03000001,Great Britain,Other aggregate,,,,False
+K04000001,England and Wales,Other aggregate,,,,False
+N09000001,Antrim and Newtownabbey,District,Northern Ireland,,,False
+N09000002,Armagh City Banbridge and Craigavon,District,Northern Ireland,,,False
+N09000003,Belfast,District,Northern Ireland,,,False
+N09000004,Causeway Coast and Glens,District,Northern Ireland,,,False
+N09000005,Derry City and Strabane,District,Northern Ireland,,,False
+N09000006,Fermanagh and Omagh,District,Northern Ireland,,,False
+N09000007,Lisburn and Castlereagh,District,Northern Ireland,,,False
+N09000008,Mid and East Antrim,District,Northern Ireland,,,False
+N09000009,Mid Ulster,District,Northern Ireland,,,False
+N09000010,Newry Mourne and Down,District,Northern Ireland,,,False
+N09000011,Ards and North Down,District,Northern Ireland,,,False
+N92000002,Northern Ireland,Nation,Northern Ireland,,,False
+S12000005,Clackmannanshire,District,Scotland,,,True
+S12000006,Dumfries and Galloway,District,Scotland,,,True
+S12000008,East Ayrshire,District,Scotland,,,True
+S12000010,East Lothian,District,Scotland,,,True
+S12000011,East Renfrewshire,District,Scotland,,,True
+S12000013,Na h-Eileanan Siar,District,Scotland,,,True
+S12000014,Falkirk,District,Scotland,,,True
+S12000017,Highland,District,Scotland,,,True
+S12000018,Inverclyde,District,Scotland,,,True
+S12000019,Midlothian,District,Scotland,,,True
+S12000020,Moray,District,Scotland,,,True
+S12000021,North Ayrshire,District,Scotland,,,True
+S12000023,Orkney Islands,District,Scotland,,,True
+S12000026,Scottish Borders,District,Scotland,,,True
+S12000027,Shetland Islands,District,Scotland,,,True
+S12000028,South Ayrshire,District,Scotland,,,True
+S12000029,South Lanarkshire,District,Scotland,,,True
+S12000030,Stirling,District,Scotland,,,True
+S12000033,City of Aberdeen,District,Scotland,,,True
+S12000034,Aberdeenshire,District,Scotland,,,True
+S12000035,Argyll and Bute,District,Scotland,,,True
+S12000036,City of Edinburgh,District,Scotland,,,True
+S12000038,Renfrewshire,District,Scotland,,,True
+S12000039,West Dunbartonshire,District,Scotland,,,True
+S12000040,West Lothian,District,Scotland,,,True
+S12000041,Angus,District,Scotland,,,True
+S12000042,City of Dundee,District,Scotland,,,True
+S12000045,East Dunbartonshire,District,Scotland,,,True
+S12000047,Fife,District,Scotland,,,True
+S12000048,Perth and Kinross,District,Scotland,,,True
+S12000049,City of Glasgow,District,Scotland,,,True
+S12000050,North Lanarkshire,District,Scotland,,,True
+S92000003,Scotland,Nation,Scotland,,,False
+W06000001,Isle of Anglesey,District,Wales,,,True
+W06000002,Gwynedd,District,Wales,,,True
+W06000003,Conwy,District,Wales,,,True
+W06000004,Denbighshire,District,Wales,,,True
+W06000005,Flintshire,District,Wales,,,True
+W06000006,Wrexham,District,Wales,,,True
+W06000008,Ceredigion,District,Wales,,,True
+W06000009,Pembrokeshire,District,Wales,,,True
+W06000010,Carmarthenshire,District,Wales,,,True
+W06000011,Swansea,District,Wales,,,True
+W06000012,Neath Port Talbot,District,Wales,,,True
+W06000013,Bridgend,District,Wales,,,True
+W06000014,Vale of Glamorgan,District,Wales,,,True
+W06000015,Cardiff,District,Wales,,,True
+W06000016,Rhondda Cynon Taf,District,Wales,,,True
+W06000018,Caerphilly,District,Wales,,,True
+W06000019,Blaenau Gwent,District,Wales,,,True
+W06000020,Torfaen,District,Wales,,,True
+W06000021,Monmouthshire,District,Wales,,,True
+W06000022,Newport,District,Wales,,,True
+W06000023,Powys,District,Wales,,,True
+W06000024,Merthyr Tydfil,District,Wales,,,True
+W92000004,Wales,Nation,Wales,,,False
