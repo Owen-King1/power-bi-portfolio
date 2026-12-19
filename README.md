@@ -10,7 +10,7 @@ This fictional engagement explores how a change in investment priorities could a
 
 [Read the business brief and KPI definitions](01-property-market-intelligence/documentation/business-requirements.md) · [Explore the project](01-property-market-intelligence/)
 
-[Explore the data](01-property-market-intelligence/data/) · [Reproduce the refresh](01-property-market-intelligence/documentation/refresh.md)
+[Power BI project](01-property-market-intelligence/powerbi/) · [Explore the data](01-property-market-intelligence/data/) · [Reproduce the refresh](01-property-market-intelligence/documentation/refresh.md)
 
 [Weekly data refresh and run history](01-property-market-intelligence/documentation/automation.md) · [Latest successful checks](01-property-market-intelligence/data/metadata/refresh_history.csv)
 

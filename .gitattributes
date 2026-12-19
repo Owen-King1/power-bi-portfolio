@@ -6,3 +6,7 @@
 *.csv text eol=lf
 *.topojson text eol=lf
 *.json text eol=lf
+*.pbip text eol=lf
+*.pbir text eol=lf
+*.pbism text eol=lf
+*.tmdl text eol=lf

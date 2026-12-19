@@ -1,0 +1,55 @@
+# UK Property Market Intelligence · Power BI development
+
+[Project overview](../) · [Business requirements](../documentation/business-requirements.md) · [Data dictionary](../data/)
+
+## Open the project
+
+Keep the complete [project folder](project/) together. Open **UKProperty.pbip** in Power BI Desktop. For a new checkout, use a short local path to leave room for nested visual files. The entry file points to UKProperty.Report, which uses a relative path to UKProperty.SemanticModel. No Python installation is needed to open the report.
+
+**Phase 6.1** · Verified in Power BI Desktop 2.160.1151.0. The opening page is Executive Overview. All eight canvases are intentionally empty. Desktop shows its add-data prompt until the first queries are loaded. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
+
+## Page plan
+
+| Order | Page | Decision or question |
+|---|---|---|
+| 1 | Executive Overview | Which markets merit the committee’s attention? |
+| 2 | Market Trends | How did growth compare with the UK over the same period? |
+| 3 | Geographic Intelligence | Which nearby markets deserve a closer look? |
+| 4 | Property Type Analysis | Which property types fit the budget? |
+| 5 | Affordability & Economics | How do prices compare with pay and inflation? |
+| 6 | Investment Opportunities | Why did an area make the shortlist? |
+| 7 | Investment Simulator | How sensitive is cash flow to financing assumptions? |
+| 8 | Market Explorer | Can an analyst reproduce a comparison? |
+
+Keep the main pages in this order on 1280 × 720 canvases. Add supporting drill-through and tooltip pages after the main pages. Preserve existing page identifiers when editing. Reserve branding and the theme for the design phase.
+
+## Development standards
+
+**Configured now.** The report uses [enhanced PBIR](https://learn.microsoft.com/en-us/power-bi/developer/embedded/projects-enhanced-report-format) and the semantic model uses TMDL. Model culture and source query culture are en-GB. Automatic date tables are disabled in project metadata. The model discourages implicit measures. These settings apply to this project.
+
+**Power Query conventions for subsequent stages**
+
+| Group | Example | Load policy |
+|---|---|---|
+| 00 Parameters | pGitHubRef | Configuration only |
+| 01 Functions | fnReadCsv | Reusable functions only |
+| 02 Staging | stgHousePrices | Reference from model queries and disable load |
+| 03 Dimensions | DimGeography | Load once per unique business key |
+| 04 Facts | FactHousePrices | Load at the documented grain |
+| 05 Monitoring | RefreshHistory | Separate pipeline checks from observation dates |
+
+Use Import mode for the published files. Keep the web host static and use relative paths. Store no credentials or local developer paths in the model. Declare column types explicitly. Read ISO dates and decimal points consistently. Preserve geography codes as text, maintain nulls, and raise a useful error for missing required columns.
+
+**Model and measures**
+
+- Define grain and keys before building relationships. Use one-to-many relationships with single-direction filtering from dimensions. Document exceptions. Use a dedicated daily DimDate and handle annual earnings and quarterly Northern Ireland prices explicitly.
+- Use singular business names for fields, hide technical keys and describe measures. Prefer explicit measures such as [Average Price GBP] and [Annual Growth %]. Group measures by business topic. Use numeric formats for GBP, percentages and percentage-point gaps. Convert source percentage points to ratios once.
+- Use official aggregate prices for the selected level. Never sum overlapping geographies or average local averages to produce national figures. Return blank for unsupported comparisons. Label the latest eligible reference period for each measure.
+- Treat the area code as the map key. Show units, filter context, keyboard order and descriptive alt text. Pair colour with a label or symbol. Keep observed prices and hypothetical scenarios visibly distinct.
+
+## Review before committing
+
+1. Save in Desktop and close it before editing project files externally. Reopen after external changes to avoid overwriting them with an older in-memory version.
+2. Run `python powerbi/check_project.py` from the property project directory. This offline check covers file references, main page order, sizes and model defaults. It does not execute Power Query or DAX.
+3. Inspect the Git diff. Keep report definitions, model definitions and intentionally shared resources. Exclude caches, local settings, pending query edits and credentials. Keep any future release PBIX separate from the editable project.
+4. Reopen in Desktop. Once queries exist, refresh and compare representative numbers with the [source checks](../documentation/refresh.md). Check empty selections, benchmark behaviour and accessibility before each report release.

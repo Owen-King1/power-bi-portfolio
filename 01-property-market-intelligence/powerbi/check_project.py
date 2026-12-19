@@ -1,0 +1,52 @@
+"""Offline checks for the shared UK Property Desktop project."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent / "project"
+MAIN = [
+    "Executive Overview", "Market Trends", "Geographic Intelligence",
+    "Property Type Analysis", "Affordability & Economics",
+    "Investment Opportunities", "Investment Simulator", "Market Explorer",
+]
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check(root):
+    entry = read(root / "UKProperty.pbip")
+    report = root / entry["artifacts"][0]["report"]["path"]
+    require(report.resolve() == root / "UKProperty.Report", "Unexpected report path")
+    ref = read(report / "definition.pbir")["datasetReference"]["byPath"]["path"]
+    model = (report / ref).resolve()
+    require(not Path(ref).is_absolute() and model == root / "UKProperty.SemanticModel",
+            "The model must be linked by a relative project path")
+    read(model / "definition.pbism")
+    for file in ("version.json", "report.json"):
+        read(report / "definition" / file)
+    pages = report / "definition" / "pages"
+    index = read(pages / "pages.json")
+    order = index["pageOrder"]
+    require(len(order) == len(set(order)) and len(order) >= len(MAIN), "Invalid page list")
+    require(index["activePageName"] == order[0], "Open on Executive Overview")
+    for key, title in zip(order, MAIN):
+        page = read(pages / key / "page.json")
+        require((page["name"], page["displayName"]) == (key, title), f"Check page {title}")
+        require((page["width"], page["height"]) == (1280, 720), f"Check canvas {title}")
+    definition = model / "definition"
+    require((definition / "database.tmdl").is_file(), "Missing database definition")
+    lines = {s.strip() for s in (definition / "model.tmdl").read_text(encoding="utf-8-sig").splitlines()}
+    for setting in ("culture: en-GB", "sourceQueryCulture: en-GB",
+                    "discourageImplicitMeasures", "annotation __PBI_TimeIntelligenceEnabled = 0"):
+        require(setting in lines, f"Check model setting {setting}")
+    print(f"Verified project references, {len(MAIN)} main canvases and model defaults.")
+
+
+if __name__ == "__main__":
+    check(ROOT)
