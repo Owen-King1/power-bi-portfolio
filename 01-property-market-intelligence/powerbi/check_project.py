@@ -56,6 +56,14 @@ def check(root):
                       f'Type="{kind}"', "queryGroup: '00 Parameters'"):
             require(token in block, f"Check {name} metadata: {token}")
     require("expression cfgDataPath =" in expressions, "Missing GitHub relative path")
+    require("queryGroup '01 Functions'" in lines, "Missing function group")
+    for name in ("fnGetFile", "fnReadCsv", "fnReadJson", "fnValidateSchema", "fnApplyDataTypes"):
+        label = f"expression {name} ="
+        require(expressions.count(label) == 1, f"Expected one {name}")
+        block = expressions.split(label)[1].split("\nexpression ")[0]
+        for token in ("=>", "queryGroup: '01 Functions'", "PBI_ResultType = Function"):
+            require(token in block, f"Check {name} metadata: {token}")
+    print("Verified the five shared M function definitions.")
     print("Verified five required Power Query parameters and the path query.")
     print(f"Verified project references, {len(MAIN)} main canvases and model defaults.")
 

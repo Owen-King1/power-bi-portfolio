@@ -39,3 +39,104 @@ expression cfgDataPath = Text.Combine({pGitHubOwner, pRepository, pGitHubRef, pD
 	queryGroup: '00 Parameters'
 
 	annotation PBI_ResultType = Text
+
+/// Fetch a non-empty binary from the configured public data folder. Supply a relative path, for example processed/inflation.csv.
+expression fnGetFile =
+		(filePath as text) as binary =>
+		let
+		    relative = cfgDataPath & filePath,
+		    segments = Text.Split(relative, "/"),
+		    invalid = List.AnyTrue(List.Transform(segments, each
+		        List.Contains({"", ".", ".."}, _) or Text.Trim(_) <> _ or Text.Clean(_) <> _
+		        or Text.PositionOfAny(_, {":", "?", "#", "%", "\"}) >= 0)),
+		    response = if invalid then
+		        error Error.Record("InvalidPath", "Use a relative path inside the data folder.", [File=filePath])
+		    else
+		        try Binary.Buffer(Web.Contents("https://raw.githubusercontent.com", [
+		            RelativePath=relative, Timeout=#duration(0,0,2,0)])),
+		    content = if response[HasError] then
+		        error Error.Record("FileDownload", "Cannot retrieve " & filePath, [File=filePath, Cause=response[Error]])
+		    else response[Value]
+		in
+		    if Binary.Length(content) = 0 then error Error.Record("EmptyFile", "Empty file: " & filePath)
+		    else content
+	lineageTag: 50eae3c4-46f6-46a8-b2d9-707ab7adf4b0
+	queryGroup: '01 Functions'
+
+	annotation PBI_ResultType = Function
+
+/// Read a UTF-8 comma-delimited file. Promote unique headers and optionally enforce the expected columns.
+expression fnReadCsv =
+		(filePath as text, optional requiredColumns as nullable list, optional strict as nullable logical) as table =>
+		let
+		    content = fnGetFile(filePath),
+		    parsed = Csv.Document(content, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    headers = if Table.IsEmpty(parsed) then {} else Record.FieldValues(Table.First(parsed)),
+		    invalid = List.IsEmpty(headers) or List.Count(headers) <> List.Count(List.Distinct(headers))
+		        or List.AnyTrue(List.Transform(headers, each _ = null or Text.Trim(_) = "")),
+		    promoted = if invalid then error Error.Record("CsvHeader", "Missing or duplicate headers in " & filePath)
+		        else Table.PromoteHeaders(parsed, [PromoteAllScalars=true, Culture="en-GB"])
+		in
+		    if requiredColumns <> null then fnValidateSchema(promoted, requiredColumns, strict, filePath)
+		    else if strict = true then error Error.Record("SchemaContract", "Strict mode requires expected columns.")
+		    else promoted
+	lineageTag: 3c5f40f7-40bc-4cff-a906-055d29fee6a5
+	queryGroup: '01 Functions'
+
+	annotation PBI_ResultType = Function
+
+/// Decode UTF-8 JSON, preserving records and lists. Supports the source manifest and TopoJSON.
+expression fnReadJson =
+		(filePath as text) as any =>
+		let
+		    content = fnGetFile(filePath),
+		    parsed = if Binary.Length(content) > 0 then try Json.Document(content, TextEncoding.Utf8) else null
+		in
+		    if parsed[HasError] then error Error.Record("InvalidJson", "Cannot parse " & filePath, [Cause=parsed[Error]])
+		    else parsed[Value]
+	lineageTag: a137c308-baef-41ad-8265-8f22535aa627
+	queryGroup: '01 Functions'
+
+	annotation PBI_ResultType = Function
+
+/// Require named columns. Strict mode also rejects unexpected columns. Return the original table unchanged on success.
+expression fnValidateSchema =
+		(inputTable as table, requiredColumns as list, optional strict as nullable logical, optional sourceName as nullable text) as table =>
+		let
+		    label = sourceName ?? "input table",
+		    valid = List.AllTrue(List.Transform(requiredColumns, each _ is text and Text.Trim(_) <> ""))
+		        and List.Count(List.Distinct(requiredColumns)) = List.Count(requiredColumns),
+		    actual = Table.ColumnNames(inputTable),
+		    missing = List.Difference(requiredColumns, actual),
+		    extra = List.Difference(actual, requiredColumns)
+		in
+		    if not valid then error Error.Record("SchemaContract", "Specify distinct non-empty column names for " & label)
+		    else if not List.IsEmpty(missing) or (strict = true and not List.IsEmpty(extra)) then
+		        error Error.Record("SchemaMismatch", "Column mismatch in " & label, [Missing=missing, Unexpected=extra])
+		    else inputTable
+	lineageTag: 613f1d77-4961-4e89-aef5-d1c7c5852ca0
+	queryGroup: '01 Functions'
+
+	annotation PBI_ResultType = Function
+
+/// Apply column and type pairs with en-GB as the default culture. Fail on conversion errors and preserve nulls.
+expression fnApplyDataTypes =
+		(inputTable as table, typePairs as list, optional culture as nullable text, optional sourceName as nullable text) as table =>
+		let
+		    label = sourceName ?? "input table",
+		    valid = List.AllTrue(List.Transform(typePairs, each _ is list and List.Count(_) = 2
+		        and _{0} is text and _{1} is type)),
+		    columns = if valid then List.Transform(typePairs, each _{0})
+		        else error Error.Record("TypeContract", "Expected column and type pairs for " & label),
+		    checked = fnValidateSchema(inputTable, columns, false, label),
+		    converted = Table.TransformColumnTypes(checked, typePairs, culture ?? "en-GB"),
+		    failures = Table.SelectRowsWithErrors(converted, columns)
+		in
+		    if List.IsEmpty(columns) then inputTable
+		    else if Table.IsEmpty(failures) then converted
+		    else error Error.Record("TypeConversion", "Invalid value in " & label,
+		        [Columns=List.Select(columns, (col) => (try Record.Field(Table.First(failures), col))[HasError])])
+	lineageTag: 33a5f3f5-0d81-4c9e-a1c0-78c40793d539
+	queryGroup: '01 Functions'
+
+	annotation PBI_ResultType = Function

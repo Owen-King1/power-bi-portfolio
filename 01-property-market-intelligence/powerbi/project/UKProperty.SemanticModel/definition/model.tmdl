@@ -6,6 +6,8 @@ model Model
 
 queryGroup '00 Parameters'
 
+queryGroup '01 Functions'
+
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["pGitHubOwner","pRepository","pGitHubRef","pDataFolder","pStartDate","cfgDataPath"]
+annotation PBI_QueryOrder = ["pGitHubOwner","pRepository","pGitHubRef","pDataFolder","pStartDate","cfgDataPath","fnGetFile","fnReadCsv","fnReadJson","fnValidateSchema","fnApplyDataTypes"]
