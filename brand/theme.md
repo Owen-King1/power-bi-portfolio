@@ -6,7 +6,7 @@
 
 ![Approved palette and typography specimen with Hartlepool and UK annual growth](pine-copper.png)
 
-The image is the approved design study. The property report has the theme embedded and eight empty pages awaiting layout.
+The image is the approved design study. The property report has the theme embedded and [eight page templates](../01-property-market-intelligence/powerbi/navigation.md).
 
 ## Apply to another report
 
