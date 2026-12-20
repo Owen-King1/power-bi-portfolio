@@ -12,6 +12,15 @@ queryGroup '02 Staging'
 
 queryGroup '02a Transformations'
 
+queryGroup '03 Dimensions'
+
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["pGitHubOwner","pRepository","pGitHubRef","pDataFolder","pStartDate","cfgDataPath","fnGetFile","fnReadCsv","fnReadJson","fnValidateSchema","fnApplyDataTypes","stgHousePrices","stgSalesVolumes","stgPropertyPrices","stgBuyerTypes","stgPurchaseMethods","stgPropertyConditions","stgInterestRates","stgBankRateChanges","stgInflation","stgEarnings","stgRentalPrices","stgGeography","stgPropertyTypes","stgEvents","stgDataQuality","stgRefreshHistory","stgCoverage","stgSourceManifest","fnUnpivotSegments","fnReportingPeriod","trPropertyPrices","trBuyerTypes","trPurchaseMethods","trPropertyConditions","trHousePrices","trSalesVolumes","trRentalPrices","trInflation","trInterestRates","trBankRateChanges","trEarnings","trDataQuality","trEvents"]
+annotation PBI_QueryOrder = ["pGitHubOwner","pRepository","pGitHubRef","pDataFolder","pStartDate","cfgDataPath","fnGetFile","fnReadCsv","fnReadJson","fnValidateSchema","fnApplyDataTypes","stgHousePrices","stgSalesVolumes","stgPropertyPrices","stgBuyerTypes","stgPurchaseMethods","stgPropertyConditions","stgInterestRates","stgBankRateChanges","stgInflation","stgEarnings","stgRentalPrices","stgGeography","stgPropertyTypes","stgEvents","stgDataQuality","stgRefreshHistory","stgCoverage","stgSourceManifest","fnUnpivotSegments","fnReportingPeriod","trPropertyPrices","trBuyerTypes","trPurchaseMethods","trPropertyConditions","trHousePrices","trSalesVolumes","trRentalPrices","trInflation","trInterestRates","trBankRateChanges","trEarnings","trDataQuality","trEvents","DimDate","DimGeography","DimPropertyType","DimBuyerType","DimPurchaseMethod","DimBuildStatus"]
+
+ref table DimDate
+ref table DimGeography
+ref table DimPropertyType
+ref table DimBuyerType
+ref table DimPurchaseMethod
+ref table DimBuildStatus

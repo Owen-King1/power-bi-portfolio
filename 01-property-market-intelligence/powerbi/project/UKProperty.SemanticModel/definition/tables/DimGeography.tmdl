@@ -1,0 +1,70 @@
+/// One row per published geography code. Use the screening flag to restrict investment comparisons.
+table DimGeography
+	lineageTag: 3f0b7025-6493-4e1a-b5e4-c572c496193d
+
+	column 'Area code'
+		dataType: string
+		lineageTag: 0bca9576-9474-4ee4-a10e-d262eb84fd85
+		sourceColumn: AreaCode
+		summarizeBy: none
+		isKey
+		isNullable: false
+		isHidden
+
+	column 'Area'
+		dataType: string
+		lineageTag: aefc705f-9659-42f1-8692-85fc43412675
+		sourceColumn: RegionName
+		summarizeBy: none
+
+	column 'Geography level'
+		dataType: string
+		lineageTag: 807c6272-4a25-40ef-9947-f17013178906
+		sourceColumn: Level
+		summarizeBy: none
+
+	column 'Country'
+		dataType: string
+		lineageTag: 124fc17f-abc0-456d-aa21-5fd20de51c17
+		sourceColumn: Country
+		summarizeBy: none
+
+	column 'English region code'
+		dataType: string
+		lineageTag: b45c99aa-8a8d-41b1-82c5-542c31fd50c3
+		sourceColumn: EnglishRegionCode
+		summarizeBy: none
+		isHidden
+
+	column 'English region'
+		dataType: string
+		lineageTag: 608e6b67-5c97-4d8d-a2b7-707af18076cb
+		sourceColumn: EnglishRegion
+		summarizeBy: none
+
+	column 'Screening area'
+		dataType: boolean
+		lineageTag: 51eaa7ae-f5d8-420a-922f-af09dfdaed12
+		sourceColumn: ScreeningArea
+		summarizeBy: none
+
+	hierarchy 'Geography'
+		lineageTag: e92baaf0-b6fb-4c55-b6d2-e56243415be9
+
+		level 'Country'
+			ordinal: 0
+			column: 'Country'
+			lineageTag: aa08be62-720c-4126-8cf1-d75fa70a8bfd
+
+		level 'Area'
+			ordinal: 1
+			column: 'Area'
+			lineageTag: 2f688e64-88a3-4c6d-bff3-71fe9a5a4bfa
+
+	partition DimGeography = m
+		mode: import
+		queryGroup: '03 Dimensions'
+		source =
+			stgGeography
+
+	annotation PBI_ResultType = Table

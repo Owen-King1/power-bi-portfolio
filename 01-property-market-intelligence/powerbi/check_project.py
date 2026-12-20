@@ -91,6 +91,26 @@ def check(root):
                 f"Check {name} configuration")
         require("stg" + name[2:] in block and "Web.Contents(" not in block,
                 f"Reference the corresponding staging query in {name}")
+    dimensions = {
+        "DimDate": "Date", "DimGeography": "AreaCode",
+        "DimPropertyType": "PropertyTypeCode", "DimBuyerType": "BuyerTypeCode",
+        "DimPurchaseMethod": "PurchaseMethodCode", "DimBuildStatus": "BuildStatusCode",
+    }
+    require("queryGroup '03 Dimensions'" in lines, "Missing dimension group")
+    for name, key in dimensions.items():
+        require(f"ref table {name}" in lines, f"Missing table reference for {name}")
+        table = (definition / "tables" / f"{name}.tmdl").read_text(encoding="utf-8-sig")
+        for token in (f"table {name}", f"partition {name} = m", "mode: import",
+                      "queryGroup: '03 Dimensions'"):
+            require(token in table, f"Check {name} import configuration")
+        columns = table.split("column '")[1:]
+        keys = [c for c in columns if "isKey" in c]
+        require(len(keys) == 1 and f"sourceColumn: {key}" in keys[0]
+                and "isNullable: false" in keys[0], f"Check {name} key")
+        if name == "DimDate":
+            require("dataCategory: Time" in table and "hierarchy 'Calendar'" in table,
+                    "Check calendar metadata")
+    print("Verified six dimension tables and their keys.")
     print("Verified seven shared functions and thirteen transformation references.")
     print("Verified five required Power Query parameters and the path query.")
     print(f"Verified project references, {len(MAIN)} main canvases and model defaults.")

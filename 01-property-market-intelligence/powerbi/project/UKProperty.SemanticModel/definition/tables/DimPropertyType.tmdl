@@ -1,0 +1,39 @@
+/// Property categories from the published HPI lookup.
+table DimPropertyType
+	lineageTag: b5e87c56-6585-4e3e-92f5-23a0a2473d17
+
+	column 'Property type code'
+		dataType: string
+		lineageTag: fcd11c31-b83f-49ab-872f-e9b4bc489e4e
+		sourceColumn: PropertyTypeCode
+		summarizeBy: none
+		isKey
+		isNullable: false
+		isHidden
+
+	column 'Property type'
+		dataType: string
+		lineageTag: 9647b418-b63f-495a-9c2f-ff553aaec859
+		sourceColumn: PropertyType
+		summarizeBy: none
+		sortByColumn: 'Sort order'
+
+	column 'Sort order'
+		dataType: int64
+		lineageTag: 47cac760-fc30-4131-bda5-973870aee5b6
+		sourceColumn: SortOrder
+		summarizeBy: none
+		isHidden
+
+	partition DimPropertyType = m
+		mode: import
+		queryGroup: '03 Dimensions'
+		source =
+			let
+			    Named = Table.RenameColumns(stgPropertyTypes, {{"Prefix","PropertyTypeCode"},{"Label","PropertyType"}}),
+			    Order = {"Detached","SemiDetached","Terraced","Flat"},
+			    Sorted = Table.AddColumn(Named, "SortOrder", each List.PositionOf(Order,[PropertyTypeCode]) + 1, Int64.Type)
+			in
+			    Sorted
+
+	annotation PBI_ResultType = Table

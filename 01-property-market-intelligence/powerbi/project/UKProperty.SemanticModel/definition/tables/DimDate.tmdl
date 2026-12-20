@@ -1,0 +1,137 @@
+/// Daily calendar spanning complete source years. Use In reporting window for the configured start.
+table DimDate
+	lineageTag: f8448d41-085d-48ad-9c13-789bbeb50b80
+	dataCategory: Time
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 0c07ce23-f0cc-4721-b3be-99c94c5eef1b
+		sourceColumn: Date
+		summarizeBy: none
+		isKey
+		isNullable: false
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Year'
+		dataType: int64
+		lineageTag: 740c5d1c-9b11-454b-aafb-2d55d367284a
+		sourceColumn: Year
+		summarizeBy: none
+
+	column 'Quarter'
+		dataType: string
+		lineageTag: 23328614-2719-4bcc-b84c-a824a502f38e
+		sourceColumn: Quarter
+		summarizeBy: none
+
+	column 'Month number'
+		dataType: int64
+		lineageTag: eeaaaa4c-23b9-45b5-a4d8-169ee5098c47
+		sourceColumn: MonthNumber
+		summarizeBy: none
+		isHidden
+
+	column 'Month'
+		dataType: string
+		lineageTag: cb0dd34b-a5c6-4480-8b7e-821805f65f18
+		sourceColumn: Month
+		summarizeBy: none
+		sortByColumn: 'Month number'
+
+	column 'Year month key'
+		dataType: int64
+		lineageTag: 2a799651-2fd1-4691-9f48-cf53b7235140
+		sourceColumn: YearMonth
+		summarizeBy: none
+		isHidden
+
+	column 'Month year'
+		dataType: string
+		lineageTag: 4d74b4cf-e8db-4c1c-8376-2d68b425b01c
+		sourceColumn: MonthYear
+		summarizeBy: none
+		sortByColumn: 'Year month key'
+
+	column 'Month start'
+		dataType: dateTime
+		lineageTag: c8afc059-7ba1-426b-bf15-80089840df1f
+		sourceColumn: MonthStart
+		summarizeBy: none
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month end'
+		dataType: dateTime
+		lineageTag: 712b9118-e3f5-4eba-b331-3359b8d8c7e2
+		sourceColumn: MonthEnd
+		summarizeBy: none
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Quarter end'
+		dataType: dateTime
+		lineageTag: f3f97b87-1e32-4b5d-b11e-76de61f9fcf9
+		sourceColumn: QuarterEnd
+		summarizeBy: none
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'In reporting window'
+		dataType: boolean
+		lineageTag: e4e2555c-c266-4f43-aba4-53c70174b894
+		sourceColumn: InReportingWindow
+		summarizeBy: none
+
+	hierarchy 'Calendar'
+		lineageTag: 39de0ba9-ce0f-4687-9cf9-2e14a84bdadb
+
+		level 'Year'
+			ordinal: 0
+			column: 'Year'
+			lineageTag: b3d1f152-6c97-4003-8826-a2ba6db7a861
+
+		level 'Quarter'
+			ordinal: 1
+			column: 'Quarter'
+			lineageTag: 019939c5-6c81-4438-9f13-412481601931
+
+		level 'Month'
+			ordinal: 2
+			column: 'Month'
+			lineageTag: d306b6c6-d4c5-4d63-bff5-8b63bf6f223c
+
+		level 'Date'
+			ordinal: 3
+			column: 'Date'
+			lineageTag: 40b40201-dd1b-4505-9466-88283ccf681e
+
+	partition DimDate = m
+		mode: import
+		queryGroup: '03 Dimensions'
+		source =
+			let
+			    Coverage = Table.Buffer(stgCoverage),
+			    Years = List.Transform(List.RemoveNulls(Coverage[First] & Coverage[Last]), each Number.FromText(Text.Start(_, 4), "en-GB")),
+			    Start = #date(List.Min(Years & {Date.Year(pStartDate)}), 1, 1),
+			    Finish = #date(List.Max(Years & {Date.Year(pStartDate)}), 12, 31),
+			    Days = List.Dates(Start, Duration.Days(Finish - Start) + 1, #duration(1,0,0,0)),
+			    Calendar = Table.FromColumns({Days}, type table [Date=date]),
+			    Year = Table.AddColumn(Calendar, "Year", each Date.Year([Date]), Int64.Type),
+			    Quarter = Table.AddColumn(Year, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+			    Numbered = Table.AddColumn(Quarter, "MonthNumber", each Date.Month([Date]), Int64.Type),
+			    Month = Table.AddColumn(Numbered, "Month", each Date.MonthName([Date], "en-GB"), type text),
+			    Key = Table.AddColumn(Month, "YearMonth", each [Year] * 100 + [MonthNumber], Int64.Type),
+			    Label = Table.AddColumn(Key, "MonthYear", each Date.ToText([Date], "MMM yyyy", "en-GB"), type text),
+			    First = Table.AddColumn(Label, "MonthStart", each Date.StartOfMonth([Date]), type date),
+			    Last = Table.AddColumn(First, "MonthEnd", each Date.EndOfMonth([Date]), type date),
+			    Ended = Table.AddColumn(Last, "QuarterEnd", each Date.EndOfQuarter([Date]), type date),
+			    Window = Table.AddColumn(Ended, "InReportingWindow", each [Date] >= pStartDate, type logical)
+			in
+			    Window
+
+	annotation PBI_ResultType = Table

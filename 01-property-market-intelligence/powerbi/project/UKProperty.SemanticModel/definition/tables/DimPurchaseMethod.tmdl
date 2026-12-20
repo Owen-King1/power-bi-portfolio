@@ -1,0 +1,35 @@
+/// One row per purchase method code used by the HPI unpivot.
+table DimPurchaseMethod
+	lineageTag: 7176dab0-d3e9-42f7-b6f5-9ff1212ff112
+
+	column 'Purchase method code'
+		dataType: string
+		lineageTag: 740c5d5f-b985-4c60-87cd-005bb3064862
+		sourceColumn: PurchaseMethodCode
+		summarizeBy: none
+		isKey
+		isNullable: false
+		isHidden
+
+	column 'Purchase method'
+		dataType: string
+		lineageTag: c17aea43-27c3-4129-a4c2-32ceee18a712
+		sourceColumn: PurchaseMethod
+		summarizeBy: none
+		sortByColumn: 'Sort order'
+
+	column 'Sort order'
+		dataType: int64
+		lineageTag: 5961c839-f911-4f93-9776-7bba7edcfafd
+		sourceColumn: SortOrder
+		summarizeBy: none
+		isHidden
+
+	partition DimPurchaseMethod = m
+		mode: import
+		queryGroup: '03 Dimensions'
+		source =
+			#table(type table [PurchaseMethodCode=text, PurchaseMethod=text, SortOrder=Int64.Type],
+			    {{"Cash", "Cash", 1}, {"Mortgage", "Mortgage", 2}})
+
+	annotation PBI_ResultType = Table
