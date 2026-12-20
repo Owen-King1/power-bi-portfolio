@@ -6,7 +6,7 @@
 
 Keep the complete [project folder](project/) together. Open **UKProperty.pbip** in Power BI Desktop. For a new checkout, use a short local path to leave room for nested visual files. The entry file points to UKProperty.Report, which uses a relative path to UKProperty.SemanticModel. No Python installation is needed to open the report.
 
-**Phase 8.3 ready for review** · The [Whitfell Analytics theme](../../brand/theme.md) is embedded in this report. Phase 8.2 approved Pine & Copper with Georgia and Segoe UI.
+**Phase 8.3 approved** · The [Whitfell Analytics theme](../../brand/theme.md) is embedded in this report. Phase 8.2 approved Pine & Copper with Georgia and Segoe UI.
 
 **Phase 7 approved** · All 87 measures are implemented. See the [integrated review](dax/review.md), [development standards](dax/) and [measure catalogue](dax/measures.csv).
 

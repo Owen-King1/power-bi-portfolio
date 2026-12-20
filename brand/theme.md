@@ -1,6 +1,6 @@
 # Whitfell Analytics · Pine & Copper
 
-**Phase 8.2 approved · Phase 8.3 ready for review**
+**Phase 8.2 approved · Phase 8.3 approved**
 
 [Download the reusable JSON](https://raw.githubusercontent.com/Owen-King1/power-bi-portfolio/main/brand/Whitfell-Pine-Copper.json) · [View source](Whitfell-Pine-Copper.json) · [Property project](../01-property-market-intelligence/powerbi/)
 
