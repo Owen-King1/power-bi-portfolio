@@ -1,5 +1,6 @@
 """Offline checks for the shared UK Property Desktop project."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "project"
@@ -30,7 +31,7 @@ def check_relationships(model, definition, dimensions):
             role = {"FactEarnings": "PeriodEnd", "FactBankRateChanges": "EffectiveDate"}
             expected.add((fact, role.get(fact, "Date"), "DimDate", True))
         if fact not in national:
-            expected.add((fact, "AreaCode", "DimGeography", True))
+            expected.add((fact, "AreaKey", "DimGeography", True))
     for fact, dim in segments.items():
         expected.add((fact, dimensions[dim], dim, True))
     expected.update({("FactInterestRates", "EffectiveDate", "DimDate", False),
@@ -68,6 +69,36 @@ def check_relationships(model, definition, dimensions):
     require(set(n["nodeIndex"] for n in views[0]["nodes"]) == facts | set(dimensions),
             "Incomplete model overview")
     print(f"Verified {len(ids)} single-direction relationships and {len(views)} layouts.")
+
+
+def check_metadata(definition):
+    total = hidden = grouped = 0
+    for path in (definition / "tables").glob("*.tmdl"):
+        text = path.read_text(encoding="utf-8-sig")
+        require(text.startswith("/// "), f"Missing table description in {path.name}")
+        blocks = re.split(r"(?=^\tcolumn )", text, flags=re.M)
+        require(len(blocks) - 1 == len(re.findall(r"^\t/// .+\n\tcolumn ", text, re.M)),
+                f"Missing field descriptions in {path.name}")
+        for block in blocks[1:]:
+            props = dict(s.strip().split(": ", 1) for s in block.splitlines() if ": " in s)
+            key = props["sourceColumn"]
+            label = f"{path.stem}.{key}"
+            total += 1
+            hidden += "isHidden" in block
+            grouped += "displayFolder" in props
+            require(props["summarizeBy"] == "none", f"Unexpected summarisation in {label}")
+            if key == "AreaKey":
+                require("isHidden" in block and props["dataType"] == "int64", label)
+            if key == "AreaCode":
+                require(path.stem == "DimGeography" and props["dataType"] == "string"
+                        and "isHidden" not in block, label)
+            if key == "PeriodEnd":
+                require(path.stem == "FactEarnings", f"Redundant period end in {label}")
+            if props["dataType"] == "decimal":
+                require("£" in props.get("formatString", ""), label)
+            if key in {"MonthlyGrowth", "AnnualGrowth", "CoefficientOfVariation", "BankRate"}:
+                require(props.get("formatString") == "0.00%", label)
+    print(f"Verified {total} described columns, {hidden} hidden and {grouped} in folders.")
 
 
 def check(root):
@@ -109,7 +140,7 @@ def check(root):
     require("expression cfgDataPath =" in expressions, "Missing GitHub relative path")
     require("queryGroup '01 Functions'" in lines, "Missing function group")
     for name in ("fnGetFile", "fnReadCsv", "fnReadJson", "fnValidateSchema", "fnApplyDataTypes",
-                 "fnUnpivotSegments", "fnReportingPeriod"):
+                 "fnUnpivotSegments", "fnReportingPeriod", "fnAddAreaKey"):
         label = f"expression {name} ="
         require(expressions.count(label) == 1, f"Expected one {name}")
         block = expressions.split(label)[1].split("\nexpression ")[0]
@@ -143,7 +174,7 @@ def check(root):
         require("stg" + name[2:] in block and "Web.Contents(" not in block,
                 f"Reference the corresponding staging query in {name}")
     dimensions = {
-        "DimDate": "Date", "DimGeography": "AreaCode",
+        "DimDate": "Date", "DimGeography": "AreaKey",
         "DimPropertyType": "PropertyTypeCode", "DimBuyerType": "BuyerTypeCode",
         "DimPurchaseMethod": "PurchaseMethodCode", "DimBuildStatus": "BuildStatusCode",
     }
@@ -172,13 +203,16 @@ def check(root):
         require(fields and len(fields) == len(set(fields)) == table.count("summarizeBy: none"),
                 f"Check column uniqueness and aggregation defaults in {name}")
         columns = ", ".join(json.dumps(field) for field in fields)
+        if "AreaKey" in fields:
+            source = f"fnAddAreaKey({source})"
         for token in (f"table {name}", f"partition {name} = m", "mode: import",
                       "queryGroup: '04 Facts'", f"Table.SelectColumns({source}, {{{columns}}})"):
             require(token in table, f"Check {name} projection and partition")
     print("Verified thirteen fact partitions and field mappings.")
     check_relationships(model, definition, dimensions)
+    check_metadata(definition)
     print("Verified six dimension tables and their keys.")
-    print("Verified seven shared functions and thirteen transformation references.")
+    print("Verified eight shared functions and thirteen transformation references.")
     print("Verified five required Power Query parameters and the path query.")
     print(f"Verified project references, {len(MAIN)} main canvases and model defaults.")
 

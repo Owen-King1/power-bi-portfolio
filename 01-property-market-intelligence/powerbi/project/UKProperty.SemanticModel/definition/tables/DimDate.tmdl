@@ -3,29 +3,37 @@ table DimDate
 	lineageTag: f8448d41-085d-48ad-9c13-789bbeb50b80
 	dataCategory: Time
 
+	/// Calendar day. Monthly observations use the first day of the reference month.
 	column 'Date'
 		dataType: dateTime
 		lineageTag: 0c07ce23-f0cc-4721-b3be-99c94c5eef1b
 		sourceColumn: Date
 		summarizeBy: none
+		displayFolder: Calendar
 		isKey
 		isNullable: false
 		formatString: dd MMM yyyy
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Calendar year of the observation.
 	column 'Year'
 		dataType: int64
 		lineageTag: 740c5d1c-9b11-454b-aafb-2d55d367284a
 		sourceColumn: Year
 		summarizeBy: none
+		displayFolder: Calendar
+		formatString: 0
 
+	/// Calendar quarter. Include year when comparing periods.
 	column 'Quarter'
 		dataType: string
 		lineageTag: 23328614-2719-4bcc-b84c-a824a502f38e
 		sourceColumn: Quarter
 		summarizeBy: none
+		displayFolder: Calendar
 
+	/// January equals 1. Sort key for the month name.
 	column 'Month number'
 		dataType: int64
 		lineageTag: eeaaaa4c-23b9-45b5-a4d8-169ee5098c47
@@ -33,13 +41,16 @@ table DimDate
 		summarizeBy: none
 		isHidden
 
+	/// English month name sorted from January to December.
 	column 'Month'
 		dataType: string
 		lineageTag: cb0dd34b-a5c6-4480-8b7e-821805f65f18
 		sourceColumn: Month
 		summarizeBy: none
+		displayFolder: Calendar
 		sortByColumn: 'Month number'
 
+	/// Numeric YYYYMM sort key for the month and year label.
 	column 'Year month key'
 		dataType: int64
 		lineageTag: 2a799651-2fd1-4691-9f48-cf53b7235140
@@ -47,45 +58,55 @@ table DimDate
 		summarizeBy: none
 		isHidden
 
+	/// Month and year sorted chronologically.
 	column 'Month year'
 		dataType: string
 		lineageTag: 4d74b4cf-e8db-4c1c-8376-2d68b425b01c
 		sourceColumn: MonthYear
 		summarizeBy: none
+		displayFolder: Calendar
 		sortByColumn: 'Year month key'
 
+	/// First day of the calendar month.
 	column 'Month start'
 		dataType: dateTime
 		lineageTag: c8afc059-7ba1-426b-bf15-80089840df1f
 		sourceColumn: MonthStart
 		summarizeBy: none
+		displayFolder: Period boundaries
 		formatString: dd MMM yyyy
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Final day of the month, including quarterly HPI observations in the final month of the quarter.
 	column 'Month end'
 		dataType: dateTime
 		lineageTag: 712b9118-e3f5-4eba-b331-3359b8d8c7e2
 		sourceColumn: MonthEnd
 		summarizeBy: none
+		displayFolder: Period boundaries
 		formatString: dd MMM yyyy
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Final day of the calendar quarter.
 	column 'Quarter end'
 		dataType: dateTime
 		lineageTag: f3f97b87-1e32-4b5d-b11e-76de61f9fcf9
 		sourceColumn: QuarterEnd
 		summarizeBy: none
+		displayFolder: Period boundaries
 		formatString: dd MMM yyyy
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// True from the configured reporting start. Earlier dates support lookbacks.
 	column 'In reporting window'
 		dataType: boolean
 		lineageTag: e4e2555c-c266-4f43-aba4-53c70174b894
 		sourceColumn: InReportingWindow
 		summarizeBy: none
+		displayFolder: Calendar
 
 	hierarchy 'Calendar'
 		lineageTag: 39de0ba9-ce0f-4687-9cf9-2e14a84bdadb

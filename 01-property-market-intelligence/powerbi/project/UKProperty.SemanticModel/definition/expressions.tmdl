@@ -730,3 +730,25 @@ expression trEvents =
 	queryGroup: '02a Transformations'
 
 	annotation PBI_ResultType = Table
+
+/// Add a stable integer relationship key. Validate each official code once per lookup.
+expression fnAddAreaKey =
+		(source as table) as table =>
+		let
+		    Codes = List.Buffer(stgGeography[AreaCode]),
+		    Encode = (code as text) as number =>
+		        let
+		            Prefix = Text.Start(code, 1),
+		            Digits = Text.Range(code, 1)
+		        in
+		            if Text.Length(code) <> 9 or Text.Select(Prefix, {"A".."Z"}) <> Prefix
+		                or Text.Select(Digits, {"0".."9"}) <> Digits
+		            then error "Invalid geography code " & code
+		            else Character.ToNumber(Prefix) * 100000000 + Number.FromText(Digits, "en-GB"),
+		    Lookup = Record.FromList(List.Transform(Codes, Encode), Codes)
+		in
+		    Table.AddColumn(source, "AreaKey", each Record.Field(Lookup, [AreaCode]), Int64.Type)
+	lineageTag: 7ac04321-4cbe-4702-9658-b8cc032653f0
+	queryGroup: '01 Functions'
+
+	annotation PBI_ResultType = Function

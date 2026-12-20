@@ -2,6 +2,7 @@
 table FactSalesVolumes
 	lineageTag: cf2b620f-2b22-43f7-913c-2cfebeb95e15
 
+	/// First day of the reference month.
 	column 'Date'
 		dataType: dateTime
 		lineageTag: 787ed883-ce4e-4494-b99f-99ab5788782e
@@ -12,13 +13,15 @@ table FactSalesVolumes
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column 'Area code'
-		dataType: string
+	/// Internal numeric join key derived from the official area code. Use DimGeography for labels.
+	column 'Area key'
+		dataType: int64
 		lineageTag: 8c01c969-c9a8-47a8-95a3-b87ef4308597
-		sourceColumn: AreaCode
+		sourceColumn: AreaKey
 		summarizeBy: none
 		isHidden
 
+	/// Published sales count. Add only across disjoint areas and periods within a single breakdown.
 	column 'Sales volume'
 		dataType: int64
 		lineageTag: 4e91d197-3e34-49b2-a525-069676a0122e
@@ -30,6 +33,6 @@ table FactSalesVolumes
 		mode: import
 		queryGroup: '04 Facts'
 		source =
-			Table.SelectColumns(trSalesVolumes, {"Date", "AreaCode", "SalesVolume"})
+			Table.SelectColumns(fnAddAreaKey(trSalesVolumes), {"Date", "AreaKey", "SalesVolume"})
 
 	annotation PBI_ResultType = Table

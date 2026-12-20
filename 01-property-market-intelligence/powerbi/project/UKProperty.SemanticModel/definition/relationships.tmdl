@@ -83,64 +83,64 @@ relationship ee5e8699-a1a1-56f7-8e4f-df75e874cf7f
 	crossFilteringBehavior: oneDirection
 
 relationship 450aec3a-327d-53f1-8284-ff3d30820d26
-	fromColumn: FactHousePrices.'Area code'
-	toColumn: DimGeography.'Area code'
+	fromColumn: FactHousePrices.'Area key'
+	toColumn: DimGeography.'Area key'
 	fromCardinality: many
 	toCardinality: one
 	crossFilteringBehavior: oneDirection
 
 relationship 041fc7ed-b0b7-5a42-93ad-3055343e3951
-	fromColumn: FactSalesVolumes.'Area code'
-	toColumn: DimGeography.'Area code'
+	fromColumn: FactSalesVolumes.'Area key'
+	toColumn: DimGeography.'Area key'
 	fromCardinality: many
 	toCardinality: one
 	crossFilteringBehavior: oneDirection
 
 relationship d1cbb6dc-7be0-5286-863b-9041dded140a
-	fromColumn: FactRentalPrices.'Area code'
-	toColumn: DimGeography.'Area code'
+	fromColumn: FactRentalPrices.'Area key'
+	toColumn: DimGeography.'Area key'
 	fromCardinality: many
 	toCardinality: one
 	crossFilteringBehavior: oneDirection
 
 relationship a50c3a21-0245-5a44-afcb-9780c97b0c36
-	fromColumn: FactEarnings.'Area code'
-	toColumn: DimGeography.'Area code'
+	fromColumn: FactEarnings.'Area key'
+	toColumn: DimGeography.'Area key'
 	fromCardinality: many
 	toCardinality: one
 	crossFilteringBehavior: oneDirection
 
 relationship dda67071-618d-5696-b348-bfa3423fc54b
-	fromColumn: FactPropertyPrices.'Area code'
-	toColumn: DimGeography.'Area code'
+	fromColumn: FactPropertyPrices.'Area key'
+	toColumn: DimGeography.'Area key'
 	fromCardinality: many
 	toCardinality: one
 	crossFilteringBehavior: oneDirection
 
 relationship 229aef9e-2dfe-5660-b525-a1418ed18395
-	fromColumn: FactBuyerTypes.'Area code'
-	toColumn: DimGeography.'Area code'
+	fromColumn: FactBuyerTypes.'Area key'
+	toColumn: DimGeography.'Area key'
 	fromCardinality: many
 	toCardinality: one
 	crossFilteringBehavior: oneDirection
 
 relationship 89271e0f-f787-5058-bc10-43978ca9489b
-	fromColumn: FactPurchaseMethods.'Area code'
-	toColumn: DimGeography.'Area code'
+	fromColumn: FactPurchaseMethods.'Area key'
+	toColumn: DimGeography.'Area key'
 	fromCardinality: many
 	toCardinality: one
 	crossFilteringBehavior: oneDirection
 
 relationship 3dd728f5-8345-5bd5-9a87-1f82c14865ce
-	fromColumn: FactPropertyConditions.'Area code'
-	toColumn: DimGeography.'Area code'
+	fromColumn: FactPropertyConditions.'Area key'
+	toColumn: DimGeography.'Area key'
 	fromCardinality: many
 	toCardinality: one
 	crossFilteringBehavior: oneDirection
 
 relationship 71c76e33-efdd-5b87-a097-88eefa0ffc4a
-	fromColumn: FactDataQuality.'Area code'
-	toColumn: DimGeography.'Area code'
+	fromColumn: FactDataQuality.'Area key'
+	toColumn: DimGeography.'Area key'
 	fromCardinality: many
 	toCardinality: one
 	crossFilteringBehavior: oneDirection

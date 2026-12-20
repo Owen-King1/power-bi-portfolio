@@ -2,6 +2,7 @@
 table FactHousePrices
 	lineageTag: 9dc6b617-ce19-49e8-96e2-0a484e695d9c
 
+	/// First day of the reference month. Quarterly prices use the final month in the quarter.
 	column 'Date'
 		dataType: dateTime
 		lineageTag: fb1bf290-c4b2-4eaa-8b29-14e26af4addd
@@ -12,74 +13,80 @@ table FactHousePrices
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column 'Area code'
-		dataType: string
+	/// Internal numeric join key derived from the official area code. Use DimGeography for labels.
+	column 'Area key'
+		dataType: int64
 		lineageTag: 8c01c100-5c75-4285-8c7a-9c4b5151a06f
-		sourceColumn: AreaCode
+		sourceColumn: AreaKey
 		summarizeBy: none
 		isHidden
 
-	column 'Period end'
-		dataType: dateTime
-		lineageTag: f0d95fd9-f404-4b17-a256-76762ac4003e
-		sourceColumn: PeriodEnd
-		summarizeBy: none
-		formatString: dd MMM yyyy
-
-		annotation UnderlyingDateTimeDataType = Date
-
+	/// Northern Ireland HPI is quarterly. Other HPI observations are monthly.
 	column 'Frequency'
 		dataType: string
 		lineageTag: 3dc2ce92-a8e3-4cf5-8097-fb67797b9abc
 		sourceColumn: Frequency
 		summarizeBy: none
+		displayFolder: Observation
 
+	/// Official mix-adjusted price in pounds for this geography and period. Do not sum.
 	column 'Average price GBP'
 		dataType: decimal
 		lineageTag: 82d5cc58-bcfa-44a4-92c0-d955f74361c5
 		sourceColumn: AveragePrice
 		summarizeBy: none
+		displayFolder: Prices
 		formatString: "£"#,0.00
 
+	/// Published house price index level. Compare periods using ratios.
 	column 'House price index'
 		dataType: double
 		lineageTag: 9870211a-8a3b-40c5-a0e7-5641750609b5
 		sourceColumn: Index
 		summarizeBy: none
+		displayFolder: Prices
 		formatString: 0.00
 
+	/// Seasonally adjusted price in pounds where available.
 	column 'Seasonally adjusted price GBP'
 		dataType: decimal
 		lineageTag: d2da9fab-e07b-4700-8ef3-017c40642499
 		sourceColumn: AveragePriceSA
 		summarizeBy: none
+		displayFolder: Prices
 		formatString: "£"#,0.00
 
+	/// Seasonally adjusted house price index where available.
 	column 'Seasonally adjusted index'
 		dataType: double
 		lineageTag: 96a99b2a-2c88-416e-b905-3e2d6d023ff8
 		sourceColumn: IndexSA
 		summarizeBy: none
+		displayFolder: Prices
 		formatString: 0.00
 
+	/// Published change from the previous month, stored as a ratio.
 	column 'Monthly growth'
 		dataType: double
 		lineageTag: c7cede1d-fe11-40eb-a6d3-3b527768a08a
 		sourceColumn: MonthlyGrowth
 		summarizeBy: none
+		displayFolder: Growth
 		formatString: 0.00%
 
+	/// Published change from the same period one year earlier, stored as a ratio.
 	column 'Annual growth'
 		dataType: double
 		lineageTag: 3b938aaa-730e-4cb1-9809-4296d1b0b3e2
 		sourceColumn: AnnualGrowth
 		summarizeBy: none
+		displayFolder: Growth
 		formatString: 0.00%
 
 	partition FactHousePrices = m
 		mode: import
 		queryGroup: '04 Facts'
 		source =
-			Table.SelectColumns(trHousePrices, {"Date", "AreaCode", "PeriodEnd", "Frequency", "AveragePrice", "Index", "AveragePriceSA", "IndexSA", "MonthlyGrowth", "AnnualGrowth"})
+			Table.SelectColumns(fnAddAreaKey(trHousePrices), {"Date", "AreaKey", "Frequency", "AveragePrice", "Index", "AveragePriceSA", "IndexSA", "MonthlyGrowth", "AnnualGrowth"})
 
 	annotation PBI_ResultType = Table

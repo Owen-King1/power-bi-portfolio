@@ -2,6 +2,7 @@
 table FactBankRateChanges
 	lineageTag: fa429875-0bc3-43c2-9e4d-672dd3347ed0
 
+	/// Date on which the applicable Bank Rate took effect.
 	column 'Effective date'
 		dataType: dateTime
 		lineageTag: 801a9d8f-337b-4c45-ade2-824d0a701376
@@ -12,6 +13,7 @@ table FactBankRateChanges
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Bank of England policy rate stored as a ratio. Display as a percentage.
 	column 'Bank Rate'
 		dataType: double
 		lineageTag: 85bd4b43-789b-4b0d-9368-aaf9cafdfd99

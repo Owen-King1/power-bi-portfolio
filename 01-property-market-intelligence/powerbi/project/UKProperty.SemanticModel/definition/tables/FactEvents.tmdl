@@ -2,6 +2,7 @@
 table FactEvents
 	lineageTag: c2fd97ee-58c8-4558-a381-addefbfe58bb
 
+	/// Exact date of the historical event.
 	column 'Date'
 		dataType: dateTime
 		lineageTag: 2e20d39f-3612-441a-925b-34671591b93a
@@ -12,17 +13,21 @@ table FactEvents
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Historical event on the given day. Context alone does not establish causality.
 	column 'Event'
 		dataType: string
 		lineageTag: 8be5bfa6-fc0e-4bb2-94a5-00a77838d47a
 		sourceColumn: Event
 		summarizeBy: none
+		displayFolder: Timeline
 
+	/// Publisher link for the historical event.
 	column 'Source URL'
 		dataType: string
 		lineageTag: dc16c845-2141-4524-85b3-dd8196e32761
 		sourceColumn: Source
 		summarizeBy: none
+		displayFolder: Timeline
 		dataCategory: WebUrl
 
 	partition FactEvents = m

@@ -2,6 +2,7 @@
 table DimBuyerType
 	lineageTag: 1916d1df-babd-47d7-948c-1fb9c526742b
 
+	/// Stable category code linking the segment to its dimension.
 	column 'Buyer type code'
 		dataType: string
 		lineageTag: e6841f28-3e99-4c29-8c69-2725330636d1
@@ -11,6 +12,7 @@ table DimBuyerType
 		isNullable: false
 		isHidden
 
+	/// First-time buyer or former owner-occupier.
 	column 'Buyer type'
 		dataType: string
 		lineageTag: 09746af8-3882-40df-b652-571b835c05ad
@@ -18,6 +20,7 @@ table DimBuyerType
 		summarizeBy: none
 		sortByColumn: 'Sort order'
 
+	/// Display position of this category.
 	column 'Sort order'
 		dataType: int64
 		lineageTag: bb230df5-49d4-4327-b1a3-64c26fec3b91

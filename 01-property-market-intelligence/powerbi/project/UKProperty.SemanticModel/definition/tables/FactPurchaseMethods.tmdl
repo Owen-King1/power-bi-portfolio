@@ -2,6 +2,7 @@
 table FactPurchaseMethods
 	lineageTag: 53c6aebd-768d-4a15-967e-9b5ebdf6fbdc
 
+	/// First day of the reference month. Quarterly prices use the final month in the quarter.
 	column 'Date'
 		dataType: dateTime
 		lineageTag: 059a7131-c24d-45c3-aadd-ecf631f1ef88
@@ -12,28 +13,23 @@ table FactPurchaseMethods
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column 'Area code'
-		dataType: string
+	/// Internal numeric join key derived from the official area code. Use DimGeography for labels.
+	column 'Area key'
+		dataType: int64
 		lineageTag: 2e0c498a-b02d-4853-a4f8-5d7c92fe8f80
-		sourceColumn: AreaCode
+		sourceColumn: AreaKey
 		summarizeBy: none
 		isHidden
 
-	column 'Period end'
-		dataType: dateTime
-		lineageTag: 5e86dbf7-3eb5-4906-9ebf-a89c26e0671c
-		sourceColumn: PeriodEnd
-		summarizeBy: none
-		formatString: dd MMM yyyy
-
-		annotation UnderlyingDateTimeDataType = Date
-
+	/// Northern Ireland HPI is quarterly. Other HPI observations are monthly.
 	column 'Frequency'
 		dataType: string
 		lineageTag: 41f57e3f-6276-46d9-93f6-eb414f1f82d6
 		sourceColumn: Frequency
 		summarizeBy: none
+		displayFolder: Observation
 
+	/// Stable category code linking the segment to its dimension.
 	column 'Purchase method code'
 		dataType: string
 		lineageTag: c61085fb-60e7-4b8c-a90a-4c6318ecc6cc
@@ -41,43 +37,53 @@ table FactPurchaseMethods
 		summarizeBy: none
 		isHidden
 
+	/// Published price in pounds for the selected segment, area and period. Missing estimates remain blank.
 	column 'Price GBP'
 		dataType: decimal
 		lineageTag: 34e2089f-933d-4c7f-a318-c70daf37b94e
 		sourceColumn: Price
 		summarizeBy: none
+		displayFolder: Prices
 		formatString: "£"#,0.00
 
+	/// Published house price index level. Compare periods using ratios.
 	column 'House price index'
 		dataType: double
 		lineageTag: 277ef075-7fb2-4f17-b466-b125714a10f3
 		sourceColumn: Index
 		summarizeBy: none
+		displayFolder: Prices
 		formatString: 0.00
 
+	/// True when a segment price is published.
 	column 'Has price'
 		dataType: boolean
 		lineageTag: 8c481b58-ae10-4d20-b55f-fcb4187e7b20
 		sourceColumn: HasPrice
 		summarizeBy: none
+		displayFolder: Availability
 
+	/// Published sales count. Add only across disjoint areas and periods within a single breakdown.
 	column 'Sales volume'
 		dataType: int64
 		lineageTag: 500272db-7369-49e9-b51b-e9602d2ca16b
 		sourceColumn: SalesVolume
 		summarizeBy: none
+		displayFolder: Sales
 		formatString: #,0
 
+	/// True when sales volume is present, including zero.
 	column 'Has sales'
 		dataType: boolean
 		lineageTag: 635dbca5-00b3-4a7d-9052-5490efc87319
 		sourceColumn: HasSales
 		summarizeBy: none
+		displayFolder: Availability
 
 	partition FactPurchaseMethods = m
 		mode: import
 		queryGroup: '04 Facts'
 		source =
-			Table.SelectColumns(trPurchaseMethods, {"Date", "AreaCode", "PeriodEnd", "Frequency", "PurchaseMethodCode", "Price", "Index", "HasPrice", "SalesVolume", "HasSales"})
+			Table.SelectColumns(fnAddAreaKey(trPurchaseMethods), {"Date", "AreaKey", "Frequency", "PurchaseMethodCode", "Price", "Index", "HasPrice", "SalesVolume", "HasSales"})
 
 	annotation PBI_ResultType = Table

@@ -26,7 +26,7 @@ if ($Transformations -or $Dimensions -or $Facts) {
     $suite = 'transformations'
     $expected = 13
     $derived = @($db.Model.Expressions | Where-Object { $_.QueryGroup.Folder -eq '02a Transformations' })
-    $names += 'fnUnpivotSegments','fnReportingPeriod'
+    $names += 'fnUnpivotSegments','fnReportingPeriod','fnAddAreaKey'
     $names += $derived.Name
 }
 $parts = foreach ($name in $names) {
@@ -54,6 +54,7 @@ if ($Facts) {
         $partition = $table.Partitions[0]
         $cols = ($table.Columns | ForEach-Object { '"' + $_.SourceColumn + '"' }) -join ', '
         $source = 'tr' + $table.Name.Substring(4)
+        if ($table.Columns.SourceColumn -contains 'AreaKey') { $source = "fnAddAreaKey($source)" }
         if ($partition.QueryGroup.Folder -ne '04 Facts' -or $partition.Mode -ne 'Import' -or
             $partition.Source.Expression.Trim() -cne "Table.SelectColumns($source, {$cols})") {
             throw "Check partition and field mapping for $($table.Name)"

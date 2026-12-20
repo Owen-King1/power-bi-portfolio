@@ -20,7 +20,7 @@ For example, filter **DimGeography** to Hartlepool and **DimDate** to January 20
 | Dimension | Active links | Fact keys |
 |---|---:|---|
 | DimDate | 12 | Date on ten facts, Period end for earnings and Effective date for Bank Rate changes |
-| DimGeography | 9 | Area code on the eight geographic series and the screening snapshot |
+| DimGeography | 9 | Hidden [area key](optimisation.md) on the eight geographic series and the screening snapshot |
 | DimPropertyType | 1 | FactPropertyPrices property type code |
 | DimBuyerType | 1 | FactBuyerTypes buyer type code |
 | DimPurchaseMethod | 1 | FactPurchaseMethods purchase method code |

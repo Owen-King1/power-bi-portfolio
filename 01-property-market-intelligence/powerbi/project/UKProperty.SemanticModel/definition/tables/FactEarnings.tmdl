@@ -2,6 +2,7 @@
 table FactEarnings
 	lineageTag: 18db17bd-731a-4248-9c2e-077422b346f3
 
+	/// Survey reference year end used to link annual earnings to the calendar.
 	column 'Period end'
 		dataType: dateTime
 		lineageTag: 389711ed-7abc-4092-bdae-de13489bdf6f
@@ -12,49 +13,60 @@ table FactEarnings
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column 'Area code'
-		dataType: string
+	/// Internal numeric join key derived from the official area code. Use DimGeography for labels.
+	column 'Area key'
+		dataType: int64
 		lineageTag: 32923e6b-6ef7-40f7-b686-9f6481a50aee
-		sourceColumn: AreaCode
+		sourceColumn: AreaKey
 		summarizeBy: none
 		isHidden
 
+	/// Median gross annual pay in pounds for full-time employees by residence.
 	column 'Median annual pay GBP'
 		dataType: decimal
 		lineageTag: 46dfca3c-32ef-42b3-b20d-ee15550bdb19
 		sourceColumn: MedianPayGBP
 		summarizeBy: none
+		displayFolder: Earnings
 		formatString: "£"#,0.00
 
+	/// Relative uncertainty of the median pay estimate, stored as a ratio.
 	column 'Coefficient of variation'
 		dataType: double
 		lineageTag: e1064fad-39eb-4132-a754-d564910726ed
 		sourceColumn: CoefficientOfVariation
 		summarizeBy: none
+		displayFolder: Earnings
 		formatString: 0.00%
 
+	/// Survey edition as supplied by the earnings publisher.
 	column 'Edition'
 		dataType: string
 		lineageTag: 5850e1e6-2c5f-4d47-a0d9-a7d5544808b6
 		sourceColumn: Edition
 		summarizeBy: none
+		displayFolder: Observation
 
+	/// True when median pay is available.
 	column 'Has pay'
 		dataType: boolean
 		lineageTag: 36be269f-7ccd-4411-850c-1917910231cc
 		sourceColumn: HasPay
 		summarizeBy: none
+		displayFolder: Availability
 
+	/// True when the earnings edition is labelled provisional.
 	column 'Is provisional'
 		dataType: boolean
 		lineageTag: c60eb761-8861-4e6e-a224-8960e3d002de
 		sourceColumn: IsProvisional
 		summarizeBy: none
+		displayFolder: Availability
 
 	partition FactEarnings = m
 		mode: import
 		queryGroup: '04 Facts'
 		source =
-			Table.SelectColumns(trEarnings, {"PeriodEnd", "AreaCode", "MedianPayGBP", "CoefficientOfVariation", "Edition", "HasPay", "IsProvisional"})
+			Table.SelectColumns(fnAddAreaKey(trEarnings), {"PeriodEnd", "AreaKey", "MedianPayGBP", "CoefficientOfVariation", "Edition", "HasPay", "IsProvisional"})
 
 	annotation PBI_ResultType = Table

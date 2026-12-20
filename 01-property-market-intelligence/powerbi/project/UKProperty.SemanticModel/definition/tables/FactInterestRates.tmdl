@@ -2,6 +2,7 @@
 table FactInterestRates
 	lineageTag: c981849e-640d-4748-86dc-b2d6c7d50c23
 
+	/// First day of the reference month.
 	column 'Date'
 		dataType: dateTime
 		lineageTag: ed100c11-5567-4fbc-abba-e02d33f8afdc
@@ -12,35 +13,30 @@ table FactInterestRates
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column 'Period end'
-		dataType: dateTime
-		lineageTag: 0c502476-eafd-4ccb-afd7-529fd850c4cd
-		sourceColumn: PeriodEnd
-		summarizeBy: none
-		formatString: dd MMM yyyy
-
-		annotation UnderlyingDateTimeDataType = Date
-
+	/// Date on which the applicable Bank Rate took effect.
 	column 'Effective date'
 		dataType: dateTime
 		lineageTag: d53f1cc7-1b19-42d5-92d0-4b00b8811220
 		sourceColumn: EffectiveDate
 		summarizeBy: none
+		displayFolder: Observation
 		formatString: dd MMM yyyy
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Bank of England policy rate stored as a ratio. Display as a percentage.
 	column 'Bank Rate'
 		dataType: double
 		lineageTag: ce070b1f-959d-4e8e-8a21-0ffc3540c8a5
 		sourceColumn: BankRate
 		summarizeBy: none
+		displayFolder: Economy
 		formatString: 0.00%
 
 	partition FactInterestRates = m
 		mode: import
 		queryGroup: '04 Facts'
 		source =
-			Table.SelectColumns(trInterestRates, {"Date", "PeriodEnd", "EffectiveDate", "BankRate"})
+			Table.SelectColumns(trInterestRates, {"Date", "EffectiveDate", "BankRate"})
 
 	annotation PBI_ResultType = Table

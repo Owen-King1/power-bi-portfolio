@@ -2,6 +2,7 @@
 table DimBuildStatus
 	lineageTag: 4d0a2eef-b727-42a2-a633-8067133af3d0
 
+	/// Stable category code linking the segment to its dimension.
 	column 'Build status code'
 		dataType: string
 		lineageTag: ba5fbe45-e66e-48af-a9bd-d42d8d0c6373
@@ -11,6 +12,7 @@ table DimBuildStatus
 		isNullable: false
 		isHidden
 
+	/// New build or existing property.
 	column 'Build status'
 		dataType: string
 		lineageTag: 8dcdbd44-1bb7-4783-8eb9-86fdb0b239c9
@@ -18,6 +20,7 @@ table DimBuildStatus
 		summarizeBy: none
 		sortByColumn: 'Sort order'
 
+	/// Display position of this category.
 	column 'Sort order'
 		dataType: int64
 		lineageTag: ff7b2763-d062-4c5f-a5bd-30b9d8e97bd8

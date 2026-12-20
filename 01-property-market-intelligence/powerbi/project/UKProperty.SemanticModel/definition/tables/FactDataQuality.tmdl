@@ -2,92 +2,115 @@
 table FactDataQuality
 	lineageTag: 13736fc0-d753-46c5-8824-2c51e4df9856
 
-	column 'Area code'
-		dataType: string
+	/// Internal numeric join key derived from the official area code. Use DimGeography for labels.
+	column 'Area key'
+		dataType: int64
 		lineageTag: 606c9895-e515-490c-b1ac-8cddd1d3dc3d
-		sourceColumn: AreaCode
+		sourceColumn: AreaKey
 		summarizeBy: none
 		isHidden
 
+	/// Earnings reference year chosen for the screening snapshot.
 	column 'Pay year'
 		dataType: int64
 		lineageTag: 01cb1b05-0a74-4cc1-b6f8-57390dd78bf5
 		sourceColumn: PayYear
 		summarizeBy: none
+		displayFolder: Observation
 		formatString: 0
 
+	/// Latest sales reference month used by the screening snapshot.
 	column 'Sales through'
 		dataType: dateTime
 		lineageTag: 3fbae735-5da8-4169-badc-6dff510728dc
 		sourceColumn: SalesThrough
 		summarizeBy: none
+		displayFolder: Observation
 		formatString: dd MMM yyyy
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Count of observed sales months in the 24-month check.
 	column 'Sales months'
 		dataType: int64
 		lineageTag: 59db4887-c23e-4403-a516-fc118b0e6268
 		sourceColumn: SalesMonths
 		summarizeBy: none
+		displayFolder: Screening
 		formatString: #,0
 
+	/// Count of observed price months in the 61-month check.
 	column 'Price months'
 		dataType: int64
 		lineageTag: 07bee5ff-6134-4024-abde-79be86c6f168
 		sourceColumn: PriceMonths
 		summarizeBy: none
+		displayFolder: Screening
 		formatString: #,0
 
+	/// Total sales over the latest twelve months in this snapshot.
 	column 'Trailing 12 month sales'
 		dataType: int64
 		lineageTag: b7f0519f-68ba-40ed-97b2-62449074e4c8
 		sourceColumn: Sales12M
 		summarizeBy: none
+		displayFolder: Screening
 		formatString: #,0
 
+	/// Pay used in the latest screening snapshot. Use FactEarnings for annual comparisons.
 	column 'Median annual pay GBP'
 		dataType: decimal
 		lineageTag: f6f68e8d-8a43-4be5-b40c-078344c315c5
 		sourceColumn: MedianPayGBP
 		summarizeBy: none
+		displayFolder: Earnings
 		formatString: "£"#,0.00
 
+	/// Relative uncertainty of the median pay estimate, stored as a ratio.
 	column 'Coefficient of variation'
 		dataType: double
 		lineageTag: b196a4a1-3feb-4a28-8ec7-a5f5463c2a3f
 		sourceColumn: CoefficientOfVariation
 		summarizeBy: none
+		displayFolder: Earnings
 		formatString: 0.00%
 
+	/// Warning for fewer than 500 sales over the latest twelve months.
 	column 'Thin market'
 		dataType: boolean
 		lineageTag: 643a6ae7-c03d-4b25-a43e-0489f51bfd6b
 		sourceColumn: ThinMarket
 		summarizeBy: none
+		displayFolder: Screening
 
+	/// True when the required pay estimate is missing.
 	column 'Missing pay'
 		dataType: boolean
 		lineageTag: 6a4b5b9f-50a8-40d9-a001-43892287b1fa
 		sourceColumn: MissingPay
 		summarizeBy: none
+		displayFolder: Screening
 
+	/// Checks positive pay, sales count and complete price and sales windows.
 	column 'Has core inputs'
 		dataType: boolean
 		lineageTag: 52b27718-3265-47bf-9925-2669cf4730bd
 		sourceColumn: HasCoreInputs
 		summarizeBy: none
+		displayFolder: Screening
 
+	/// Separates missing inputs from low-volume warnings.
 	column 'Review status'
 		dataType: string
 		lineageTag: 2ad16951-1e4f-4fa8-844a-31f74315ac59
 		sourceColumn: ReviewStatus
 		summarizeBy: none
+		displayFolder: Screening
 
 	partition FactDataQuality = m
 		mode: import
 		queryGroup: '04 Facts'
 		source =
-			Table.SelectColumns(trDataQuality, {"AreaCode", "PayYear", "SalesThrough", "SalesMonths", "PriceMonths", "Sales12M", "MedianPayGBP", "CoefficientOfVariation", "ThinMarket", "MissingPay", "HasCoreInputs", "ReviewStatus"})
+			Table.SelectColumns(fnAddAreaKey(trDataQuality), {"AreaKey", "PayYear", "SalesThrough", "SalesMonths", "PriceMonths", "Sales12M", "MedianPayGBP", "CoefficientOfVariation", "ThinMarket", "MissingPay", "HasCoreInputs", "ReviewStatus"})
 
 	annotation PBI_ResultType = Table

@@ -2,6 +2,7 @@
 table FactBuyerTypes
 	lineageTag: d73f19c5-88e6-4c1f-9a80-256c481a209a
 
+	/// First day of the reference month. Quarterly prices use the final month in the quarter.
 	column 'Date'
 		dataType: dateTime
 		lineageTag: 489f6973-5d7f-4d81-a2f7-805484ce4490
@@ -12,28 +13,23 @@ table FactBuyerTypes
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column 'Area code'
-		dataType: string
+	/// Internal numeric join key derived from the official area code. Use DimGeography for labels.
+	column 'Area key'
+		dataType: int64
 		lineageTag: 50370cd5-75a3-47b2-a97e-5ee6a0431a55
-		sourceColumn: AreaCode
+		sourceColumn: AreaKey
 		summarizeBy: none
 		isHidden
 
-	column 'Period end'
-		dataType: dateTime
-		lineageTag: 34729636-d824-4bfc-8a94-d7396e560804
-		sourceColumn: PeriodEnd
-		summarizeBy: none
-		formatString: dd MMM yyyy
-
-		annotation UnderlyingDateTimeDataType = Date
-
+	/// Northern Ireland HPI is quarterly. Other HPI observations are monthly.
 	column 'Frequency'
 		dataType: string
 		lineageTag: 2b2fd21e-8462-4f4c-b866-51f728423007
 		sourceColumn: Frequency
 		summarizeBy: none
+		displayFolder: Observation
 
+	/// Stable category code linking the segment to its dimension.
 	column 'Buyer type code'
 		dataType: string
 		lineageTag: fa2f88d2-ec3e-4f94-ae66-6b214b79d55d
@@ -41,30 +37,36 @@ table FactBuyerTypes
 		summarizeBy: none
 		isHidden
 
+	/// Published price in pounds for the selected segment, area and period. Missing estimates remain blank.
 	column 'Price GBP'
 		dataType: decimal
 		lineageTag: f4931e56-d11d-4643-a856-249e3a231dde
 		sourceColumn: Price
 		summarizeBy: none
+		displayFolder: Prices
 		formatString: "£"#,0.00
 
+	/// Published house price index level. Compare periods using ratios.
 	column 'House price index'
 		dataType: double
 		lineageTag: e19733c2-c81a-4689-ba48-c67890abcaf5
 		sourceColumn: Index
 		summarizeBy: none
+		displayFolder: Prices
 		formatString: 0.00
 
+	/// True when a segment price is published.
 	column 'Has price'
 		dataType: boolean
 		lineageTag: 671dd53b-dacd-4f69-ba49-884b013173b7
 		sourceColumn: HasPrice
 		summarizeBy: none
+		displayFolder: Availability
 
 	partition FactBuyerTypes = m
 		mode: import
 		queryGroup: '04 Facts'
 		source =
-			Table.SelectColumns(trBuyerTypes, {"Date", "AreaCode", "PeriodEnd", "Frequency", "BuyerTypeCode", "Price", "Index", "HasPrice"})
+			Table.SelectColumns(fnAddAreaKey(trBuyerTypes), {"Date", "AreaKey", "Frequency", "BuyerTypeCode", "Price", "Index", "HasPrice"})
 
 	annotation PBI_ResultType = Table

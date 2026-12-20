@@ -2,6 +2,7 @@
 table DimPropertyType
 	lineageTag: b5e87c56-6585-4e3e-92f5-23a0a2473d17
 
+	/// Stable category code linking the segment to its dimension.
 	column 'Property type code'
 		dataType: string
 		lineageTag: fcd11c31-b83f-49ab-872f-e9b4bc489e4e
@@ -11,6 +12,7 @@ table DimPropertyType
 		isNullable: false
 		isHidden
 
+	/// Dwelling type from the published property lookup.
 	column 'Property type'
 		dataType: string
 		lineageTag: 9647b418-b63f-495a-9c2f-ff553aaec859
@@ -18,6 +20,7 @@ table DimPropertyType
 		summarizeBy: none
 		sortByColumn: 'Sort order'
 
+	/// Display position of this category.
 	column 'Sort order'
 		dataType: int64
 		lineageTag: 47cac760-fc30-4131-bda5-973870aee5b6

@@ -35,7 +35,7 @@ let
 in
     Table.FromRecords({
         Check("DimDate", Calendar, "Date", Continuous and Window and ValidDates),
-        Check("DimGeography", Geo, "AreaCode", Covered and Eligible),
+        Check("DimGeography", Geo, "AreaKey", Covered and Eligible and List.IsDistinct(Geo[AreaCode])),
         Segment(DimPropertyType,trPropertyPrices,"PropertyType"),
         Segment(DimBuyerType,trBuyerTypes,"BuyerType"),
         Segment(DimPurchaseMethod,trPurchaseMethods,"PurchaseMethod"),

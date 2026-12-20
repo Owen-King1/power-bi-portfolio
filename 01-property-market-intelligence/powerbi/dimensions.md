@@ -13,7 +13,7 @@ The [six Import tables](project/UKProperty.SemanticModel/definition/tables/) bel
 | DimPurchaseMethod | PurchaseMethodCode | 2 | Cash and mortgage |
 | DimBuildStatus | BuildStatusCode | 2 | New build and existing property |
 
-Each table has one non-null key. Technical codes and sort fields are hidden. Numeric dimension attributes default to no summarisation. The property labels use the published lookup. Three small fixed category lists match the paired columns in the source extracts. If those codes change, update the corresponding unpivot and dimension together.
+Each table has one non-null key. Technical join keys and sort fields are hidden. The [optimised model](optimisation.md) keeps AreaCode visible for maps and derives a separate numeric AreaKey for joins. Numeric dimension attributes default to no summarisation. The property labels use the published lookup. Three small fixed category lists match the paired columns in the source extracts. If those codes change, update the corresponding unpivot and dimension together.
 
 ### Calendar scope
 

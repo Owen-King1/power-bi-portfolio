@@ -1,0 +1,34 @@
+-- Run each EVALUATE separately in Desktop DAX query view.
+-- Storage counters cover column segments and dictionaries.
+EVALUATE
+ROW(
+    "Segment bytes", SUMX(INFO.STORAGETABLECOLUMNSEGMENTS(), [USED_SIZE]),
+    "Dictionary bytes", SUMX(INFO.STORAGETABLECOLUMNS(), [DICTIONARY_SIZE]),
+    "Facts", COUNTROWS(FactHousePrices) + COUNTROWS(FactSalesVolumes)
+        + COUNTROWS(FactPropertyPrices) + COUNTROWS(FactBuyerTypes)
+        + COUNTROWS(FactPurchaseMethods) + COUNTROWS(FactPropertyConditions)
+        + COUNTROWS(FactRentalPrices) + COUNTROWS(FactEarnings)
+        + COUNTROWS(FactInterestRates) + COUNTROWS(FactBankRateChanges)
+        + COUNTROWS(FactInflation) + COUNTROWS(FactDataQuality) + COUNTROWS(FactEvents)
+)
+
+-- Largest dictionaries in this refresh.
+EVALUATE
+TOPN(12,
+    SELECTCOLUMNS(INFO.STORAGETABLECOLUMNS(),
+        "T", [DIMENSION_NAME], "C", [ATTRIBUTE_NAME],
+        "Bytes", [DICTIONARY_SIZE], "Encoding", [COLUMN_ENCODING]),
+    [Bytes], DESC)
+ORDER BY [Bytes] DESC
+
+-- Run once to warm the cache, then record five consecutive executions.
+EVALUATE
+SUMMARIZECOLUMNS(
+    DimDate[Year],
+    DimGeography[Country],
+    "HPI observations", COUNTROWS(FactHousePrices),
+    "Sales observations", COUNTROWS(FactSalesVolumes),
+    "Property type observations", COUNTROWS(FactPropertyPrices),
+    "Rent observations", COUNTROWS(FactRentalPrices)
+)
+ORDER BY DimDate[Year], DimGeography[Country]

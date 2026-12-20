@@ -2,33 +2,50 @@
 table DimGeography
 	lineageTag: 3f0b7025-6493-4e1a-b5e4-c572c496193d
 
+	/// Official geography code for boundary matching. Leading zeros in the numeric part are significant.
 	column 'Area code'
 		dataType: string
 		lineageTag: 0bca9576-9474-4ee4-a10e-d262eb84fd85
 		sourceColumn: AreaCode
 		summarizeBy: none
+		displayFolder: Location
+		isNullable: false
+
+	/// Internal numeric join key derived from the official area code. Use DimGeography for labels.
+	column 'Area key'
+		dataType: int64
+		lineageTag: 2c96a701-7ff2-4abf-b4d2-2b7554565a66
+		sourceColumn: AreaKey
+		summarizeBy: none
 		isKey
 		isNullable: false
 		isHidden
 
+	/// Published area name. Use geography level to separate overlapping areas.
 	column 'Area'
 		dataType: string
 		lineageTag: aefc705f-9659-42f1-8692-85fc43412675
 		sourceColumn: RegionName
 		summarizeBy: none
+		displayFolder: Location
 
+	/// Geographic level of the published observation. Select one level before comparing areas.
 	column 'Geography level'
 		dataType: string
 		lineageTag: 807c6272-4a25-40ef-9947-f17013178906
 		sourceColumn: Level
 		summarizeBy: none
+		displayFolder: Location
 
+	/// UK nation where assigned. The UK aggregate has no parent nation.
 	column 'Country'
 		dataType: string
 		lineageTag: 124fc17f-abc0-456d-aa21-5fd20de51c17
 		sourceColumn: Country
 		summarizeBy: none
+		displayFolder: Location
 
+	/// Official English region identifier where available.
 	column 'English region code'
 		dataType: string
 		lineageTag: b45c99aa-8a8d-41b1-82c5-542c31fd50c3
@@ -36,17 +53,21 @@ table DimGeography
 		summarizeBy: none
 		isHidden
 
+	/// English region for the mapped geography where available.
 	column 'English region'
 		dataType: string
 		lineageTag: 608e6b67-5c97-4d8d-a2b7-707af18076cb
 		sourceColumn: EnglishRegion
 		summarizeBy: none
+		displayFolder: Location
 
+	/// True for areas in the investment screening universe. Check input coverage separately.
 	column 'Screening area'
 		dataType: boolean
 		lineageTag: 51eaa7ae-f5d8-420a-922f-af09dfdaed12
 		sourceColumn: ScreeningArea
 		summarizeBy: none
+		displayFolder: Location
 
 	hierarchy 'Geography'
 		lineageTag: e92baaf0-b6fb-4c55-b6d2-e56243415be9
@@ -65,6 +86,6 @@ table DimGeography
 		mode: import
 		queryGroup: '03 Dimensions'
 		source =
-			stgGeography
+			fnAddAreaKey(stgGeography)
 
 	annotation PBI_ResultType = Table
