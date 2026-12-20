@@ -287,6 +287,20 @@
           "zIndex": 19,
           "nodeType": "Table",
           "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 1215
+          },
+          "nodeIndex": "Purchase Budget",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 20,
+          "nodeType": "Table",
+          "expanded": true
         }
       ],
       "name": "All tables",

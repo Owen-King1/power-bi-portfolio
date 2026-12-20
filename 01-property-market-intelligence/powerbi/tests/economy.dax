@@ -1,0 +1,73 @@
+-- Phase 7.4 checks using the phase 6.10 snapshot.
+EVALUATE
+VAR _Aug = TREATAS ( { DATE ( 2026, 8, 1 ) }, DimDate[Date] )
+VAR _Local = TREATAS ( { "E06000001" }, DimGeography[Area code] )
+VAR _City = TREATAS ( { "E09000001" }, DimGeography[Area code] )
+VAR _NI = TREATAS ( { "N92000002" }, DimGeography[Area code] )
+VAR _Budget = TREATAS ( { 180000 }, 'Purchase Budget'[Amount GBP] )
+VAR _Checks =
+    UNION (
+        ROW ( "Case", "01 Unrestricted", "Pass",
+            ISBLANK ( [Purchase Budget GBP] ) && ISBLANK ( [Budget Gap GBP] ) ),
+        ROW ( "Case", "02 Positive gap", "Pass", CALCULATE (
+            [Purchase Budget GBP] == 180000 && [Budget Gap GBP] == 40380, _Local, _Budget, _Aug ) ),
+        ROW ( "Case", "03 Negative gap", "Pass", CALCULATE ( [Budget Gap GBP] == -94460, _Budget, _Aug ) ),
+        ROW ( "Case", "04 Multiple budgets", "Pass", CALCULATE (
+            ISBLANK ( [Purchase Budget GBP] ) && ISBLANK ( [Budget Gap GBP] ),
+            'Purchase Budget'[Amount GBP] IN { 180000, 200000 }, _Aug ) ),
+        ROW ( "Case", "05 Invalid budget", "Pass", CALCULATE (
+            ISBLANK ( [Purchase Budget GBP] ), 'Purchase Budget'[Amount GBP] = 0 ) ),
+        ROW ( "Case", "06 Completed pay year", "Pass", CALCULATE (
+            [Pay Year] == 2025 && [Median Annual Pay GBP] == 32118.5 &&
+            ABS ( [Mean Annual Price GBP] - 128810.583333 ) < 0.0001 &&
+            ABS ( [Price to Earnings Proxy] - 4.01047942 ) < 1E-7, _Local, _Aug ) ),
+        ROW ( "Case", "07 December close", "Pass", CALCULATE (
+            [Pay Year] == 2025, DimDate[Date] = DATE ( 2025, 12, 1 ) ) ),
+        ROW ( "Case", "08 Suppressed pay", "Pass", CALCULATE (
+            [Pay Year] == 2025 && ISBLANK ( [Median Annual Pay GBP] ) &&
+            ISBLANK ( [Price to Earnings Proxy] ), _City, _Aug ) ),
+        ROW ( "Case", "09 Eleven months", "Pass", CALCULATE (
+            ISBLANK ( [Mean Annual Price GBP] ) && ISBLANK ( [Price to Earnings Proxy] ),
+            _Local, _Aug, FactHousePrices[Date] <> DATE ( 2025, 2, 1 ) ) ),
+        ROW ( "Case", "10 Quarterly coverage", "Pass", CALCULATE (
+            [Pay Year] == 2025 && ISBLANK ( [Mean Annual Price GBP] ),
+            _NI, DimDate[Date] = DATE ( 2026, 9, 1 ) ) ),
+        ROW ( "Case", "11 Real growth", "Pass", CALCULATE (
+            ABS ( [Annual CPI Inflation %] - ( 143.6 / 139.3 - 1 ) ) < 1E-9 &&
+            ABS ( [Real Annual Growth %] - 0.037513061366 ) < 1E-9, _Local, _Aug ) ),
+        ROW ( "Case", "12 Missing CPI", "Pass", CALCULATE (
+            ISBLANK ( [Annual CPI Inflation %] ) && ISBLANK ( [Real Annual Growth %] ),
+            _Aug, FactInflation[Date] <> DATE ( 2025, 8, 1 ) ) ),
+        ROW ( "Case", "13 January 2000", "Pass", CALCULATE (
+            ABS ( [Bank Rate %] - 0.0575 ) < 1E-9 && ABS ( [Bank Rate Change pp] - 0.25 ) < 1E-9,
+            DimDate[Year] = 2000, DimDate[Month number] = 1 ) ),
+        ROW ( "Case", "14 First decision", "Pass", CALCULATE (
+            ISBLANK ( [Bank Rate Change pp] ), FactBankRateChanges[Effective date] = DATE ( 1975, 1, 20 ) ) ),
+        ROW ( "Case", "15 Two March decisions", "Pass",
+            ABS ( CALCULATE ( [Bank Rate Change pp], DimDate[Date] = DATE ( 2020, 3, 11 ) ) + 0.5 ) < 1E-9 &&
+            ABS ( CALCULATE ( [Bank Rate Change pp], DimDate[Date] = DATE ( 2020, 3, 19 ) ) + 0.15 ) < 1E-9 ),
+        ROW ( "Case", "16 No decision", "Pass", CALCULATE (
+            [Bank Rate %] == 0.0375 && ISBLANK ( [Bank Rate Change pp] ), _Aug ) ),
+        ROW ( "Case", "17 Common UK date", "Pass",
+            [Matched Rent Period] == DATE ( 2026, 10, 1 ) && [Bank Rate %] == 0.04 ),
+        ROW ( "Case", "18 Rent and yield", "Pass", CALCULATE (
+            [Matched Rent Period] == DATE ( 2026, 8, 1 ) && [Monthly Rent GBP] == 558 &&
+            ABS ( [Indicative Gross Yield %] - 6696 / 139620 ) < 1E-9 &&
+            ABS ( [Annual Rent Growth %] - ( 108.893687 / 108.525353 - 1 ) ) < 1E-9, _Local, _Aug ) ),
+        ROW ( "Case", "19 Unmatched area", "Pass", CALCULATE (
+            ISBLANK ( [Matched Rent Period] ) && ISBLANK ( [Monthly Rent GBP] ) &&
+            ISBLANK ( [Indicative Gross Yield %] ), _City, _Aug ) ),
+        ROW ( "Case", "20 All-property context", "Pass", CALCULATE (
+            [Budget Gap GBP] == -70650 && ABS ( [Price to Earnings Proxy] - 4.01047942 ) < 1E-7 &&
+            ABS ( [Indicative Gross Yield %] - 6696 / 139620 ) < 1E-9,
+            _Local, _Budget, _Aug, DimPropertyType[Property type code] = "Detached" ) ),
+        ROW ( "Case", "21 Missing prior rent", "Pass", CALCULATE (
+            ISBLANK ( [Annual Rent Growth %] ) && [Monthly Rent GBP] > 0,
+            _Local, DimDate[Date] = DATE ( 2015, 8, 1 ) ) ),
+        ROW ( "Case", "22 Multiple areas", "Pass", CALCULATE (
+            ISBLANK ( [Price to Earnings Proxy] ) && ISBLANK ( [Matched Rent Period] ) &&
+            ISBLANK ( [Budget Gap GBP] ), _Budget, _Aug,
+            DimGeography[Area code] IN { "E06000001", "E06000002" } ) )
+    )
+RETURN _Checks
+ORDER BY [Case]

@@ -1,6 +1,6 @@
 # Time intelligence and benchmarking
 
-**Phase 7.3 ready for review.** Phase 7.2 is approved. Open [UKProperty.pbip](../project/UKProperty.pbip) and expand Report Measures → 02 Time and benchmarks. Twelve measures are visible. Shared Start and Previous Sales 12M support other calculations and are hidden.
+**Phase 7.3 approved.** Phase 7.2 is approved. Open [UKProperty.pbip](../project/UKProperty.pbip) and expand Report Measures → 02 Time and benchmarks. Twelve measures are visible. Shared Start and Previous Sales 12M support other calculations and are hidden.
 
 ## What changed in Hartlepool?
 

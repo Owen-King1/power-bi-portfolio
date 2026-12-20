@@ -72,8 +72,8 @@ def test_strategy_specification():
     assert settings["screening"]["warn_below_annual_sales"] == 500
 
 
-def test_market_and_time_measures():
-    rows = {row["ID"]: row for row in catalogue() if row["Phase"] in {"7.2", "7.3"}}
+def test_implemented_measures():
+    rows = {row["ID"]: row for row in catalogue() if row["Phase"] in {"7.2", "7.3", "7.4"}}
     text = (MODEL / "Report Measures.tmdl").read_text(encoding="utf-8-sig")
     assert "column Placeholder" in text and "isHidden" in text.split("column Placeholder")[1]
     blocks = re.split(r"\n\tmeasure '", text)[1:]
@@ -84,7 +84,7 @@ def test_market_and_time_measures():
             assert key not in actual
             actual[key] = block.split("annotation CatalogueID")[0]
     assert set(actual) == set(rows) == (
-        {f"M{i:02}" for i in range(1, 12)} | {f"T{i:02}" for i in range(1, 15)}
+        {f"M{i:02}" for i in range(1, 12)} | {f"{group}{i:02}" for group in "TE" for i in range(1, 15)}
     )
     for key, block in actual.items():
         row = rows[key]
@@ -96,3 +96,10 @@ def test_market_and_time_measures():
         dependencies = {other for other, item in rows.items()
                         if f'[{item["Measure"]}]' in block}
         assert dependencies == set(row["DependsOn"].split()), key
+
+
+def test_disconnected_budget():
+    table = (MODEL / "Purchase Budget.tmdl").read_text(encoding="utf8")
+    assert "GENERATESERIES ( 1000, 5000000, 1000 )" in table
+    assert "Purchase Budget" not in (MODEL.parent / "relationships.tmdl").read_text(encoding="utf8")
+    assert "Purchase Budget[Amount GBP]" in next(r["Sources"] for r in catalogue() if r["ID"] == "E01")

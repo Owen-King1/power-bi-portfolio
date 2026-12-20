@@ -1,0 +1,21 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimGeography[Area code],
+    TREATAS ( { DATE ( 2026, 8, 1 ) }, DimDate[Date] ),
+    TREATAS ( { 180000 }, 'Purchase Budget'[Amount GBP] ),
+    "Include", 1,
+    "Budget", [Purchase Budget GBP],
+    "Gap", [Budget Gap GBP],
+    "Year", [Pay Year],
+    "Pay", [Median Annual Pay GBP],
+    "Price", [Mean Annual Price GBP],
+    "Multiple", [Price to Earnings Proxy],
+    "CPI", [Annual CPI Inflation %],
+    "Real", [Real Annual Growth %],
+    "Rate", [Bank Rate %],
+    "Decision", [Bank Rate Change pp],
+    "Matched", INT ( [Matched Rent Period] ),
+    "Rent", [Monthly Rent GBP],
+    "Yield", [Indicative Gross Yield %],
+    "Growth", [Annual Rent Growth %]
+)

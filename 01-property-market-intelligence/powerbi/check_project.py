@@ -67,7 +67,7 @@ def check_relationships(model, definition, dimensions):
         seen.add((fact, key, dim, rel.get("isActive", "true") == "true"))
     require(seen == expected and len(ids) == len(expected), f"Check filter paths {seen ^ expected}")
     views = read(model / "diagramLayout.json")["diagrams"]
-    inventory = facts | set(dimensions) | {"Report Measures"}
+    inventory = facts | set(dimensions) | {"Report Measures", "Purchase Budget"}
     for view in views:
         names = [node["nodeIndex"] for node in view["nodes"]]
         require(len(names) == len(set(names)) and set(names) <= inventory,
@@ -220,6 +220,7 @@ def check(root):
             require(token in table, f"Check {name} projection and partition")
     print("Verified thirteen fact partitions and field mappings.")
     require("ref table 'Report Measures'" in lines, "Missing measure table")
+    require("ref table 'Purchase Budget'" in lines, "Missing budget selector")
     check_relationships(model, definition, dimensions)
     check_metadata(definition)
     print("Verified six dimension tables and their keys.")

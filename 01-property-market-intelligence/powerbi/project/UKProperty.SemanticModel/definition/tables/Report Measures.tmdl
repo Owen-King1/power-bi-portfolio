@@ -537,6 +537,279 @@ table 'Report Measures'
 
 		annotation CatalogueID = T14
 
+	/// Read one positive budget in pounds. No selection means unrestricted screening.
+	measure 'Purchase Budget GBP' =
+			VAR _Amount = SELECTEDVALUE ( 'Purchase Budget'[Amount GBP] )
+			RETURN IF ( _Amount > 0, _Amount )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 03 Affordability and economy
+		lineageTag: a86b3b4c-04ed-536c-8641-422927da9086
+
+		annotation CatalogueID = E01
+
+	/// Subtract selected price from a valid budget.
+	measure 'Budget Gap GBP' =
+			VAR _Budget = [Purchase Budget GBP]
+			VAR _Price = [Average Price GBP]
+			RETURN IF ( _Budget > 0 && _Price > 0, _Budget - _Price )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 03 Affordability and economy
+		lineageTag: 0a8fc3f8-2c7e-5e2d-bd15-9fcb5b96c273
+
+		annotation CatalogueID = E02
+
+	/// Most recent completed calendar year within the anchor with a published edition. Keep the shared year for ranking.
+	measure 'Pay Year' =
+			VAR _Anchor = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Anchor ),
+			        VAR _Cutoff = EOMONTH ( _Anchor, 0 )
+			        VAR _Edition =
+			            CALCULATE (
+			                MAX ( FactEarnings[Period end] ),
+			                REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimGeography ),
+			                FactEarnings[Period end] <= _Cutoff
+			            )
+			        RETURN IF ( NOT ISBLANK ( _Edition ), YEAR ( _Edition ) )
+			    )
+		formatString: 0
+		displayFolder: 03 Affordability and economy
+		lineageTag: c3cdfbb7-9fe5-5b5c-9675-84c2447d655c
+
+		annotation CatalogueID = E03
+
+	/// Use year end in the matched area. Never replace suppressed pay with an earlier value.
+	measure 'Median Annual Pay GBP' =
+			VAR _Year = [Pay Year]
+			VAR _Area = [Area Context]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Year ) && NOT ISBLANK ( _Area ),
+			        CALCULATE (
+			            SELECTEDVALUE ( FactEarnings[Median annual pay GBP] ),
+			            REMOVEFILTERS ( DimDate ), DimDate[Date] = DATE ( _Year, 12, 31 ),
+			            KEEPFILTERS ( DimGeography[Area code] = _Area )
+			        )
+			    )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 03 Affordability and economy
+		lineageTag: 3eb1b922-7653-5760-9878-691c0575495c
+
+		annotation CatalogueID = E04
+
+	/// Mean of exactly twelve monthly all-property prices for the same area and pay year.
+	measure 'Mean Annual Price GBP' =
+			VAR _Year = [Pay Year]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Year ),
+			        VAR _Prices =
+			            ADDCOLUMNS (
+			                GENERATESERIES ( 1, 12 ),
+			                "@Price",
+			                    VAR _At = DATE ( _Year, [Value], 1 )
+			                    RETURN CALCULATE (
+			                        [Price Observation GBP],
+			                        REMOVEFILTERS ( DimDate ), DimDate[Date] = _At,
+			                        REMOVEFILTERS ( DimPropertyType ), REMOVEFILTERS ( DimBuyerType ),
+			                        REMOVEFILTERS ( DimPurchaseMethod ), REMOVEFILTERS ( DimBuildStatus )
+			                    )
+			            )
+			        RETURN IF ( COUNTX ( _Prices, [@Price] ) = 12, AVERAGEX ( _Prices, [@Price] ) )
+			    )
+		isHidden
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 03 Affordability and economy
+		lineageTag: 728a57ba-682d-5306-b780-b653390f2f81
+
+		annotation CatalogueID = E05
+
+	/// Mean annual price divided by positive median annual pay. Label as custom proxy.
+	measure 'Price to Earnings Proxy' =
+			VAR _Pay = [Median Annual Pay GBP]
+			VAR _Price = [Mean Annual Price GBP]
+			RETURN IF ( _Pay > 0 && _Price > 0, DIVIDE ( _Price, _Pay ) )
+		formatString: 0.00"×"
+		displayFolder: 03 Affordability and economy
+		lineageTag: 3f1a50c1-18cd-503d-a347-18ea0edb6365
+
+		annotation CatalogueID = E06
+
+	/// Compare national CPI for the price month and twelve months earlier.
+	measure 'Annual CPI Inflation %' =
+			VAR _At = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _At ),
+			        VAR _Prior = EDATE ( _At, -12 )
+			        VAR _NowCPI = CALCULATE (
+			            SELECTEDVALUE ( FactInflation[Consumer price index] ),
+			            REMOVEFILTERS ( DimDate ), DimDate[Date] = _At
+			        )
+			        VAR _ThenCPI = CALCULATE (
+			            SELECTEDVALUE ( FactInflation[Consumer price index] ),
+			            REMOVEFILTERS ( DimDate ), DimDate[Date] = _Prior
+			        )
+			        RETURN IF ( _NowCPI > 0 && _ThenCPI > 0, DIVIDE ( _NowCPI, _ThenCPI ) - 1 )
+			    )
+		formatString: 0.00%
+		displayFolder: 03 Affordability and economy
+		lineageTag: 4326f023-cd9c-53c5-983c-bca3237ce823
+
+		annotation CatalogueID = E07
+
+	/// Divide one plus nominal growth by one plus inflation and subtract one.
+	measure 'Real Annual Growth %' =
+			VAR _Nominal = [Annual Growth %]
+			VAR _Inflation = [Annual CPI Inflation %]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Nominal ) && NOT ISBLANK ( _Inflation ) && _Inflation > -1,
+			        DIVIDE ( 1 + _Nominal, 1 + _Inflation ) - 1
+			    )
+		formatString: 0.00%
+		displayFolder: 03 Affordability and economy
+		lineageTag: b0083cc8-b954-55e3-89bd-106eab47aa67
+
+		annotation CatalogueID = E08
+
+	/// Month-end policy rate in the selected month, already a ratio.
+	measure 'Bank Rate %' =
+			VAR _At = MAX ( FactInterestRates[Date] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _At ),
+			        CALCULATE ( SELECTEDVALUE ( FactInterestRates[Bank Rate] ), FactInterestRates[Date] = _At )
+			    )
+		formatString: 0.00%
+		displayFolder: 03 Affordability and economy
+		lineageTag: 29a12cc1-d6a8-54ba-9c90-cde6c3b29502
+
+		annotation CatalogueID = E09
+
+	/// Difference from preceding decision times 100. Use true effective dates.
+	measure 'Bank Rate Change pp' =
+			VAR _At = MAX ( FactBankRateChanges[Effective date] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _At ),
+			        VAR _Prior = CALCULATE (
+			            MAX ( FactBankRateChanges[Effective date] ),
+			            REMOVEFILTERS ( DimDate ), FactBankRateChanges[Effective date] < _At
+			        )
+			        VAR _Latest = CALCULATE (
+			            SELECTEDVALUE ( FactBankRateChanges[Bank Rate] ), FactBankRateChanges[Effective date] = _At
+			        )
+			        VAR _Previous = CALCULATE (
+			            SELECTEDVALUE ( FactBankRateChanges[Bank Rate] ),
+			            REMOVEFILTERS ( DimDate ), FactBankRateChanges[Effective date] = _Prior
+			        )
+			        RETURN IF ( NOT ISBLANK ( _Latest ) && NOT ISBLANK ( _Previous ), 100 * ( _Latest - _Previous ) )
+			    )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 03 Affordability and economy
+		lineageTag: bd73f142-72a6-59e4-996b-adfda00a5e51
+
+		annotation CatalogueID = E10
+
+	/// Last common area and month with both rent and all-property price in scope.
+	measure 'Matched Rent Period' =
+			VAR _Area = [Area Context]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Area ),
+			        VAR _Months =
+			            CALCULATETABLE (
+			                VALUES ( FactRentalPrices[Date] ),
+			                KEEPFILTERS ( DimGeography[Area code] = _Area ),
+			                NOT ISBLANK ( FactRentalPrices[Monthly rent GBP] ),
+			                KEEPFILTERS ( DimDate[In reporting window] = TRUE () )
+			            )
+			        RETURN
+			            MAXX (
+			                FILTER (
+			                    _Months,
+			                    VAR _At = FactRentalPrices[Date]
+			                    RETURN CALCULATE (
+			                        [Price Observation GBP],
+			                        REMOVEFILTERS ( DimDate ), DimDate[Date] = _At,
+			                        REMOVEFILTERS ( DimPropertyType ), REMOVEFILTERS ( DimBuyerType ),
+			                        REMOVEFILTERS ( DimPurchaseMethod ), REMOVEFILTERS ( DimBuildStatus )
+			                    ) > 0
+			                ),
+			                FactRentalPrices[Date]
+			            )
+			    )
+		formatString: MMM yyyy
+		displayFolder: 03 Affordability and economy
+		lineageTag: dea89b87-d860-5837-86c9-2137694f6856
+
+		annotation CatalogueID = E11
+
+	/// Published monthly rent at the shared observation.
+	measure 'Monthly Rent GBP' =
+			VAR _At = [Matched Rent Period]
+			VAR _Area = [Area Context]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _At ),
+			        CALCULATE (
+			            SELECTEDVALUE ( FactRentalPrices[Monthly rent GBP] ),
+			            KEEPFILTERS ( DimGeography[Area code] = _Area ), DimDate[Date] = _At
+			        )
+			    )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 03 Affordability and economy
+		lineageTag: c1f14e54-580d-5994-8b7d-b14ac698534f
+
+		annotation CatalogueID = E12
+
+	/// Annualise matched rent and divide by the matching positive price.
+	measure 'Indicative Gross Yield %' =
+			VAR _At = [Matched Rent Period]
+			VAR _Rent = [Monthly Rent GBP]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _At ) && NOT ISBLANK ( _Rent ),
+			        VAR _Price = CALCULATE (
+			            [Price Observation GBP], DimDate[Date] = _At,
+			            REMOVEFILTERS ( DimPropertyType ), REMOVEFILTERS ( DimBuyerType ),
+			            REMOVEFILTERS ( DimPurchaseMethod ), REMOVEFILTERS ( DimBuildStatus )
+			        )
+			        RETURN IF ( _Price > 0, DIVIDE ( 12 * _Rent, _Price ) )
+			    )
+		formatString: 0.00%
+		displayFolder: 03 Affordability and economy
+		lineageTag: a6fcbb8f-5e29-53e6-900a-396654b13e36
+
+		annotation CatalogueID = E13
+
+	/// Compare the rent index with its value twelve months earlier at the matched date.
+	measure 'Annual Rent Growth %' =
+			VAR _At = [Matched Rent Period]
+			VAR _Area = [Area Context]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _At ),
+			        VAR _Prior = EDATE ( _At, -12 )
+			        VAR _Latest = CALCULATE (
+			            SELECTEDVALUE ( FactRentalPrices[Rent index] ),
+			            KEEPFILTERS ( DimGeography[Area code] = _Area ), DimDate[Date] = _At
+			        )
+			        VAR _Earlier = CALCULATE (
+			            SELECTEDVALUE ( FactRentalPrices[Rent index] ),
+			            KEEPFILTERS ( DimGeography[Area code] = _Area ),
+			            REMOVEFILTERS ( DimDate ), DimDate[Date] = _Prior
+			        )
+			        RETURN IF ( _Latest > 0 && _Earlier > 0, DIVIDE ( _Latest, _Earlier ) - 1 )
+			    )
+		formatString: 0.00%
+		displayFolder: 03 Affordability and economy
+		lineageTag: 34c5cd73-8b06-53f4-bfb7-48c6f7ff5526
+
+		annotation CatalogueID = E14
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

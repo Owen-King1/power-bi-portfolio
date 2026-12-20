@@ -12,7 +12,7 @@ A residential investment committee needs a shortlist of up to five local markets
 
 [Open the Power BI project and development standards](powerbi/) · Five [Power Query parameters](powerbi/#github-connection-parameters) define the GitHub location and reporting start. [Five M functions](powerbi/functions.md) retrieve and validate public files. [18 staging queries](powerbi/staging.md) connect the published files to Power Query. [13 transformation queries](powerbi/transformations.md) reshape market segments and preserve data quality flags. [Six dimensions](powerbi/dimensions.md) provide the calendar, geography and market categories. [13 fact tables](powerbi/facts.md) preserve the original reporting periods and separate overlapping market breakdowns. Explore the [star schema and live DAX checks](powerbi/relationships.md). The [optimisation study](powerbi/optimisation.md) compares storage and query timings in Power BI Desktop.
 
-**Phase 7.3** · The [11 market measures](powerbi/dax/market.md) are approved. Review the [14 time intelligence and benchmarking measures](powerbi/dax/time-intelligence.md) tested in Power BI Desktop. Explore the [DAX architecture](powerbi/dax/) and [87-measure catalogue](powerbi/dax/measures.csv).
+**Phase 7.4** · Review the [14 affordability and economy measures](powerbi/dax/economy.md). The [market](powerbi/dax/market.md) and [time intelligence](powerbi/dax/time-intelligence.md) measures are approved. Explore the [DAX architecture](powerbi/dax/) and [87-measure catalogue](powerbi/dax/measures.csv).
 
 ## How the report will support the decision
 

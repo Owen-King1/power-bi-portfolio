@@ -1,0 +1,15 @@
+/// Optional purchase ceiling in GBP. Leave unfiltered for unrestricted screening.
+table 'Purchase Budget'
+	lineageTag: eb2fe58d-faad-4e15-a9e6-e26683535c0e
+
+	/// Select one positive amount. This table has no relationships.
+	column 'Amount GBP'
+		dataType: int64
+		formatString: "£"#,0
+		lineageTag: 41343c38-999a-4e33-8fc2-f2885d22c845
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Purchase Budget' = calculated
+		mode: import
+		source = GENERATESERIES ( 1000, 5000000, 1000 )
