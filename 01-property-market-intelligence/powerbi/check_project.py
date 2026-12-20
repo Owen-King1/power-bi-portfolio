@@ -19,6 +19,57 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_relationships(model, definition, dimensions):
+    facts = {f.stem for f in (definition / "tables").glob("Fact*.tmdl")}
+    segments = {"FactPropertyPrices": "DimPropertyType", "FactBuyerTypes": "DimBuyerType",
+                "FactPropertyConditions": "DimBuildStatus", "FactPurchaseMethods": "DimPurchaseMethod"}
+    national = {"FactEvents", "FactInterestRates", "FactInflation", "FactBankRateChanges"}
+    expected = set()
+    for fact in facts:
+        if fact != "FactDataQuality":
+            role = {"FactEarnings": "PeriodEnd", "FactBankRateChanges": "EffectiveDate"}
+            expected.add((fact, role.get(fact, "Date"), "DimDate", True))
+        if fact not in national:
+            expected.add((fact, "AreaCode", "DimGeography", True))
+    for fact, dim in segments.items():
+        expected.add((fact, dimensions[dim], dim, True))
+    expected.update({("FactInterestRates", "EffectiveDate", "DimDate", False),
+                     ("FactDataQuality", "SalesThrough", "DimDate", False)})
+    columns = {}
+    for name in facts | set(dimensions):
+        text = (definition / "tables" / f"{name}.tmdl").read_text(encoding="utf-8-sig")
+        for part in text.split("\n\tcolumn ")[1:]:
+            lines = part.splitlines()
+            props = dict(s.strip().split(": ", 1) for s in lines[1:] if ": " in s)
+            columns[name + "." + lines[0].strip("'")] = (props["sourceColumn"], props["dataType"])
+    seen = set()
+    ids = set()
+    text = (definition / "relationships.tmdl").read_text(encoding="utf-8-sig")
+    for block in text.strip().split("\n\n"):
+        lines = block.splitlines()
+        require(lines[0] not in ids, "Duplicate relationship ID")
+        ids.add(lines[0])
+        rel = dict(s.strip().split(": ", 1) for s in lines[1:])
+        require(rel.get("fromCardinality", "many") == "many"
+                and rel.get("toCardinality", "one") == "one"
+                and rel.get("crossFilteringBehavior", "oneDirection") == "oneDirection",
+                f"Unexpected cardinality or direction in {lines[0]}")
+        left, right = rel["fromColumn"], rel["toColumn"]
+        fact, dim = left.split(".")[0], right.split(".")[0]
+        key, kind = columns[left.replace("'", "")]
+        require(columns[right.replace("'", "")] == (dimensions[dim], kind), f"Invalid target for {left}")
+        seen.add((fact, key, dim, rel.get("isActive", "true") == "true"))
+    require(seen == expected and len(ids) == len(expected), f"Check filter paths {seen ^ expected}")
+    views = read(model / "diagramLayout.json")["diagrams"]
+    for view in views:
+        names = [node["nodeIndex"] for node in view["nodes"]]
+        require(len(names) == len(set(names)) and set(names) <= facts | set(dimensions),
+                f"Check diagram {view['name']}")
+    require(set(n["nodeIndex"] for n in views[0]["nodes"]) == facts | set(dimensions),
+            "Incomplete model overview")
+    print(f"Verified {len(ids)} single-direction relationships and {len(views)} layouts.")
+
+
 def check(root):
     entry = read(root / "UKProperty.pbip")
     report = root / entry["artifacts"][0]["report"]["path"]
@@ -125,6 +176,7 @@ def check(root):
                       "queryGroup: '04 Facts'", f"Table.SelectColumns({source}, {{{columns}}})"):
             require(token in table, f"Check {name} projection and partition")
     print("Verified thirteen fact partitions and field mappings.")
+    check_relationships(model, definition, dimensions)
     print("Verified six dimension tables and their keys.")
     print("Verified seven shared functions and thirteen transformation references.")
     print("Verified five required Power Query parameters and the path query.")

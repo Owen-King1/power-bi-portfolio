@@ -6,9 +6,9 @@
 
 Keep the complete [project folder](project/) together. Open **UKProperty.pbip** in Power BI Desktop. For a new checkout, use a short local path to leave room for nested visual files. The entry file points to UKProperty.Report, which uses a relative path to UKProperty.SemanticModel. No Python installation is needed to open the report.
 
-**Phase 6.7** · Six [dimension tables](dimensions.md) and 13 [fact tables](facts.md) are configured for Import. The opening page is Executive Overview. All eight canvases are intentionally empty. Reopen the project after pulling model changes and refresh in Desktop to populate the local cache. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
+**Phase 6.8** · Six [dimension tables](dimensions.md) and 13 [fact tables](facts.md) are configured for Import. The opening page is Executive Overview. All eight canvases are intentionally empty. Reopen the project after pulling model changes and refresh in Desktop to populate the local cache. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
 
-Phase 6.6 is approved. The [18 GitHub staging queries](staging.md) feed [13 transformation queries](transformations.md). Both groups have model loading disabled.
+Phase 6.7 is approved. [Review the star schema](relationships.md) and its four Model view layouts. The [18 GitHub staging queries](staging.md) feed [13 transformation queries](transformations.md). Both groups have model loading disabled.
 
 ## GitHub connection parameters
 
@@ -26,7 +26,7 @@ For a reproducible check, set pGitHubRef to `7bc7a0d0bd313e6141d3ae465ca00bb4d2e
 
 The generated path ends with a slash. For example, appending `processed/inflation.csv` selects the CPI file. The [reader functions](functions.md) use the literal host `https://raw.githubusercontent.com` with the RelativePath option. Keep the host fixed so queries share a single source. The date parameter is independent of the URL. Apply it only after retaining necessary history for growth and rate calculations.
 
-**Verification** · Desktop evaluated the default relative path. An independent anonymous HTTP check matched the CPI file to the published SHA-256 manifest on main and the pinned revision. The [five source functions](functions.md) passed 18 checks in the Power Query engine. All six dimension and 13 fact queries passed the Power Query SDK audit. Service refresh remains unconfigured.
+**Verification** · Desktop evaluated the default relative path. An independent anonymous HTTP check matched the CPI file to the published SHA-256 manifest on main and the pinned revision. The [five source functions](functions.md) passed 18 checks in the Power Query engine. All six dimension and 13 fact queries passed the Power Query SDK audit. Nine DAX filter checks passed in a refreshed Desktop review copy. Service refresh remains unconfigured.
 
 ## Page plan
 

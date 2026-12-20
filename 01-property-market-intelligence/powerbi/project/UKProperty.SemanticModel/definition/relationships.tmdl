@@ -1,0 +1,190 @@
+relationship 4121d9fe-56c7-5d09-a75a-ec87c4a5921b
+	fromColumn: FactHousePrices.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship d2d5ee62-9463-549d-8b35-2137582b56bd
+	fromColumn: FactSalesVolumes.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 68a5f038-8a5c-5423-9695-34906bd4248e
+	fromColumn: FactRentalPrices.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 8bb2a88c-7853-52d0-8840-5ceffc7835ae
+	fromColumn: FactEarnings.'Period end'
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 7f50cc90-b9bb-5ecb-b685-6165aef04a60
+	fromColumn: FactPropertyPrices.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship a595d462-9518-5740-866c-5f5342f3d376
+	fromColumn: FactBuyerTypes.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 7aba1486-cbeb-5a33-a4ba-4830a7be27cb
+	fromColumn: FactPurchaseMethods.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 4a0b9514-98be-5fda-bb25-81ceb7bf5a63
+	fromColumn: FactPropertyConditions.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 27eaa58c-23a6-5452-8f04-ef132acab4b9
+	fromColumn: FactInterestRates.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship bcfd6693-f125-578c-a8f9-6eb9d81c7fa1
+	fromColumn: FactBankRateChanges.'Effective date'
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 630053ec-d9db-51be-b7d1-ac4b97cc37d6
+	fromColumn: FactInflation.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship ee5e8699-a1a1-56f7-8e4f-df75e874cf7f
+	fromColumn: FactEvents.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 450aec3a-327d-53f1-8284-ff3d30820d26
+	fromColumn: FactHousePrices.'Area code'
+	toColumn: DimGeography.'Area code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 041fc7ed-b0b7-5a42-93ad-3055343e3951
+	fromColumn: FactSalesVolumes.'Area code'
+	toColumn: DimGeography.'Area code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship d1cbb6dc-7be0-5286-863b-9041dded140a
+	fromColumn: FactRentalPrices.'Area code'
+	toColumn: DimGeography.'Area code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship a50c3a21-0245-5a44-afcb-9780c97b0c36
+	fromColumn: FactEarnings.'Area code'
+	toColumn: DimGeography.'Area code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship dda67071-618d-5696-b348-bfa3423fc54b
+	fromColumn: FactPropertyPrices.'Area code'
+	toColumn: DimGeography.'Area code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 229aef9e-2dfe-5660-b525-a1418ed18395
+	fromColumn: FactBuyerTypes.'Area code'
+	toColumn: DimGeography.'Area code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 89271e0f-f787-5058-bc10-43978ca9489b
+	fromColumn: FactPurchaseMethods.'Area code'
+	toColumn: DimGeography.'Area code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 3dd728f5-8345-5bd5-9a87-1f82c14865ce
+	fromColumn: FactPropertyConditions.'Area code'
+	toColumn: DimGeography.'Area code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 71c76e33-efdd-5b87-a097-88eefa0ffc4a
+	fromColumn: FactDataQuality.'Area code'
+	toColumn: DimGeography.'Area code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 35add9f6-3496-5909-a504-d119dbed19b5
+	fromColumn: FactPropertyPrices.'Property type code'
+	toColumn: DimPropertyType.'Property type code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 54b52ba0-675a-52fb-a316-5a4b7beb603b
+	fromColumn: FactBuyerTypes.'Buyer type code'
+	toColumn: DimBuyerType.'Buyer type code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship c0da1f13-dc2e-57c9-94d7-c72ec7331060
+	fromColumn: FactPurchaseMethods.'Purchase method code'
+	toColumn: DimPurchaseMethod.'Purchase method code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 87485710-8b3c-567e-8d33-dec03dc0b01c
+	fromColumn: FactPropertyConditions.'Build status code'
+	toColumn: DimBuildStatus.'Build status code'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 0df906de-5eee-5021-a255-bc612c5517a1
+	fromColumn: FactInterestRates.'Effective date'
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+	isActive: false
+
+relationship 23f62959-245b-5a71-8a46-b404a508c88a
+	fromColumn: FactDataQuality.'Sales through'
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+	isActive: false

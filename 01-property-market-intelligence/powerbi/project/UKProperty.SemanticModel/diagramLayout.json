@@ -1,0 +1,641 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 30,
+            "y": 30
+          },
+          "nodeIndex": "FactInterestRates",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 0,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 30
+          },
+          "nodeIndex": "FactBankRateChanges",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 1,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 30
+          },
+          "nodeIndex": "FactInflation",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 2,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 30
+          },
+          "nodeIndex": "FactEvents",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 3,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 425
+          },
+          "nodeIndex": "DimDate",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 4,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 425
+          },
+          "nodeIndex": "FactHousePrices",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 5,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 425
+          },
+          "nodeIndex": "FactSalesVolumes",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 6,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 425
+          },
+          "nodeIndex": "FactRentalPrices",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 7,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 425
+          },
+          "nodeIndex": "FactEarnings",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 8,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 820
+          },
+          "nodeIndex": "DimGeography",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 9,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 820
+          },
+          "nodeIndex": "FactDataQuality",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 10,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 1215
+          },
+          "nodeIndex": "FactPropertyPrices",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 11,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 1215
+          },
+          "nodeIndex": "FactBuyerTypes",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 12,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 1215
+          },
+          "nodeIndex": "FactPurchaseMethods",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 13,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 1215
+          },
+          "nodeIndex": "FactPropertyConditions",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 14,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 1610
+          },
+          "nodeIndex": "DimPropertyType",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 15,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 1610
+          },
+          "nodeIndex": "DimBuyerType",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 16,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 1610
+          },
+          "nodeIndex": "DimPurchaseMethod",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 17,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 1610
+          },
+          "nodeIndex": "DimBuildStatus",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 18,
+          "nodeType": "Table",
+          "expanded": true
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 190.0,
+            "y": 30
+          },
+          "nodeIndex": "DimDate",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 0,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 830.0,
+            "y": 30
+          },
+          "nodeIndex": "DimGeography",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 1,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 425
+          },
+          "nodeIndex": "FactHousePrices",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 2,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 425
+          },
+          "nodeIndex": "FactSalesVolumes",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 3,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 425
+          },
+          "nodeIndex": "FactRentalPrices",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 4,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 425
+          },
+          "nodeIndex": "FactEarnings",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 5,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 830.0,
+            "y": 820
+          },
+          "nodeIndex": "FactDataQuality",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 6,
+          "nodeType": "Table",
+          "expanded": true
+        }
+      ],
+      "name": "Prices and affordability",
+      "zoomValue": 75,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 190.0,
+            "y": 30
+          },
+          "nodeIndex": "DimDate",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 0,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 830.0,
+            "y": 30
+          },
+          "nodeIndex": "DimGeography",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 1,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 425
+          },
+          "nodeIndex": "FactPropertyPrices",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 2,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 425
+          },
+          "nodeIndex": "FactBuyerTypes",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 3,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 425
+          },
+          "nodeIndex": "FactPurchaseMethods",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 4,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 425
+          },
+          "nodeIndex": "FactPropertyConditions",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 5,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 820
+          },
+          "nodeIndex": "DimPropertyType",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 6,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 820
+          },
+          "nodeIndex": "DimBuyerType",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 7,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 820
+          },
+          "nodeIndex": "DimPurchaseMethod",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 8,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 820
+          },
+          "nodeIndex": "DimBuildStatus",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 9,
+          "nodeType": "Table",
+          "expanded": true
+        }
+      ],
+      "name": "Market segments",
+      "zoomValue": 75,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 3,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 510.0,
+            "y": 30
+          },
+          "nodeIndex": "DimDate",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 0,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 425
+          },
+          "nodeIndex": "FactInterestRates",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 1,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 425
+          },
+          "nodeIndex": "FactBankRateChanges",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 2,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 425
+          },
+          "nodeIndex": "FactInflation",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 3,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 425
+          },
+          "nodeIndex": "FactEvents",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 4,
+          "nodeType": "Table",
+          "expanded": true
+        }
+      ],
+      "name": "Rates and events",
+      "zoomValue": 85,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

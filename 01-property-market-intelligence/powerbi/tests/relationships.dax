@@ -1,0 +1,13 @@
+-- Run in DAX query view after refreshing. The first five checks use historical source values.
+EVALUATE
+UNION(
+    ROW("Test", "Price", "Passed", CALCULATE(MAX(FactHousePrices[Average price GBP]),DimGeography[Area code]="E06000001",DimDate[Date]=DATE(2000,1,1))=40617),
+    ROW("Test", "Detached", "Passed", CALCULATE(MAX(FactPropertyPrices[Price GBP]),DimGeography[Area code]="E06000001",DimDate[Date]=DATE(2000,1,1),DimPropertyType[Property type code]="Detached")=78657),
+    ROW("Test", "Cash", "Passed", CALCULATE(MAX(FactPurchaseMethods[Price GBP]),DimGeography[Area code]="E06000001",DimDate[Date]=DATE(2012,1,1),DimPurchaseMethod[Purchase method code]="Cash")=78847),
+    ROW("Test", "Existing", "Passed", CALCULATE(MAX(FactPropertyConditions[Price GBP]),DimGeography[Area code]="E06000001",DimDate[Date]=DATE(2000,1,1),DimBuildStatus[Build status code]="Old")=39770),
+    ROW("Test", "Buyer", "Passed", CALCULATE(MAX(FactBuyerTypes[Price GBP]),DimGeography[Area code]="S12000005",DimDate[Date]=DATE(2011,1,1),DimBuyerType[Buyer type code]="FTB")=83955),
+    ROW("Test", "Rate", "Passed", CALCULATE(COUNTROWS(FactInterestRates),DimDate[Date]=DATE(2000,2,10),USERELATIONSHIP(FactInterestRates[Effective date],DimDate[Date]))>1),
+    ROW("Test", "Snapshot", "Passed", CALCULATE(COUNTROWS(FactDataQuality),DimDate[Year]=2000)=COUNTROWS(FactDataQuality) && COUNTROWS(FactDataQuality)>0),
+    ROW("Test", "Cutoff", "Passed", ISEMPTY(CALCULATETABLE(FactDataQuality,DimDate[Year]=2000,USERELATIONSHIP(FactDataQuality[Sales through],DimDate[Date])))),
+    ROW("Test", "Isolation", "Passed", CALCULATE(COUNTROWS(FactSalesVolumes),DimPropertyType[Property type code]="Flat")=COUNTROWS(FactSalesVolumes) && COUNTROWS(FactSalesVolumes)>0)
+)
