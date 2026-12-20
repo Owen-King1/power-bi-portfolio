@@ -2,7 +2,7 @@
 
 [Measure catalogue](measures.csv) · [Approved brief](../../documentation/business-requirements.md) · [Validated model](../validation.md) · [Runnable design example](../tests/architecture.dax)
 
-**Design for review.** The catalogue defines 87 planned measures, including 12 hidden helpers. No production measures have been added. The existing 19 Import tables remain unchanged. The decision is whether the committee can explain a shortlist of up to five markets and compare financing scenarios without mixing observed and assumed values.
+**Phase 7.1 approved.** The catalogue defines 87 measures, including 12 hidden helpers. [Phase 7.2](market.md) implements M01–M11 on a dedicated Report Measures table alongside the 19 data tables. The decision is whether the committee can explain a shortlist of up to five markets and compare financing scenarios without mixing observed and assumed values.
 
 ## Build order
 
@@ -35,7 +35,7 @@ Read the CSV from top to bottom. IDs stay stable if a display name changes. Sour
 
 ## Model and filter contracts
 
-Create one dedicated **Measures** home table with the first approved production batch. Hide its placeholder column, leave it disconnected and update the model overview and validation inventory together. Keep tests in DAX query view. The eight numbered display folders are business topics. Use a hidden helper only when logic is reused or isolates a testable observation. Keep the model culture en-GB and automatic date tables disabled.
+Use **Report Measures** as the disconnected home table. Keep its placeholder column hidden and maintain the model overview and validation inventory together. Keep tests in DAX query view. The eight numbered display folders are business topics. Use a hidden helper only when logic is reused or isolates a testable observation. Keep the model culture en-GB and automatic date tables disabled.
 
 1. **Observation.** Identify a single official geography and exact fact date before reading a value. A national default is allowed only for a genuinely unfiltered national visual where the UK row is accessible. Return blank for mixed aggregates and unsupported totals. Never average districts into a national price. Default overview history is the last five years within the reporting window. Calculations may look earlier.
 2. **Segment.** When no segment is selected, use the headline facts. Exactly one selected type, buyer, financing method or build status switches to the corresponding fact. Require one category in the current cell. Multiple axes cannot be intersected from separate published breakdowns. Volume exists only for headline, financing method and build status. The raw headline sales fact remains isolated from type filters. Its context-aware display measure must suppress an unsupported breakdown.
@@ -55,7 +55,7 @@ Derive one GB all-property anchor from the quality snapshot. Validate 61 consecu
 | risk_averse | 15 | 25 | 20 | 35 | 5 |
 | Factor ID | T04 | E06 | T11 | T12 | T03 |
 
-Start with Balanced. Choose five-year CAGR, price-to-earnings, successive annual sales change, population standard deviation of monthly returns and annual growth respectively. Population deviation treats the full 36-month window as the population. This is a proposed convention. Warn that momentum and growth overlap and activity is a proxy for market movement.
+Start with Balanced. Choose five-year CAGR, price-to-earnings, successive annual sales change, population standard deviation of monthly returns and annual growth respectively. Population deviation treats the full 36-month window as the population. The population convention was approved in phase 7.1. Warn that momentum and growth overlap and activity is a proxy for market movement.
 
 - Build the eligible peer set once per evaluation from all accessible screening geographies. Remove the current area row and report location restriction for scoring. Security still applies. Single-direction relationships must remain intact.
 - For N peers, count strictly worse values W and equal values E including the current peer. Percentile = 100 × (W + (E − 1) / 2) / (N − 1). Lower is better for the pay multiple and volatility. Scores of 10, 20 and 20 on a higher-is-better factor give 0, 75 and 75. All ties give 50. Require at least two peers.
@@ -80,7 +80,7 @@ Names starting with @ denote planned inputs. These are not existing columns. The
 
 Use a fixed monthly payment in arrears. With principal L, monthly rate r and n payments, payment = L × r / (1 − (1 + r)^−n). At zero rate use L / n. Cash has zero debt service. After k payments use the present value of remaining payments at r, or L − k × payment at zero rate. Set debt to zero at maturity. Keep negative equity visible. Use full precision until display.
 
-The proposed monthly cash flow represents the next month at the holding horizon. Cumulative cash flow includes payments only through maturity. Assume constant rent and operating expenses. Capital gain, equity and cash flow remain separate. Exclude tax, fees, transaction costs and overpayments. Label all scenarios illustrative. With £200,000 price, 25% deposit, 25 years and 0% interest, expect £150,000 borrowed, £500 monthly payment and £120,000 remaining after five years.
+The approved monthly cash flow represents the next month at the holding horizon. Cumulative cash flow includes payments only through maturity. Assume constant rent and operating expenses. Capital gain, equity and cash flow remain separate. Exclude tax, fees, transaction costs and overpayments. Label all scenarios illustrative. With £200,000 price, 25% deposit, 25 years and 0% interest, expect £150,000 borrowed, £500 monthly payment and £120,000 remaining after five years.
 
 ## Development and review standards
 

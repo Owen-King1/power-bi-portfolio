@@ -39,3 +39,4 @@ ref table FactBankRateChanges
 ref table FactInflation
 ref table FactDataQuality
 ref table FactEvents
+ref table 'Report Measures'

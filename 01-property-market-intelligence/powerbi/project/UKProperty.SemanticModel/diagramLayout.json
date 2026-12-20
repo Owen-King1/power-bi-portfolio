@@ -273,6 +273,20 @@
           "zIndex": 18,
           "nodeType": "Table",
           "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 30
+          },
+          "nodeIndex": "Report Measures",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 19,
+          "nodeType": "Table",
+          "expanded": true
         }
       ],
       "name": "All tables",

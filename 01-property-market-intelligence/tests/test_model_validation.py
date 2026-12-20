@@ -4,7 +4,7 @@ import re
 import pandas as pd
 import pytest
 
-from powerbi.check_project import ROOT, check
+from powerbi.check_project import ROOT, check, column_names
 from powerbi.validate_model import DATA, METRICS, audit, generate, source
 
 
@@ -21,7 +21,7 @@ def test_reconciliation_matches_imported_facts():
     assert len(names) == len(set(names)) == len(tables)
     assert set(names) == set(tables)
     for table, column in re.findall(r"(Fact\w+)\[([^\]]+)\]", dax):
-        assert f"column '{column}'" in tables[table], (table, column)
+        assert column in column_names(tables[table]), (table, column)
 
 
 @pytest.mark.parametrize("series", sorted(set(METRICS) - {"data_quality", "events", "bank_rate_changes"}))

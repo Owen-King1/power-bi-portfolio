@@ -1,0 +1,9 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimGeography[Area code],
+    DATESBETWEEN ( DimDate[Date], DATE ( 2026, 8, 1 ), DATE ( 2026, 8, 1 ) ),
+    "Price", [Average Price GBP],
+    "Index", [House Price Index],
+    "Sales", [Monthly Sales]
+)
+ORDER BY DimGeography[Area code]

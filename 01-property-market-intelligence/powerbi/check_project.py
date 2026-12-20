@@ -20,6 +20,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def column_names(text):
+    """Desktop drops quotes around simple TMDL identifiers when saving."""
+    return {name.strip("'") for name in re.findall(r"^\tcolumn (.+)$", text, re.M)}
+
+
 def check_relationships(model, definition, dimensions):
     facts = {f.stem for f in (definition / "tables").glob("Fact*.tmdl")}
     segments = {"FactPropertyPrices": "DimPropertyType", "FactBuyerTypes": "DimBuyerType",
@@ -62,11 +67,12 @@ def check_relationships(model, definition, dimensions):
         seen.add((fact, key, dim, rel.get("isActive", "true") == "true"))
     require(seen == expected and len(ids) == len(expected), f"Check filter paths {seen ^ expected}")
     views = read(model / "diagramLayout.json")["diagrams"]
+    inventory = facts | set(dimensions) | {"Report Measures"}
     for view in views:
         names = [node["nodeIndex"] for node in view["nodes"]]
-        require(len(names) == len(set(names)) and set(names) <= facts | set(dimensions),
+        require(len(names) == len(set(names)) and set(names) <= inventory,
                 f"Check diagram {view['name']}")
-    require(set(n["nodeIndex"] for n in views[0]["nodes"]) == facts | set(dimensions),
+    require(set(n["nodeIndex"] for n in views[0]["nodes"]) == inventory,
             "Incomplete model overview")
     print(f"Verified {len(ids)} single-direction relationships and {len(views)} layouts.")
 
@@ -116,7 +122,11 @@ def check(root):
     index = read(pages / "pages.json")
     order = index["pageOrder"]
     require(len(order) == len(set(order)) and len(order) >= len(MAIN), "Invalid page list")
-    require(index["activePageName"] == order[0], "Open on Executive Overview")
+    require(index["activePageName"] in order, "Invalid active page")
+    if (report / ".pbi" / "localSettings.json").exists() and index["activePageName"] != order[0]:
+        print("Local session opens on another page. Check Executive Overview before publishing.")
+    else:
+        require(index["activePageName"] == order[0], "Open on Executive Overview")
     for key, title in zip(order, MAIN):
         page = read(pages / key / "page.json")
         require((page["name"], page["displayName"]) == (key, title), f"Check page {title}")
@@ -185,12 +195,12 @@ def check(root):
         for token in (f"table {name}", f"partition {name} = m", "mode: import",
                       "queryGroup: '03 Dimensions'"):
             require(token in table, f"Check {name} import configuration")
-        columns = table.split("column '")[1:]
+        columns = table.split("\n\tcolumn ")[1:]
         keys = [c for c in columns if "isKey" in c]
         require(len(keys) == 1 and f"sourceColumn: {key}" in keys[0]
                 and "isNullable: false" in keys[0], f"Check {name} key")
         if name == "DimDate":
-            require("dataCategory: Time" in table and "hierarchy 'Calendar'" in table,
+            require("dataCategory: Time" in table and "hierarchy Calendar" in table.replace("'", ""),
                     "Check calendar metadata")
     require("queryGroup '04 Facts'" in lines, "Missing fact group")
     for block in derived:
@@ -209,6 +219,7 @@ def check(root):
                       "queryGroup: '04 Facts'", f"Table.SelectColumns({source}, {{{columns}}})"):
             require(token in table, f"Check {name} projection and partition")
     print("Verified thirteen fact partitions and field mappings.")
+    require("ref table 'Report Measures'" in lines, "Missing measure table")
     check_relationships(model, definition, dimensions)
     check_metadata(definition)
     print("Verified six dimension tables and their keys.")

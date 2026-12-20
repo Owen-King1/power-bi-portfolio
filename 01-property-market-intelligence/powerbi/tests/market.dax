@@ -1,0 +1,59 @@
+-- Phase 7.2 acceptance cases for the phase 6.10 snapshot.
+EVALUATE
+VAR Hartlepool = TREATAS ( { "E06000001" }, DimGeography[Area code] )
+VAR Jan2000 = TREATAS ( { DATE ( 2000, 1, 1 ) }, DimDate[Date] )
+VAR Aug2026 = TREATAS ( { DATE ( 2026, 8, 1 ) }, DimDate[Date] )
+VAR Detached = TREATAS ( { "Detached" }, DimPropertyType[Property type code] )
+VAR Cash = TREATAS ( { "Cash" }, DimPurchaseMethod[Purchase method code] )
+VAR NI = TREATAS ( { "N92000002" }, DimGeography[Area code] )
+VAR _Checks =
+    UNION (
+        ROW ( "Case", "01 UK default", "Pass", CALCULATE (
+            [Area Context] == "K02000001" && [Segment Context] == "All" &&
+            [Average Price GBP] == 274460 && [House Price Index] == 105.2 &&
+            [Monthly Sales] == 57548 && [Observation Frequency] == "Monthly", Aug2026 ) ),
+        ROW ( "Case", "02 Separate card dates", "Pass", CALCULATE (
+            [Price Period] == DATE ( 2026, 10, 1 ) && [Sales Period] == DATE ( 2026, 8, 1 ) &&
+            [Average Price GBP] == 272566 && [Monthly Sales] == 57548, DimDate[Year] = 2026 ) ),
+        ROW ( "Case", "03 District", "Pass", CALCULATE (
+            [Price Observation GBP] == 40617 && [Monthly Sales] == 86, Hartlepool, Jan2000 ) ),
+        ROW ( "Case", "04 Detached", "Pass", CALCULATE (
+            [Average Price GBP] == 78657 && [House Price Index] == 33.9 &&
+            ISBLANK ( [Monthly Sales] ) && ISBLANK ( [Sales Period] ), Hartlepool, Jan2000, Detached ) ),
+        ROW ( "Case", "05 Buyer", "Pass", CALCULATE (
+            [Average Price GBP] == 83955 && [House Price Index] == 69.1 && ISBLANK ( [Monthly Sales] ),
+            DimGeography[Area code] = "S12000005", DimBuyerType[Buyer type code] = "FTB",
+            DimDate[Date] = DATE ( 2011, 1, 1 ) ) ),
+        ROW ( "Case", "06 Cash", "Pass", CALCULATE (
+            [Average Price GBP] == 78847 && [House Price Index] == 71.2 && [Monthly Sales] == 23,
+            Hartlepool, Cash, DimDate[Date] = DATE ( 2012, 1, 1 ) ) ),
+        ROW ( "Case", "07 Existing", "Pass", CALCULATE (
+            [Average Price GBP] == 39770 && [House Price Index] == 31.7 && [Monthly Sales] == 67,
+            Hartlepool, Jan2000, DimBuildStatus[Build status code] = "Old" ) ),
+        ROW ( "Case", "08 No intersection", "Pass", CALCULATE (
+            ISBLANK ( [Segment Context] ) && ISBLANK ( [Price Period] ) && ISBLANK ( [Monthly Sales] ),
+            Hartlepool, Cash, Detached, Aug2026 ) ),
+        ROW ( "Case", "09 Two areas", "Pass", CALCULATE (
+            ISBLANK ( [Area Context] ) && ISBLANK ( [Average Price GBP] ) && ISBLANK ( [Monthly Sales] ),
+            DimGeography[Area code] IN { "E06000001", "E06000002" }, Aug2026 ) ),
+        ROW ( "Case", "10 Two types", "Pass", CALCULATE (
+            ISBLANK ( [Segment Context] ) && ISBLANK ( [Average Price GBP] ),
+            DimPropertyType[Property type code] IN { "Detached", "Flat" }, Hartlepool, Aug2026 ) ),
+        ROW ( "Case", "11 Quarter", "Pass", CALCULATE (
+            [Observation Frequency] == "Quarterly" && [Average Price GBP] == 207272 &&
+            [House Price Index] == 127.6, NI, DimDate[Date] = DATE ( 2026, 9, 1 ) ) ),
+        ROW ( "Case", "12 Missing month", "Pass", CALCULATE (
+            ISBLANK ( [Price Period] ) && ISBLANK ( [Average Price GBP] ) && ISBLANK ( [House Price Index] ),
+            NI, Aug2026 ) ),
+        ROW ( "Case", "13 Partial record", "Pass", CALCULATE (
+            ISBLANK ( [Average Price GBP] ) && [Sales Observation] == 69 && [Monthly Sales] == 69,
+            DimGeography[Area code] = "E06000065", Jan2000, DimBuildStatus[Build status code] = "New" ) ),
+        ROW ( "Case", "14 No early UK sales", "Pass", CALCULATE (
+            ISBLANK ( [Sales Period] ) && ISBLANK ( [Monthly Sales] ), Jan2000 ) ),
+        ROW ( "Case", "15 Exact index", "Pass", CALCULATE (
+            [Index Observation] == 109.2 && [House Price Index] == 109.2, Hartlepool, Aug2026 ) ),
+        ROW ( "Case", "16 Reporting window", "Pass", CALCULATE (
+            ISBLANK ( [Price Period] ) && ISBLANK ( [Sales Period] ), DimDate[In reporting window] = FALSE () ) )
+    )
+RETURN _Checks
+ORDER BY [Case]

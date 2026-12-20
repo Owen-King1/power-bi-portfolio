@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import tomllib
 
-from powerbi.check_project import MAIN, ROOT
+from powerbi.check_project import MAIN, ROOT, column_names
 
 FOLDER = ROOT.parent / "dax"
 MODEL = ROOT / "UKProperty.SemanticModel" / "definition" / "tables"
@@ -44,7 +44,7 @@ def test_dax_bindings():
     fields = set()
     pages = set()
     for table in MODEL.glob("*.tmdl"):
-        cols = re.findall(r"^\s*column '([^']+)'", table.read_text(encoding="utf-8-sig"), re.M)
+        cols = column_names(table.read_text(encoding="utf-8-sig"))
         fields.update(f"{table.stem}[{col}]" for col in cols)
     for row in catalogue():
         assert row["Pages"]
@@ -70,3 +70,27 @@ def test_strategy_specification():
     assert settings["screening"]["default_strategy"] == "balanced"
     assert settings["screening"]["shortlist_size"] == 5
     assert settings["screening"]["warn_below_annual_sales"] == 500
+
+
+def test_market_measures():
+    rows = {row["ID"]: row for row in catalogue() if row["Phase"] == "7.2"}
+    text = (MODEL / "Report Measures.tmdl").read_text(encoding="utf-8-sig")
+    assert "column Placeholder" in text and "isHidden" in text.split("column Placeholder")[1]
+    blocks = re.split(r"\n\tmeasure '", text)[1:]
+    actual = {}
+    for block in blocks:
+        key = re.search(r"annotation CatalogueID = (\w+)", block)[1]
+        if key in rows:
+            assert key not in actual
+            actual[key] = block.split("annotation CatalogueID")[0]
+    assert set(actual) == set(rows) == {f"M{i:02}" for i in range(1, 12)}
+    for key, block in actual.items():
+        row = rows[key]
+        assert row["Status"] == "Verified"
+        assert block.startswith(row["Measure"] + "' =")
+        assert "displayFolder: " + row["Folder"] in block
+        assert ("isHidden" in block) == (row["Visibility"] == "Hidden")
+        assert ("formatString:" in block) == (row["Format"] != "Text")
+        dependencies = {other for other, item in rows.items()
+                        if f'[{item["Measure"]}]' in block}
+        assert dependencies == set(row["DependsOn"].split()), key

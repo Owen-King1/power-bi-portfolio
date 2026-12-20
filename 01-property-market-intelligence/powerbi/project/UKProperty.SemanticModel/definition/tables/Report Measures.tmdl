@@ -1,0 +1,248 @@
+/// Explicit report measures grouped by business topic. No relationships.
+table 'Report Measures'
+	lineageTag: 765c7f60-31d0-56a1-ad23-c88d82efe770
+
+	/// Resolve one official code. Use UK only for an unfiltered national view.
+	measure 'Area Context' =
+			SWITCH (
+			    TRUE (),
+			    HASONEVALUE ( DimGeography[Area code] ), SELECTEDVALUE ( DimGeography[Area code] ),
+			    NOT ISCROSSFILTERED ( DimGeography ),
+			        CALCULATE (
+			            SELECTEDVALUE ( DimGeography[Area code] ),
+			            DimGeography[Area code] = "K02000001"
+			        )
+			)
+		isHidden
+		displayFolder: 01 Market
+		lineageTag: a29981e6-7692-563f-bc41-9e3ce42d23f6
+
+		annotation CatalogueID = M01
+
+	/// Identify one category on one axis or all properties when no segment is filtered.
+	measure 'Segment Context' =
+			VAR ByType = ISCROSSFILTERED ( DimPropertyType )
+			VAR ByBuyer = ISCROSSFILTERED ( DimBuyerType )
+			VAR ByMethod = ISCROSSFILTERED ( DimPurchaseMethod )
+			VAR ByBuild = ISCROSSFILTERED ( DimBuildStatus )
+			VAR Axes = INT ( ByType ) + INT ( ByBuyer ) + INT ( ByMethod ) + INT ( ByBuild )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        Axes = 0, "All",
+			        Axes > 1, BLANK (),
+			        ByType && HASONEVALUE ( DimPropertyType[Property type code] ), "Type",
+			        ByBuyer && HASONEVALUE ( DimBuyerType[Buyer type code] ), "Buyer",
+			        ByMethod && HASONEVALUE ( DimPurchaseMethod[Purchase method code] ), "Method",
+			        ByBuild && HASONEVALUE ( DimBuildStatus[Build status code] ), "Build"
+			    )
+		isHidden
+		displayFolder: 01 Market
+		lineageTag: 0947e45d-1003-5ac5-b0b3-3764097b53b3
+
+		annotation CatalogueID = M02
+
+	/// Read the exact official price at one area, segment and month. Require one fact row.
+	measure 'Price Observation GBP' =
+			VAR AreaCode = [Area Context]
+			VAR Segment = [Segment Context]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AreaCode ) && HASONEVALUE ( DimDate[Month start] ),
+			        CALCULATE (
+			            SWITCH (
+			                Segment,
+			                "All", IF ( COUNTROWS ( FactHousePrices ) = 1, SELECTEDVALUE ( FactHousePrices[Average price GBP] ) ),
+			                "Type", IF ( COUNTROWS ( FactPropertyPrices ) = 1, SELECTEDVALUE ( FactPropertyPrices[Price GBP] ) ),
+			                "Buyer", IF ( COUNTROWS ( FactBuyerTypes ) = 1, SELECTEDVALUE ( FactBuyerTypes[Price GBP] ) ),
+			                "Method", IF ( COUNTROWS ( FactPurchaseMethods ) = 1, SELECTEDVALUE ( FactPurchaseMethods[Price GBP] ) ),
+			                "Build", IF ( COUNTROWS ( FactPropertyConditions ) = 1, SELECTEDVALUE ( FactPropertyConditions[Price GBP] ) )
+			            ),
+			            KEEPFILTERS ( DimGeography[Area code] = AreaCode )
+			        )
+			    )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		isHidden
+		displayFolder: 01 Market
+		lineageTag: f2046670-6c17-51b9-b3d4-6f52c3393a99
+
+		annotation CatalogueID = M03
+
+	/// Read the matching unadjusted index at one reference date.
+	measure 'Index Observation' =
+			VAR AreaCode = [Area Context]
+			VAR Segment = [Segment Context]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AreaCode ) && HASONEVALUE ( DimDate[Month start] ),
+			        CALCULATE (
+			            SWITCH (
+			                Segment,
+			                "All", IF ( COUNTROWS ( FactHousePrices ) = 1, SELECTEDVALUE ( FactHousePrices[House price index] ) ),
+			                "Type", IF ( COUNTROWS ( FactPropertyPrices ) = 1, SELECTEDVALUE ( FactPropertyPrices[House price index] ) ),
+			                "Buyer", IF ( COUNTROWS ( FactBuyerTypes ) = 1, SELECTEDVALUE ( FactBuyerTypes[House price index] ) ),
+			                "Method", IF ( COUNTROWS ( FactPurchaseMethods ) = 1, SELECTEDVALUE ( FactPurchaseMethods[House price index] ) ),
+			                "Build", IF ( COUNTROWS ( FactPropertyConditions ) = 1, SELECTEDVALUE ( FactPropertyConditions[House price index] ) )
+			            ),
+			            KEEPFILTERS ( DimGeography[Area code] = AreaCode )
+			        )
+			    )
+		formatString: 0.00
+		isHidden
+		displayFolder: 01 Market
+		lineageTag: 67968011-12ee-5bf4-942d-4dd52f879186
+
+		annotation CatalogueID = M04
+
+	/// Latest nonblank price in the selected window for cards. Require the explicit axis period on trends.
+	measure 'Price Period' =
+			VAR Segment = [Segment Context]
+			VAR ValidSeries = NOT ISBLANK ( Segment )
+			VAR Months =
+			    CALCULATETABLE (
+			        VALUES ( DimDate[Month start] ),
+			        KEEPFILTERS ( DimDate[In reporting window] = TRUE () )
+			    )
+			RETURN
+			    IF (
+			        ValidSeries && NOT ISBLANK ( [Area Context] ),
+			        MAXX (
+			            FILTER ( Months, NOT ISBLANK ( [Price Observation GBP] ) ),
+			            DimDate[Month start]
+			        )
+			    )
+		formatString: MMM yyyy
+		displayFolder: 01 Market
+		lineageTag: 80f9e4e5-0dbe-54bb-b39d-f3f2745b5b70
+
+		annotation CatalogueID = M05
+
+	/// Evaluate the observation at Price Period without averaging areas.
+	measure 'Average Price GBP' =
+			VAR AnchorDate = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AnchorDate ),
+			        CALCULATE ( [Price Observation GBP], KEEPFILTERS ( DimDate[Date] = AnchorDate ) )
+			    )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 01 Market
+		lineageTag: 4e382046-49d5-59ed-85a8-f31d5b687a04
+
+		annotation CatalogueID = M06
+
+	/// Use the same reference date as the displayed price.
+	measure 'House Price Index' =
+			VAR AnchorDate = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AnchorDate ),
+			        CALCULATE ( [Index Observation], KEEPFILTERS ( DimDate[Date] = AnchorDate ) )
+			    )
+		formatString: 0.00
+		displayFolder: 01 Market
+		lineageTag: 3a902595-9f58-563c-a432-6958a22883cc
+
+		annotation CatalogueID = M07
+
+	/// Show the frequency for the routed series.
+	measure 'Observation Frequency' =
+			VAR AreaCode = [Area Context]
+			VAR Segment = [Segment Context]
+			VAR AnchorDate = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AreaCode ) && NOT ISBLANK ( AnchorDate ),
+			        CALCULATE (
+			            SWITCH (
+			                Segment,
+			                "All", IF ( COUNTROWS ( FactHousePrices ) = 1, SELECTEDVALUE ( FactHousePrices[Frequency] ) ),
+			                "Type", IF ( COUNTROWS ( FactPropertyPrices ) = 1, SELECTEDVALUE ( FactPropertyPrices[Frequency] ) ),
+			                "Buyer", IF ( COUNTROWS ( FactBuyerTypes ) = 1, SELECTEDVALUE ( FactBuyerTypes[Frequency] ) ),
+			                "Method", IF ( COUNTROWS ( FactPurchaseMethods ) = 1, SELECTEDVALUE ( FactPurchaseMethods[Frequency] ) ),
+			                "Build", IF ( COUNTROWS ( FactPropertyConditions ) = 1, SELECTEDVALUE ( FactPropertyConditions[Frequency] ) )
+			            ),
+			            KEEPFILTERS ( DimGeography[Area code] = AreaCode ),
+			            KEEPFILTERS ( DimDate[Date] = AnchorDate )
+			        )
+			    )
+		displayFolder: 01 Market
+		lineageTag: 6e2ebe86-ae8e-532e-927c-f91112240b08
+
+		annotation CatalogueID = M08
+
+	/// Use official volume or the supported purchase or build breakdown at one month.
+	measure 'Sales Observation' =
+			VAR AreaCode = [Area Context]
+			VAR Segment = [Segment Context]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AreaCode ) && HASONEVALUE ( DimDate[Month start] ),
+			        CALCULATE (
+			            SWITCH (
+			                Segment,
+			                "All", IF ( COUNTROWS ( FactSalesVolumes ) = 1, SELECTEDVALUE ( FactSalesVolumes[Sales volume] ) ),
+			                "Method", IF ( COUNTROWS ( FactPurchaseMethods ) = 1, SELECTEDVALUE ( FactPurchaseMethods[Sales volume] ) ),
+			                "Build", IF ( COUNTROWS ( FactPropertyConditions ) = 1, SELECTEDVALUE ( FactPropertyConditions[Sales volume] ) )
+			            ),
+			            KEEPFILTERS ( DimGeography[Area code] = AreaCode )
+			        )
+			    )
+		formatString: #,0
+		isHidden
+		displayFolder: 01 Market
+		lineageTag: bfcaf01d-d65f-506a-86a3-0fd8aa1566ef
+
+		annotation CatalogueID = M09
+
+	/// Latest eligible volume month in scope. On an axis use its own observation.
+	measure 'Sales Period' =
+			VAR Segment = [Segment Context]
+			VAR ValidSeries = Segment IN { "All", "Method", "Build" }
+			VAR Months =
+			    CALCULATETABLE (
+			        VALUES ( DimDate[Month start] ),
+			        KEEPFILTERS ( DimDate[In reporting window] = TRUE () )
+			    )
+			RETURN
+			    IF (
+			        ValidSeries && NOT ISBLANK ( [Area Context] ),
+			        MAXX (
+			            FILTER ( Months, NOT ISBLANK ( [Sales Observation] ) ),
+			            DimDate[Month start]
+			        )
+			    )
+		formatString: MMM yyyy
+		displayFolder: 01 Market
+		lineageTag: 2a92e1c6-8231-5172-8744-ed5fa83f0f88
+
+		annotation CatalogueID = M10
+
+	/// Return sales at Sales Period. Never combine breakdown tables.
+	measure 'Monthly Sales' =
+			VAR AnchorDate = [Sales Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AnchorDate ),
+			        CALCULATE ( [Sales Observation], KEEPFILTERS ( DimDate[Date] = AnchorDate ) )
+			    )
+		formatString: #,0
+		displayFolder: 01 Market
+		lineageTag: 83008da3-07d8-5da5-b2a5-e377464b47be
+
+		annotation CatalogueID = M11
+
+	/// Hidden single-row placeholder for the disconnected measure table.
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: e4e2869b-6604-5fda-997c-9e6e02afb109
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Report Measures' = m
+		mode: import
+		source =
+			#table(type table [Placeholder = Int64.Type], {{1}})
+
+	annotation PBI_ResultType = Table
