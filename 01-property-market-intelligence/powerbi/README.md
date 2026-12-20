@@ -6,9 +6,11 @@
 
 Keep the complete [project folder](project/) together. Open **UKProperty.pbip** in Power BI Desktop. For a new checkout, use a short local path to leave room for nested visual files. The entry file points to UKProperty.Report, which uses a relative path to UKProperty.SemanticModel. No Python installation is needed to open the report.
 
-**Phase 6.10** · Six [dimension tables](dimensions.md) and 13 [fact tables](facts.md) are configured for Import. The opening page is Executive Overview. All eight canvases are intentionally empty. Reopen the project after pulling model changes and refresh in Desktop to populate the local cache. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
+**Phase 7.1** · [DAX architecture and development standards](dax/) and [measure catalogue](dax/measures.csv) are ready for review. Production measures begin after design approval.
 
-Phase 6.9 is approved. [Final model validation](validation.md) covers the refreshed Desktop model, source reconciliation and coverage exceptions. [Semantic model optimisation](optimisation.md) reduced measured column storage by 20.2% in the review snapshot. [Review the star schema](relationships.md) and its four Model view layouts. The [18 GitHub staging queries](staging.md) feed [13 transformation queries](transformations.md). Both groups have model loading disabled.
+Phase 6.10 and phase 6 overall are approved. Six [dimension tables](dimensions.md) and 13 [fact tables](facts.md) are configured for Import. The opening page is Executive Overview. All eight canvases are intentionally empty. Reopen the project after pulling model changes and refresh in Desktop to populate the local cache. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
+
+[Final model validation](validation.md) covers the refreshed Desktop model, source reconciliation and coverage exceptions. [Semantic model optimisation](optimisation.md) reduced measured column storage by 20.2% in the review snapshot. [Review the star schema](relationships.md) and its four Model view layouts. The [18 GitHub staging queries](staging.md) feed [13 transformation queries](transformations.md). Both groups have model loading disabled.
 
 ## GitHub connection parameters
 

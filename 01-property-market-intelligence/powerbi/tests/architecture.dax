@@ -1,0 +1,23 @@
+-- Query-local example for the phase 6.10 snapshot. Run in DAX query view only.
+DEFINE
+    MEASURE FactHousePrices[QA Index] =
+        IF ( COUNTROWS ( FactHousePrices ) = 1, SELECTEDVALUE ( FactHousePrices[House price index] ) )
+    MEASURE FactHousePrices[QA Growth] =
+        VAR AnchorDate = SELECTEDVALUE ( DimDate[Date] )
+        VAR CurrentIndex = [QA Index]
+        VAR PriorIndex = CALCULATE ( [QA Index], REMOVEFILTERS ( DimDate ), DimDate[Date] = EDATE ( AnchorDate, -12 ) )
+        RETURN IF ( CurrentIndex > 0 && PriorIndex > 0, DIVIDE ( CurrentIndex, PriorIndex ) - 1 )
+    MEASURE FactHousePrices[QA UK] =
+        CALCULATE ( [QA Growth], REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001" )
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "Area", ROUND ( 100 * [QA Growth], 4 ) == 6.9540,
+        "UK", ROUND ( 100 * [QA UK], 4 ) == 1.4465,
+        "Gap pp", ROUND ( 100 * ( [QA Growth] - [QA UK] ), 4 ) == 5.5075,
+        "Missing prior stays blank", ISBLANK ( CALCULATE ( [QA Growth], DimDate[Date] = DATE ( 2000, 1, 1 ) ) ),
+        "Multiple areas stay blank", ISBLANK ( CALCULATE ( [QA Index], DimGeography[Area code] IN { "E06000001", "E06000002" } ) )
+    ),
+    DimGeography[Area code] = "E06000001",
+    DimDate[Date] = DATE ( 2026, 8, 1 )
+)

@@ -1,0 +1,72 @@
+"""Check the design catalogue against the current TMDL, page list and approved presets."""
+import csv
+from pathlib import Path
+import re
+import tomllib
+
+from powerbi.check_project import MAIN, ROOT
+
+FOLDER = ROOT.parent / "dax"
+MODEL = ROOT / "UKProperty.SemanticModel" / "definition" / "tables"
+SETTINGS = ROOT.parents[1] / "python" / "settings.toml"
+
+
+def catalogue():
+    with (FOLDER / "measures.csv").open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def test_dax_dependency_order():
+    seen, names = set(), set()
+    phase = 0
+    for row in catalogue():
+        key = row["ID"]
+        assert re.fullmatch(r"[A-Z][0-9]{2}", key) and key not in seen
+        name = row["Measure"].casefold()
+        assert name and name not in names
+        assert row["Definition"] and row["Acceptance"] and row["Folder"]
+        assert row["Status"] in {"Planned", "In review", "Verified"}
+        assert row["Visibility"] in {"Hidden", "Visible"}
+        assert row["Format"] in {"Text", "GBP", "Index", "Percent", "Points", "Score",
+                                 "ScoreDelta", "Multiple", "Month", "Date", "Timestamp",
+                                 "Year", "Count", "Flag", "Number", "Dynamic"}
+        assert row["Sources"] or row["DependsOn"], key
+        assert set(row["DependsOn"].split()) <= seen, key
+        assert row["Phase"].startswith("7.")
+        assert int(row["Phase"].split(".")[1]) >= phase
+        phase = int(row["Phase"].split(".")[1])
+        names.add(name)
+        seen.add(key)
+
+
+def test_dax_bindings():
+    inputs = set()
+    fields = set()
+    pages = set()
+    for table in MODEL.glob("*.tmdl"):
+        cols = re.findall(r"^\s*column '([^']+)'", table.read_text(encoding="utf-8-sig"), re.M)
+        fields.update(f"{table.stem}[{col}]" for col in cols)
+    for row in catalogue():
+        assert row["Pages"]
+        pages.update(row["Pages"].split())
+        for target in filter(None, row["Sources"].split(";")):
+            if target.startswith("@"):
+                inputs.add(target)
+            else:
+                assert target in fields, (row["ID"], target)
+    assert pages == {f"P{i}" for i in range(1, len(MAIN) + 1)}
+    guide = (FOLDER / "README.md").read_text(encoding="utf8")
+    assert inputs == set(re.findall(r"@[A-Za-z]+", guide))
+
+
+def test_strategy_specification():
+    settings = tomllib.loads(SETTINGS.read_text(encoding="utf8"))
+    guide = (FOLDER / "README.md").read_text(encoding="utf8")
+    for strategy, weights in settings["weights"].items():
+        order = ["growth", "affordability", "activity", "stability", "momentum"]
+        values = " | ".join(str(weights[f]) for f in order)
+        assert f"| {strategy} | {values} |" in guide
+        assert sum(weights.values()) == 100
+    assert settings["screening"]["default_strategy"] == "balanced"
+    assert settings["screening"]["shortlist_size"] == 5
+    assert settings["screening"]["warn_below_annual_sales"] == 500

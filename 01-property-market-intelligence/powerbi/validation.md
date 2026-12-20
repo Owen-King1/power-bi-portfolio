@@ -1,6 +1,6 @@
 # Phase 6.10 · Final semantic model validation
 
-**Desktop review passed · 20 December 2026 · awaiting owner approval**
+**Desktop review passed · 20 December 2026 · phase 6.10 and phase 6 approved**
 
 [Reviewed source revision](https://github.com/Owen-King1/power-bi-portfolio/tree/0db84cbd5af76f3bef34e04d78180ff9d5e73497/01-property-market-intelligence/data) · [Reconciliation query](tests/reconciliation.dax) · [Relationship tests](tests/relationships.dax) · [Coverage query](tests/coverage.dax)
 
