@@ -6,7 +6,7 @@
 
 Keep the complete [project folder](project/) together. Open **UKProperty.pbip** in Power BI Desktop. For a new checkout, use a short local path to leave room for nested visual files. The entry file points to UKProperty.Report, which uses a relative path to UKProperty.SemanticModel. No Python installation is needed to open the report.
 
-**Phase 7 ready for review** · All 87 measures are implemented. See the [integrated review](dax/review.md), [development standards](dax/) and [measure catalogue](dax/measures.csv).
+**Phase 7 approved** · All 87 measures are implemented. See the [integrated review](dax/review.md), [development standards](dax/) and [measure catalogue](dax/measures.csv).
 
 Phase 6.10 and phase 6 overall are approved. Six [dimension tables](dimensions.md) and 13 [fact tables](facts.md) are configured for Import. The opening page is Executive Overview. All eight canvases are intentionally empty. Reopen the project after pulling model changes and refresh in Desktop to populate the local cache. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
 

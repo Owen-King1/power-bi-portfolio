@@ -2,7 +2,7 @@
 
 [Measure catalogue](measures.csv) · [Approved brief](../../documentation/business-requirements.md) · [Validated model](../validation.md) · [Runnable design example](../tests/architecture.dax)
 
-**Phases 7.1–7.4 approved.** [Screening](screening.md) and the [integrated review](review.md) cover all 87 implemented measures, including 12 hidden helpers. See [market](market.md), [time intelligence](time-intelligence.md) and [affordability](economy.md) for the underlying calculations.
+**Phase 7 approved.** [Screening](screening.md) and the [integrated review](review.md) cover all 87 implemented measures, including 12 hidden helpers. See [market](market.md), [time intelligence](time-intelligence.md) and [affordability](economy.md) for the underlying calculations.
 
 ## Build order
 

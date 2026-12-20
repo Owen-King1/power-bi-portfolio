@@ -1,6 +1,6 @@
 # Investment screening
 
-**Phase 7.5 ready for review.** Open [UKProperty.pbip](../project/UKProperty.pbip) and expand Report Measures → 04 Screening. Five measures are visible. Peer Eligible is the hidden Boolean used to count the comparison group.
+**Phase 7.5 approved.** Open [UKProperty.pbip](../project/UKProperty.pbip) and expand Report Measures → 04 Screening. Five measures are visible. Peer Eligible is the hidden Boolean used to count the comparison group.
 
 ## Which areas qualify?
 

@@ -2,7 +2,7 @@
 
 [Open UKProperty.pbip](../project/UKProperty.pbip) · [Measure catalogue](measures.csv) · [Model measures](../project/UKProperty.SemanticModel/definition/tables/Report%20Measures.tmdl)
 
-All 87 measures are implemented, including 12 hidden helpers. The final 42 cover strategy selection, scoring, scenario inputs, cash flows and presentation. Owner review is pending. Report page design follows this review.
+All 87 measures are implemented, including 12 hidden helpers. The final 42 cover strategy selection, scoring, scenario inputs, cash flows and presentation. The portfolio owner approved phase 7. Report design begins with the consulting identity.
 
 ## What changes when the committee changes strategy?
 
