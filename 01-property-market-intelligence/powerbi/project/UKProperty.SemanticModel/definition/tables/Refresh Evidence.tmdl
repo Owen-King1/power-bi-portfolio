@@ -1,0 +1,23 @@
+/// Empty until the refresh host supplies confirmed model completions.
+table 'Refresh Evidence'
+	isHidden
+	lineageTag: e9b30424-a6ec-5207-bd11-b5b74cfa1f50
+
+	/// Completed UTC. Empty until the refresh host supplies confirmed model completions.
+	column 'Completed UTC'
+		dataType: dateTime
+		lineageTag: eb56bd97-8047-56ef-9463-be0c51e89e84
+		summarizeBy: none
+		sourceColumn: [Completed UTC]
+
+	/// Successful. Empty until the refresh host supplies confirmed model completions.
+	column 'Successful'
+		dataType: boolean
+		lineageTag: ed77a48b-7a71-5b09-a64f-eab0785ba35b
+		summarizeBy: none
+		sourceColumn: [Successful]
+
+	partition 'Refresh Evidence' = calculated
+		mode: import
+		source =
+			FILTER ( ROW ( "Completed UTC", DATE ( 2000, 1, 1 ), "Successful", TRUE () ), FALSE () )

@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Conservative Purchase'
+	lineageTag: 0e6636b5-b30b-592a-920c-502da7f7bb90
+
+	/// GBP. Independent illustrative input. Select one value.
+	column 'GBP'
+		dataType: int64
+		formatString: "£"#,0
+		lineageTag: c54dbb78-dd58-55f2-9fe5-5ae86164c27c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Conservative Purchase' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 1000, 5000000, 1000 )

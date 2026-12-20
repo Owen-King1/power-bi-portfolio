@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Optimistic Costs'
+	lineageTag: 58e492ae-8da8-599e-a2cb-b8b1ca296bdb
+
+	/// GBP. Independent illustrative input. Select one value.
+	column 'GBP'
+		dataType: int64
+		formatString: "£"#,0
+		lineageTag: dc66a4e3-640d-5c6a-8a2b-beabf9c289fe
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Optimistic Costs' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 10000, 25 )

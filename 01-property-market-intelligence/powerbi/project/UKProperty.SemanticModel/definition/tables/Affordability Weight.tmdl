@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Affordability Weight'
+	lineageTag: 0b1fd522-d7ea-5b1e-94f1-73f4f30a4974
+
+	/// Points. Independent illustrative input. Select one value.
+	column 'Points'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d0f1562-4d8b-5440-aa20-ed84f7845f6f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Affordability Weight' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 100, 1 )

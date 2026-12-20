@@ -1,0 +1,40 @@
+/// Empty until a publisher release and edition have been verified.
+table 'Release Evidence'
+	isHidden
+	lineageTag: facbc8c9-dc9e-58c8-9daf-7c0bdeb63ecf
+
+	/// Series. Empty until a publisher release and edition have been verified.
+	column 'Series'
+		dataType: string
+		lineageTag: 88771abc-e546-5912-ac8f-9b77e692458a
+		summarizeBy: none
+		sourceColumn: [Series]
+
+	/// Edition. Empty until a publisher release and edition have been verified.
+	column 'Edition'
+		dataType: string
+		lineageTag: 3d5f5247-7899-561a-9ec1-c6884837b640
+		summarizeBy: none
+		sourceColumn: [Edition]
+
+	/// Published. Empty until a publisher release and edition have been verified.
+	column 'Published'
+		dataType: dateTime
+		lineageTag: 89eb7f75-d8cd-5245-a1d0-b763ee495a3c
+		summarizeBy: none
+		sourceColumn: [Published]
+
+	/// Revision. Empty until a publisher release and edition have been verified.
+	column 'Revision'
+		dataType: string
+		lineageTag: e9f775ff-67cb-5a0e-8e53-8bba89a1c8b8
+		summarizeBy: none
+		sourceColumn: [Revision]
+
+	partition 'Release Evidence' = calculated
+		mode: import
+		source =
+			FILTER (
+			    ROW ( "Series", "", "Edition", "", "Published", DATE ( 2000, 1, 1 ), "Revision", "" ),
+			    FALSE ()
+			)

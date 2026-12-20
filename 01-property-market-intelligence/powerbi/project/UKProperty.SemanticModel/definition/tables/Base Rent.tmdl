@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Base Rent'
+	lineageTag: 016d374a-451b-5352-b7db-1da4b4a6fdc6
+
+	/// GBP. Independent illustrative input. Select one value.
+	column 'GBP'
+		dataType: int64
+		formatString: "£"#,0
+		lineageTag: ad475820-fdb0-5a07-af9c-85fa77944148
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Base Rent' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 20000, 25 )

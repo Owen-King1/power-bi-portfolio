@@ -315,6 +315,538 @@
           "zIndex": 21,
           "nodeType": "Table",
           "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 2005
+          },
+          "nodeIndex": "Strategy",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 22,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 2005
+          },
+          "nodeIndex": "Factor",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 23,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 2005
+          },
+          "nodeIndex": "Growth Weight",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 24,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 2005
+          },
+          "nodeIndex": "Affordability Weight",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 25,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 2005
+          },
+          "nodeIndex": "Activity Weight",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 26,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1630,
+            "y": 2005
+          },
+          "nodeIndex": "Stability Weight",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 27,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 2400
+          },
+          "nodeIndex": "Momentum Weight",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 28,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 2400
+          },
+          "nodeIndex": "Candidate Location",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 29,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 2400
+          },
+          "nodeIndex": "Peer Inputs",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 30,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 2400
+          },
+          "nodeIndex": "Peer Percentiles",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 31,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 2400
+          },
+          "nodeIndex": "Scenario",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 32,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1630,
+            "y": 2400
+          },
+          "nodeIndex": "Conservative Purchase",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 33,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 2795
+          },
+          "nodeIndex": "Base Purchase",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 34,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 2795
+          },
+          "nodeIndex": "Optimistic Purchase",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 35,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 2795
+          },
+          "nodeIndex": "Conservative Deposit",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 36,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 2795
+          },
+          "nodeIndex": "Base Deposit",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 37,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 2795
+          },
+          "nodeIndex": "Optimistic Deposit",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 38,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1630,
+            "y": 2795
+          },
+          "nodeIndex": "Conservative Mortgage",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 39,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 3190
+          },
+          "nodeIndex": "Base Mortgage",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 40,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 3190
+          },
+          "nodeIndex": "Optimistic Mortgage",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 41,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 3190
+          },
+          "nodeIndex": "Conservative Term",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 42,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 3190
+          },
+          "nodeIndex": "Base Term",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 43,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 3190
+          },
+          "nodeIndex": "Optimistic Term",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 44,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1630,
+            "y": 3190
+          },
+          "nodeIndex": "Conservative Holding",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 45,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 3585
+          },
+          "nodeIndex": "Base Holding",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 46,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 3585
+          },
+          "nodeIndex": "Optimistic Holding",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 47,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 3585
+          },
+          "nodeIndex": "Conservative Rent",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 48,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 3585
+          },
+          "nodeIndex": "Base Rent",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 49,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 3585
+          },
+          "nodeIndex": "Optimistic Rent",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 50,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1630,
+            "y": 3585
+          },
+          "nodeIndex": "Conservative Costs",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 51,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 3980
+          },
+          "nodeIndex": "Base Costs",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 52,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 3980
+          },
+          "nodeIndex": "Optimistic Costs",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 53,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 3980
+          },
+          "nodeIndex": "Conservative Growth",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 54,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 990,
+            "y": 3980
+          },
+          "nodeIndex": "Base Growth",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 55,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 3980
+          },
+          "nodeIndex": "Optimistic Growth",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 56,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 1630,
+            "y": 3980
+          },
+          "nodeIndex": "Explorer Metric",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 57,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 4375
+          },
+          "nodeIndex": "Release Evidence",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 58,
+          "nodeType": "Table",
+          "expanded": true
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 4375
+          },
+          "nodeIndex": "Refresh Evidence",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 59,
+          "nodeType": "Table",
+          "expanded": true
         }
       ],
       "name": "All tables",

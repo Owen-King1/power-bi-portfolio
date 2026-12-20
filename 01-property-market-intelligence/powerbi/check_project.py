@@ -26,7 +26,7 @@ def column_names(text):
 
 
 def check_relationships(model, definition, dimensions):
-    facts = {f.stem for f in (definition / "tables").glob("Fact*.tmdl")}
+    facts = {f.stem for f in (definition / "tables").glob("Fact*.tmdl") if f.stem[4].isupper()}
     segments = {"FactPropertyPrices": "DimPropertyType", "FactBuyerTypes": "DimBuyerType",
                 "FactPropertyConditions": "DimBuildStatus", "FactPurchaseMethods": "DimPurchaseMethod"}
     national = {"FactEvents", "FactInterestRates", "FactInflation", "FactBankRateChanges"}
@@ -68,6 +68,11 @@ def check_relationships(model, definition, dimensions):
     require(seen == expected and len(ids) == len(expected), f"Check filter paths {seen ^ expected}")
     views = read(model / "diagramLayout.json")["diagrams"]
     inventory = facts | set(dimensions) | {"Report Measures", "Purchase Budget", "Market Sensitivity"}
+    for path in (definition / "tables").glob("*.tmdl"):
+        if "= calculated" in path.read_text(encoding="utf-8-sig"):
+            inventory.add(path.stem)
+            require(f"ref table '{path.stem}'" in (definition / "model.tmdl").read_text(encoding="utf8"),
+                    f"Missing calculated table reference {path.stem}")
     for view in views:
         names = [node["nodeIndex"] for node in view["nodes"]]
         require(len(names) == len(set(names)) and set(names) <= inventory,

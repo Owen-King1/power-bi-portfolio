@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Base Growth'
+	lineageTag: 39a328f6-d69c-5ebb-8797-9dfed00b53d2
+
+	/// Basis points. Independent illustrative input. Select one value.
+	column 'Basis points'
+		dataType: int64
+		formatString: 0
+		lineageTag: e88ff399-c492-545a-9bc0-8868267fd84f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Base Growth' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( -5000, 5000, 25 )

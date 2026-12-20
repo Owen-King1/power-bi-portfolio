@@ -1,0 +1,15 @@
+/// Select one kpi.
+table 'Explorer Metric'
+	lineageTag: 61d37292-6d90-5bdd-90cc-35214fbd3204
+
+	/// KPI. Select one kpi.
+	column 'KPI'
+		dataType: string
+		lineageTag: eeac323d-d0fd-5f75-8ddc-7b3c6f399fee
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Explorer Metric' = calculated
+		mode: import
+		source =
+			{ "Average Price GBP", "House Price Index", "Annual Growth %", "Five Year CAGR %", "UK Performance Gap pp", "Sales 12M", "Sales Change %", "Price to Earnings Proxy", "Real Annual Growth %", "Monthly Rent GBP", "Indicative Gross Yield %", "Screening Score" }

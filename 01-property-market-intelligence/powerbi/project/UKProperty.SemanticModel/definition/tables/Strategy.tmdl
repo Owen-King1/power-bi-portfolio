@@ -1,0 +1,15 @@
+/// Select one preference.
+table 'Strategy'
+	lineageTag: 90e156a9-11ee-58bc-9d21-62b809b662b6
+
+	/// Preference. Select one preference.
+	column 'Preference'
+		dataType: string
+		lineageTag: 3beac3d7-787d-554c-83be-793880903289
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Strategy' = calculated
+		mode: import
+		source =
+			{ "Balanced", "Growth focused", "Risk averse", "Custom" }

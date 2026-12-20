@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Conservative Holding'
+	lineageTag: d847a13e-c34f-5835-b1b9-f402f979dc61
+
+	/// Years. Independent illustrative input. Select one value.
+	column 'Years'
+		dataType: int64
+		formatString: 0
+		lineageTag: 663b5be8-5692-56e4-84b7-56d3622783dc
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Conservative Holding' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 50, 1 )

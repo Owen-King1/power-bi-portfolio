@@ -15,7 +15,7 @@ def test_model_contract():
 def test_reconciliation_matches_imported_facts():
     folder = ROOT / "UKProperty.SemanticModel" / "definition" / "tables"
     tables = {path.stem: path.read_text(encoding="utf-8-sig")
-              for path in folder.glob("Fact*.tmdl")}
+              for path in folder.glob("Fact*.tmdl") if path.stem[4].isupper()}
     dax = generate()
     names = re.findall(r'ROW\("Fact", "(\w+)"', dax)
     assert len(names) == len(set(names)) == len(tables)

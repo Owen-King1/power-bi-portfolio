@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Growth Weight'
+	lineageTag: d7eab659-390b-584e-8b56-df9bbb9269aa
+
+	/// Points. Independent illustrative input. Select one value.
+	column 'Points'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b37f512-ebf5-5617-93aa-0eb84dd3b1cb
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Growth Weight' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 100, 1 )

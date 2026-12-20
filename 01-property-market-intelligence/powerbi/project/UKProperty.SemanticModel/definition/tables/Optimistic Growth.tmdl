@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Optimistic Growth'
+	lineageTag: 9bba5457-d8d0-509c-ad2c-377cb2a94af0
+
+	/// Basis points. Independent illustrative input. Select one value.
+	column 'Basis points'
+		dataType: int64
+		formatString: 0
+		lineageTag: e2636f12-96ba-52f7-a952-df4708c58029
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Optimistic Growth' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( -5000, 5000, 25 )

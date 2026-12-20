@@ -1,0 +1,81 @@
+/// Eligible all-property inputs at refresh. Rebuilt from the common screening month.
+table 'Peer Inputs'
+	isHidden
+	lineageTag: 9eec1072-7544-5153-beaf-debffb9c18c4
+
+	/// Code. Eligible all-property inputs at refresh. Rebuilt from the common screening month.
+	column 'Code'
+		dataType: string
+		lineageTag: 47816c71-802a-53d9-9e0a-2bcab6baeac1
+		summarizeBy: none
+		sourceColumn: [Code]
+
+	/// Thin. Eligible all-property inputs at refresh. Rebuilt from the common screening month.
+	column 'Thin'
+		dataType: boolean
+		lineageTag: 308a439b-6412-5fe7-9943-62d516357f0a
+		summarizeBy: none
+		sourceColumn: [Thin]
+
+	/// Price. Eligible all-property inputs at refresh. Rebuilt from the common screening month.
+	column 'Price'
+		dataType: double
+		lineageTag: 57e6dd45-6487-56d8-900e-329c403d247e
+		summarizeBy: none
+		sourceColumn: [Price]
+
+	/// Growth. Eligible all-property inputs at refresh. Rebuilt from the common screening month.
+	column 'Growth'
+		dataType: double
+		lineageTag: 2cff856f-cd33-576b-83fa-9bc05517a945
+		summarizeBy: none
+		sourceColumn: [Growth]
+
+	/// Affordability. Eligible all-property inputs at refresh. Rebuilt from the common screening month.
+	column 'Affordability'
+		dataType: double
+		lineageTag: ab8508b6-6ba9-5f44-a6dc-6701d7b49143
+		summarizeBy: none
+		sourceColumn: [Affordability]
+
+	/// Activity. Eligible all-property inputs at refresh. Rebuilt from the common screening month.
+	column 'Activity'
+		dataType: double
+		lineageTag: debb18e7-33f8-500d-b850-820977306c64
+		summarizeBy: none
+		sourceColumn: [Activity]
+
+	/// Stability. Eligible all-property inputs at refresh. Rebuilt from the common screening month.
+	column 'Stability'
+		dataType: double
+		lineageTag: 0a96921b-037d-5404-b6be-ee2c53bdba9d
+		summarizeBy: none
+		sourceColumn: [Stability]
+
+	/// Momentum. Eligible all-property inputs at refresh. Rebuilt from the common screening month.
+	column 'Momentum'
+		dataType: double
+		lineageTag: 9d8d8a6c-0071-5365-a99b-c5cebe9f4edf
+		summarizeBy: none
+		sourceColumn: [Momentum]
+
+	partition 'Peer Inputs' = calculated
+		mode: import
+		source =
+			VAR _At = [Screening Period]
+			VAR _Eligible = FILTER ( DimGeography, DimGeography[Screening area] && [Peer Eligible] )
+			RETURN
+			    CALCULATETABLE (
+			        SELECTCOLUMNS (
+			            _Eligible,
+			            "Code", DimGeography[Area code],
+			            "Thin", [Thin Market Flag],
+			            "Price", [Screening Price GBP],
+			            "Growth", [Five Year CAGR %],
+			            "Affordability", [Price to Earnings Proxy],
+			            "Activity", [Sales Change %],
+			            "Stability", [Monthly Volatility 36M %],
+			            "Momentum", [Annual Growth %]
+			        ),
+			        DimDate[Date] = _At
+			    )

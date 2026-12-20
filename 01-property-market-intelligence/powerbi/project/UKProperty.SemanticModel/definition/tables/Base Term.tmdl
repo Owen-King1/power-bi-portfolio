@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Base Term'
+	lineageTag: eef3723c-1ec0-5a8b-88ad-44056d42ff50
+
+	/// Years. Independent illustrative input. Select one value.
+	column 'Years'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ed7a926-4b7e-530f-8467-fec163a8728c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Base Term' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 1, 40, 1 )

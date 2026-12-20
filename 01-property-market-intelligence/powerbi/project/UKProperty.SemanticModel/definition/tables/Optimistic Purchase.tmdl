@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Optimistic Purchase'
+	lineageTag: 9ade8356-4754-504f-ac1a-e5608a6b06d7
+
+	/// GBP. Independent illustrative input. Select one value.
+	column 'GBP'
+		dataType: int64
+		formatString: "£"#,0
+		lineageTag: 8a128810-0cfc-5532-b93a-db543a26779f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Optimistic Purchase' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 1000, 5000000, 1000 )

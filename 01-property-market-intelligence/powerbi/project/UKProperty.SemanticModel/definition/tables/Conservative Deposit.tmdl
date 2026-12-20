@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Conservative Deposit'
+	lineageTag: 5891a24b-49d0-5104-bb8d-cf22f4d2962f
+
+	/// Percent. Independent illustrative input. Select one value.
+	column 'Percent'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d57362f-bcdb-51a5-8bb9-82d4d287c39a
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Conservative Deposit' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 100, 1 )

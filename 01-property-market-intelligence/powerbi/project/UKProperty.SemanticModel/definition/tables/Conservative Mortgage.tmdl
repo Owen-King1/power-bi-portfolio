@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Conservative Mortgage'
+	lineageTag: 1f3cdc10-67c7-5eb6-adf0-e86c3a82477d
+
+	/// Basis points. Independent illustrative input. Select one value.
+	column 'Basis points'
+		dataType: int64
+		formatString: 0
+		lineageTag: bc0de41b-b2f0-5b07-b88b-6aabcca5aa1a
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Conservative Mortgage' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 2000, 5 )

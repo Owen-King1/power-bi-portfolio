@@ -34,7 +34,7 @@ def factors(index, sales, prices, pay):
     return values if all(map(isfinite, values)) else None
 
 
-def reference():
+def reference(factor_values=None):
     settings = tomllib.loads((ROOT / "python/settings.toml").read_text(encoding="utf8"))
     threshold = settings["screening"]["warn_below_annual_sales"]
     areas = {r["AreaCode"] for r in rows("lookups/geography") if r["ScreeningArea"] == "True"}
@@ -87,7 +87,10 @@ def reference():
             reason = "Missing sales change"
         elif len(annual) != 12 or min(annual) <= 0:
             reason = "Missing affordability"
-        eligible = factors(index, sales, annual, pay.get(code)) is not None
+        values = factors(index, sales, annual, pay.get(code))
+        eligible = values is not None
+        if eligible and factor_values is not None:
+            factor_values[code] = values
         if eligible != (not reason):
             raise ValueError((code, "unexpected factor result"))
         yield code, (cutoff - date(1899, 12, 30)).days, warning, reason, eligible, eligible and not warning, price(0)

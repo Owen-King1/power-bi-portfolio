@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Optimistic Mortgage'
+	lineageTag: 27f7be1f-d426-5b0d-bd1d-8442f3d657ab
+
+	/// Basis points. Independent illustrative input. Select one value.
+	column 'Basis points'
+		dataType: int64
+		formatString: 0
+		lineageTag: fdbc23a3-50fb-5e81-b4b4-ed9503c9ae91
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Optimistic Mortgage' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 2000, 5 )

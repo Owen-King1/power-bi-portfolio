@@ -972,6 +972,865 @@ table 'Report Measures'
 
 		annotation CatalogueID = S06
 
+	/// Resolve Balanced, Growth focused, Risk averse or Custom.
+	measure 'Selected Strategy' =
+			IF ( NOT ISFILTERED ( Strategy ), "Balanced", SELECTEDVALUE ( Strategy[Preference] ) )
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: 2aa47425-580f-5c5d-9655-d7ef1e9f84a5
+
+		annotation CatalogueID = R01
+
+	/// Read one nonnegative preset or custom weight per factor as a ratio.
+	measure 'Factor Weight %' =
+			VAR _Factor = SELECTEDVALUE ( Factor[Component] )
+			VAR _Weight =
+			    SWITCH (
+			        [Selected Strategy],
+			        "Balanced", SWITCH (
+			            _Factor,
+			            "Growth", 30,
+			            "Affordability", 25,
+			            "Activity", 20,
+			            "Stability", 15,
+			            "Momentum", 10
+			        ),
+			        "Growth focused", SWITCH (
+			            _Factor,
+			            "Growth", 45,
+			            "Affordability", 15,
+			            "Activity", 15,
+			            "Stability", 5,
+			            "Momentum", 20
+			        ),
+			        "Risk averse", SWITCH (
+			            _Factor,
+			            "Growth", 15,
+			            "Affordability", 25,
+			            "Activity", 20,
+			            "Stability", 35,
+			            "Momentum", 5
+			        ),
+			        "Custom", SWITCH (
+			            _Factor,
+			            "Growth", IF ( ISFILTERED ( 'Growth Weight'[Points] ), SELECTEDVALUE ( 'Growth Weight'[Points] ), 30 ),
+			            "Affordability", IF ( ISFILTERED ( 'Affordability Weight'[Points] ), SELECTEDVALUE ( 'Affordability Weight'[Points] ), 25 ),
+			            "Activity", IF ( ISFILTERED ( 'Activity Weight'[Points] ), SELECTEDVALUE ( 'Activity Weight'[Points] ), 20 ),
+			            "Stability", IF ( ISFILTERED ( 'Stability Weight'[Points] ), SELECTEDVALUE ( 'Stability Weight'[Points] ), 15 ),
+			            "Momentum", IF ( ISFILTERED ( 'Momentum Weight'[Points] ), SELECTEDVALUE ( 'Momentum Weight'[Points] ), 10 )
+			        )
+			    )
+			RETURN IF ( NOT ISBLANK ( _Weight ) && _Weight >= 0, DIVIDE ( _Weight, 100 ) )
+		isHidden
+		formatString: 0.00%
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: e36dda1b-a034-5a01-96eb-0c5c7a26f627
+
+		annotation CatalogueID = R02
+
+	/// Sum all five weights ignoring the component axis.
+	measure 'Active Weight %' =
+			VAR _Weights = ADDCOLUMNS ( ALL ( Factor ), "@Weight", [Factor Weight %] )
+			RETURN IF ( COUNTX ( _Weights, [@Weight] ) = 5, SUMX ( _Weights, [@Weight] ) )
+		formatString: 0.00%
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: 07d2ac41-2ad4-5ceb-8d16-c5efcc87ef01
+
+		annotation CatalogueID = R03
+
+	/// Select the raw factor at the common month and shared pay year. Use all properties.
+	measure 'Factor Value' =
+			VAR _Mode = SELECTEDVALUE ( 'Market Sensitivity'[Thin markets], "Include" )
+			VAR _Code = SELECTEDVALUE ( DimGeography[Area code] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Code ),
+			        CALCULATE (
+			            SWITCH (
+			                SELECTEDVALUE ( Factor[Component] ),
+			                "Growth", SELECTEDVALUE ( 'Peer Inputs'[Growth] ),
+			                "Affordability", SELECTEDVALUE ( 'Peer Inputs'[Affordability] ),
+			                "Activity", SELECTEDVALUE ( 'Peer Inputs'[Activity] ),
+			                "Stability", SELECTEDVALUE ( 'Peer Inputs'[Stability] ),
+			                "Momentum", SELECTEDVALUE ( 'Peer Inputs'[Momentum] )
+			            ),
+			            'Peer Inputs'[Code] = _Code, FILTER ( ALL ( 'Peer Inputs'[Thin] ), _Mode = "Include" || NOT 'Peer Inputs'[Thin] )
+			        )
+			    )
+		isHidden
+		formatString: 0.000000
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: 57d852b3-e3e7-54b1-aafa-72e5ef7a1128
+
+		annotation CatalogueID = R04
+
+	/// Average rank of ties across eligible peers. Reverse affordability and volatility.
+	measure 'Factor Percentile' =
+			VAR _Mode = SELECTEDVALUE ( 'Market Sensitivity'[Thin markets], "Include" )
+			VAR _Code = SELECTEDVALUE ( DimGeography[Area code] )
+			VAR _AllCodes = CALCULATETABLE ( VALUES ( DimGeography[Area code] ), REMOVEFILTERS ( DimGeography ) )
+			VAR _Universe = FILTER ( ALL ( 'Peer Percentiles' ), 'Peer Percentiles'[Mode] = _Mode )
+			VAR _Visible = FILTER ( _Universe, 'Peer Percentiles'[Code] IN _AllCodes )
+			VAR _Full = COUNTROWS ( _Visible ) = COUNTROWS ( _Universe )
+			VAR _X = [Factor Value]
+			VAR _N = COUNTROWS ( _Visible )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _X ) && _N > 1,
+			        IF (
+			            _Full,
+			            CALCULATE (
+			                SWITCH (
+			                    SELECTEDVALUE ( Factor[Component] ),
+			                    "Growth", SELECTEDVALUE ( 'Peer Percentiles'[Growth] ),
+			                    "Affordability", SELECTEDVALUE ( 'Peer Percentiles'[Affordability] ),
+			                    "Activity", SELECTEDVALUE ( 'Peer Percentiles'[Activity] ),
+			                    "Stability", SELECTEDVALUE ( 'Peer Percentiles'[Stability] ),
+			                    "Momentum", SELECTEDVALUE ( 'Peer Percentiles'[Momentum] )
+			                ),
+			                'Peer Percentiles'[Code] = _Code, 'Peer Percentiles'[Mode] = _Mode
+			            ),
+			            VAR _Peers = FILTER ( ALL ( 'Peer Inputs' ), 'Peer Inputs'[Code] IN _AllCodes &&
+			                ( _Mode = "Include" || NOT 'Peer Inputs'[Thin] ) )
+			            RETURN
+			                SWITCH (
+			                    SELECTEDVALUE ( Factor[Component] ),
+			                    "Growth", VAR _Worse = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Growth] < _X ) ) + 0
+			                    VAR _Equal = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Growth] = _X ) )
+			                    RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			                    "Affordability", VAR _Worse = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Affordability] > _X ) ) + 0
+			                    VAR _Equal = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Affordability] = _X ) )
+			                    RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			                    "Activity", VAR _Worse = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Activity] < _X ) ) + 0
+			                    VAR _Equal = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Activity] = _X ) )
+			                    RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			                    "Stability", VAR _Worse = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Stability] > _X ) ) + 0
+			                    VAR _Equal = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Stability] = _X ) )
+			                    RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			                    "Momentum", VAR _Worse = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Momentum] < _X ) ) + 0
+			                    VAR _Equal = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Momentum] = _X ) )
+			                    RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 )
+			                )
+			        )
+			    )
+		formatString: 0.00
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: f8bf3407-bfbf-582b-bb10-c2e8784a84b9
+
+		annotation CatalogueID = R05
+
+	/// Multiply percentile by its weight divided by total positive weight.
+	measure 'Score Contribution' =
+			DIVIDE ( [Factor Percentile] * [Factor Weight %], [Active Weight %] )
+		formatString: 0.00
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: 4b8c2f15-d5d5-50d6-a895-da26d2349f27
+
+		annotation CatalogueID = R06
+
+	/// Sum five full precision contributions. Require five values, positive weight total and two or more peers.
+	measure 'Screening Score' =
+			VAR _Parts = ADDCOLUMNS ( ALL ( Factor ), "@Part", [Score Contribution] )
+			RETURN IF ( COUNTX ( _Parts, [@Part] ) = 5, SUMX ( _Parts, [@Part] ) )
+		formatString: 0.00
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: f88f075b-e1d1-5584-9c14-45e25c29883c
+
+		annotation CatalogueID = R07
+
+	/// Rank descending before display filters. Equal scores share competition rank.
+	measure 'Peer Rank' =
+			VAR _Mode = SELECTEDVALUE ( 'Market Sensitivity'[Thin markets], "Include" )
+			VAR _Code = SELECTEDVALUE ( DimGeography[Area code] )
+			VAR _AllCodes = CALCULATETABLE ( VALUES ( DimGeography[Area code] ), REMOVEFILTERS ( DimGeography ) )
+			VAR _Universe = FILTER ( ALL ( 'Peer Percentiles' ), 'Peer Percentiles'[Mode] = _Mode )
+			VAR _Visible = FILTER ( _Universe, 'Peer Percentiles'[Code] IN _AllCodes )
+			VAR _Full = COUNTROWS ( _Visible ) = COUNTROWS ( _Universe )
+			VAR _Total = [Active Weight %]
+			VAR _W0 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Growth" )
+			VAR _W1 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Affordability" )
+			VAR _W2 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Activity" )
+			VAR _W3 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Stability" )
+			VAR _W4 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Momentum" )
+			VAR _N = COUNTROWS ( _Visible )
+			VAR _Scores =
+			    ADDCOLUMNS (
+			        _Visible,
+			        "@Score",
+			            IF (
+			                _Full,
+			                // Twice the midrank times whole weight points is an exact ordering key.
+			                ROUND ( 'Peer Percentiles'[Growth] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W0 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Affordability] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W1 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Activity] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W2 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Stability] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W3 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Momentum] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W4 * 100, 0 ),
+			                VAR _Other = 'Peer Percentiles'[Code]
+			                VAR _Scoped = CALCULATE (
+			                    [Screening Score], REMOVEFILTERS ( 'Peer Percentiles' ),
+			                    REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Other
+			                )
+			                RETURN ROUND ( _Scoped * ( _N - 1 ) * _Total * 2, 0 )
+			            )
+			    )
+			VAR _Own = MAXX ( FILTER ( _Scores, 'Peer Percentiles'[Code] = _Code ), [@Score] )
+			RETURN
+			    IF (
+			        _Total > 0 && NOT ISBLANK ( _Own ) && COUNTROWS ( _Visible ) > 1,
+			        VAR _Position = 1 + COUNTROWS (
+			            FILTER ( _Scores, [@Score] > _Own )
+			        )
+			        RETURN _Position
+			    )
+		formatString: #,0
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: 8489f059-f9c0-5f23-be12-a4c2f6894054
+
+		annotation CatalogueID = R08
+
+	/// Apply chosen location and optional valid budget after scoring.
+	measure 'Candidate' =
+			VAR _Limit = [Purchase Budget GBP]
+			VAR _Restricted = ISFILTERED ( 'Purchase Budget' )
+			VAR _Locations = VALUES ( 'Candidate Location'[Code] )
+			VAR _Price = [Screening Price GBP]
+			RETURN
+			    NOT ISBLANK ( [Screening Score] ) && SELECTEDVALUE ( DimGeography[Area code] ) IN _Locations &&
+			    _Price > 0 && ( NOT _Restricted || ( _Limit > 0 && _Price <= _Limit ) )
+		isHidden
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: 7c779474-86f2-5707-9f11-f1c35db0cc11
+
+		annotation CatalogueID = R09
+
+	/// Count surviving candidates before limiting the display.
+	measure 'Candidate Count' =
+			VAR _Mode = SELECTEDVALUE ( 'Market Sensitivity'[Thin markets], "Include" )
+			VAR _Code = SELECTEDVALUE ( DimGeography[Area code] )
+			VAR _AllCodes = CALCULATETABLE ( VALUES ( DimGeography[Area code] ), REMOVEFILTERS ( DimGeography ) )
+			VAR _Universe = FILTER ( ALL ( 'Peer Percentiles' ), 'Peer Percentiles'[Mode] = _Mode )
+			VAR _Visible = FILTER ( _Universe, 'Peer Percentiles'[Code] IN _AllCodes )
+			VAR _Full = COUNTROWS ( _Visible ) = COUNTROWS ( _Universe )
+			VAR _Limit = [Purchase Budget GBP]
+			VAR _Restricted = ISFILTERED ( 'Purchase Budget' )
+			VAR _Locations = VALUES ( 'Candidate Location'[Code] )
+			VAR _Total = [Active Weight %]
+			VAR _Candidates =
+			    FILTER (
+			        _Visible,
+			        'Peer Percentiles'[Code] IN _Locations &&
+			        ( NOT _Restricted || ( _Limit > 0 && 'Peer Percentiles'[Price] <= _Limit ) )
+			    )
+			RETURN IF ( _Total > 0 && COUNTROWS ( _Visible ) > 1, COUNTROWS ( _Candidates ) + 0, 0 )
+		formatString: #,0
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: cda9732f-f439-5bb2-80a6-35dfbed69616
+
+		annotation CatalogueID = R10
+
+	/// Sort candidates by descending score then ascending official code. Show only first five.
+	measure 'Shortlist Position' =
+			VAR _Mode = SELECTEDVALUE ( 'Market Sensitivity'[Thin markets], "Include" )
+			VAR _Code = SELECTEDVALUE ( DimGeography[Area code] )
+			VAR _AllCodes = CALCULATETABLE ( VALUES ( DimGeography[Area code] ), REMOVEFILTERS ( DimGeography ) )
+			VAR _Universe = FILTER ( ALL ( 'Peer Percentiles' ), 'Peer Percentiles'[Mode] = _Mode )
+			VAR _Visible = FILTER ( _Universe, 'Peer Percentiles'[Code] IN _AllCodes )
+			VAR _Full = COUNTROWS ( _Visible ) = COUNTROWS ( _Universe )
+			VAR _Limit = [Purchase Budget GBP]
+			VAR _Restricted = ISFILTERED ( 'Purchase Budget' )
+			VAR _Locations = VALUES ( 'Candidate Location'[Code] )
+			VAR _Total = [Active Weight %]
+			VAR _Candidates =
+			    FILTER (
+			        _Visible,
+			        'Peer Percentiles'[Code] IN _Locations &&
+			        ( NOT _Restricted || ( _Limit > 0 && 'Peer Percentiles'[Price] <= _Limit ) )
+			    )
+			VAR _W0 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Growth" )
+			VAR _W1 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Affordability" )
+			VAR _W2 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Activity" )
+			VAR _W3 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Stability" )
+			VAR _W4 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Momentum" )
+			VAR _N = COUNTROWS ( _Visible )
+			VAR _Scores =
+			    ADDCOLUMNS (
+			        _Candidates,
+			        "@Score",
+			            IF (
+			                _Full,
+			                // Twice the midrank times whole weight points is an exact ordering key.
+			                ROUND ( 'Peer Percentiles'[Growth] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W0 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Affordability] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W1 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Activity] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W2 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Stability] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W3 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Momentum] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W4 * 100, 0 ),
+			                VAR _Other = 'Peer Percentiles'[Code]
+			                VAR _Scoped = CALCULATE (
+			                    [Screening Score], REMOVEFILTERS ( 'Peer Percentiles' ),
+			                    REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Other
+			                )
+			                RETURN ROUND ( _Scoped * ( _N - 1 ) * _Total * 2, 0 )
+			            )
+			    )
+			VAR _Own = MAXX ( FILTER ( _Scores, 'Peer Percentiles'[Code] = _Code ), [@Score] )
+			RETURN
+			    IF (
+			        _Total > 0 && NOT ISBLANK ( _Own ) && COUNTROWS ( _Visible ) > 1,
+			        VAR _Position = 1 + COUNTROWS (
+			            FILTER ( _Scores, [@Score] > _Own ||
+			                ( [@Score] = _Own && 'Peer Percentiles'[Code] < _Code ) )
+			        )
+			        RETURN IF ( _Position <= 5, _Position )
+			    )
+		formatString: #,0
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: d7c47776-b51c-5492-a01a-029d8b10e8a7
+
+		annotation CatalogueID = R11
+
+	/// Explain invalid inputs, zero weights, insufficient peers or no matches in that priority.
+	measure 'Screening Guidance' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [Screening Period] ), "Check the screening snapshot",
+			    ISFILTERED ( 'Purchase Budget' ) && ISBLANK ( [Purchase Budget GBP] ), "Select one positive budget",
+			    ISBLANK ( [Active Weight %] ), "Select one strategy and one weight per factor",
+			    [Active Weight %] = 0, "Choose at least one positive weight",
+			    [Eligible Peer Count] < 2, "At least two eligible markets are required",
+			    [Candidate Count] = 0, "No matches. Check location and budget",
+			    "Relative scores only. Growth and momentum overlap. Sales change measures activity."
+			)
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: 027049ee-26b9-5e04-a343-677930e41bda
+
+		annotation CatalogueID = R12
+
+	/// Current score less the Balanced score on the same peer group.
+	measure 'Balanced Score Difference' =
+			VAR _Score = [Screening Score]
+			VAR _Balanced = CALCULATE ( [Screening Score], REMOVEFILTERS ( Strategy ), Strategy[Preference] = "Balanced" )
+			RETURN IF ( NOT ISBLANK ( _Score ) && NOT ISBLANK ( _Balanced ), _Score - _Balanced )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 05 Scoring and shortlist
+		lineageTag: 6e177895-516d-5e42-9c0f-3e033d14fe67
+
+		annotation CatalogueID = R13
+
+	/// Require one scenario per column. Suppress total across scenarios.
+	measure 'Scenario Name' =
+			SELECTEDVALUE ( Scenario[Case name] )
+		displayFolder: 06 Scenario inputs
+		lineageTag: bcb1ce10-0dba-5e9f-8b66-ae0d0747024b
+
+		annotation CatalogueID = I01
+
+	/// One positive illustrative purchase price.
+	measure 'Purchase Price GBP' =
+			VAR _Input =
+			    SWITCH (
+			        [Scenario Name],
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Purchase'[GBP] ), SELECTEDVALUE ( 'Conservative Purchase'[GBP] ), 200000 ),
+			        "Base", IF ( ISFILTERED ( 'Base Purchase'[GBP] ), SELECTEDVALUE ( 'Base Purchase'[GBP] ), 200000 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Purchase'[GBP] ), SELECTEDVALUE ( 'Optimistic Purchase'[GBP] ), 200000 )
+			    )
+			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 1000 && _Input <= 5000000, DIVIDE ( _Input, 1 ) )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 06 Scenario inputs
+		lineageTag: 5cb375b7-c754-5311-81b7-550f9ef9121d
+
+		annotation CatalogueID = I02
+
+	/// Deposit as a ratio between zero and one inclusive.
+	measure 'Deposit %' =
+			VAR _Input =
+			    SWITCH (
+			        [Scenario Name],
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Deposit'[Percent] ), SELECTEDVALUE ( 'Conservative Deposit'[Percent] ), 25 ),
+			        "Base", IF ( ISFILTERED ( 'Base Deposit'[Percent] ), SELECTEDVALUE ( 'Base Deposit'[Percent] ), 25 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Deposit'[Percent] ), SELECTEDVALUE ( 'Optimistic Deposit'[Percent] ), 25 )
+			    )
+			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 0 && _Input <= 100, DIVIDE ( _Input, 100 ) )
+		formatString: 0.00%
+		displayFolder: 06 Scenario inputs
+		lineageTag: 11161c19-69ea-5477-873d-3797bd86a744
+
+		annotation CatalogueID = I03
+
+	/// Nonnegative nominal annual fixed mortgage rate for this scenario.
+	measure 'Mortgage Rate %' =
+			VAR _Input =
+			    SWITCH (
+			        [Scenario Name],
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Mortgage'[Basis points] ), SELECTEDVALUE ( 'Conservative Mortgage'[Basis points] ), 600 ),
+			        "Base", IF ( ISFILTERED ( 'Base Mortgage'[Basis points] ), SELECTEDVALUE ( 'Base Mortgage'[Basis points] ), 500 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Mortgage'[Basis points] ), SELECTEDVALUE ( 'Optimistic Mortgage'[Basis points] ), 400 )
+			    )
+			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 0 && _Input <= 2000, DIVIDE ( _Input, 10000 ) )
+		formatString: 0.00%
+		displayFolder: 06 Scenario inputs
+		lineageTag: f7ae0cf4-2231-5964-ab8c-c851afe30216
+
+		annotation CatalogueID = I04
+
+	/// Whole positive loan term where financed.
+	measure 'Term Years' =
+			VAR _Input =
+			    SWITCH (
+			        [Scenario Name],
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Term'[Years] ), SELECTEDVALUE ( 'Conservative Term'[Years] ), 25 ),
+			        "Base", IF ( ISFILTERED ( 'Base Term'[Years] ), SELECTEDVALUE ( 'Base Term'[Years] ), 25 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Term'[Years] ), SELECTEDVALUE ( 'Optimistic Term'[Years] ), 25 )
+			    )
+			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 1 && _Input <= 40, DIVIDE ( _Input, 1 ) )
+		formatString: #,0
+		displayFolder: 06 Scenario inputs
+		lineageTag: bc8ce73d-3beb-5421-847f-857d8319a3cb
+
+		annotation CatalogueID = I05
+
+	/// Nonnegative whole holding period in years.
+	measure 'Holding Years' =
+			VAR _Input =
+			    SWITCH (
+			        [Scenario Name],
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Holding'[Years] ), SELECTEDVALUE ( 'Conservative Holding'[Years] ), 5 ),
+			        "Base", IF ( ISFILTERED ( 'Base Holding'[Years] ), SELECTEDVALUE ( 'Base Holding'[Years] ), 5 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Holding'[Years] ), SELECTEDVALUE ( 'Optimistic Holding'[Years] ), 5 )
+			    )
+			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 0 && _Input <= 50, DIVIDE ( _Input, 1 ) )
+		formatString: #,0
+		displayFolder: 06 Scenario inputs
+		lineageTag: eedcbb94-24af-557d-9866-cdd84c0a9dce
+
+		annotation CatalogueID = I06
+
+	/// Explicit nonnegative monthly rental assumption.
+	measure 'Scenario Rent GBP' =
+			VAR _Input =
+			    SWITCH (
+			        [Scenario Name],
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Rent'[GBP] ), SELECTEDVALUE ( 'Conservative Rent'[GBP] ), 900 ),
+			        "Base", IF ( ISFILTERED ( 'Base Rent'[GBP] ), SELECTEDVALUE ( 'Base Rent'[GBP] ), 1000 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Rent'[GBP] ), SELECTEDVALUE ( 'Optimistic Rent'[GBP] ), 1100 )
+			    )
+			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 0 && _Input <= 20000, DIVIDE ( _Input, 1 ) )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 06 Scenario inputs
+		lineageTag: e67876ae-8497-57d4-abcc-6fd58970778c
+
+		annotation CatalogueID = I07
+
+	/// Nonnegative monthly operating expenses before financing.
+	measure 'Monthly Expenses GBP' =
+			VAR _Input =
+			    SWITCH (
+			        [Scenario Name],
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Costs'[GBP] ), SELECTEDVALUE ( 'Conservative Costs'[GBP] ), 300 ),
+			        "Base", IF ( ISFILTERED ( 'Base Costs'[GBP] ), SELECTEDVALUE ( 'Base Costs'[GBP] ), 250 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Costs'[GBP] ), SELECTEDVALUE ( 'Optimistic Costs'[GBP] ), 200 )
+			    )
+			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 0 && _Input <= 10000, DIVIDE ( _Input, 1 ) )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 06 Scenario inputs
+		lineageTag: 596b8673-de0b-5d9a-be52-0beb1c64f31b
+
+		annotation CatalogueID = I08
+
+	/// Annual growth ratio greater than minus one.
+	measure 'Assumed Growth %' =
+			VAR _Input =
+			    SWITCH (
+			        [Scenario Name],
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Growth'[Basis points] ), SELECTEDVALUE ( 'Conservative Growth'[Basis points] ), -200 ),
+			        "Base", IF ( ISFILTERED ( 'Base Growth'[Basis points] ), SELECTEDVALUE ( 'Base Growth'[Basis points] ), 200 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Growth'[Basis points] ), SELECTEDVALUE ( 'Optimistic Growth'[Basis points] ), 500 )
+			    )
+			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= -5000 && _Input <= 5000, DIVIDE ( _Input, 10000 ) )
+		formatString: 0.00%
+		displayFolder: 06 Scenario inputs
+		lineageTag: 3d9fdc84-7035-5499-8bbc-0ce384ec454e
+
+		annotation CatalogueID = I09
+
+	/// Explain invalid or missing inputs. Ignore financing assumptions for cash.
+	measure 'Scenario Guidance' =
+			VAR _Cash = [Deposit %] == 1
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [Scenario Name] ), "Select one illustrative scenario",
+			        ISBLANK ( [Purchase Price GBP] ), "Choose one positive purchase price",
+			        ISBLANK ( [Deposit %] ), "Choose one deposit from 0 to 100 percent",
+			        NOT _Cash && ISBLANK ( [Mortgage Rate %] ), "Choose one nonnegative mortgage rate",
+			        NOT _Cash && ISBLANK ( [Term Years] ), "Choose one positive term",
+			        ISBLANK ( [Holding Years] ), "Choose one holding period",
+			        ISBLANK ( [Scenario Rent GBP] ), "Choose one monthly rent",
+			        ISBLANK ( [Monthly Expenses GBP] ), "Choose one monthly expense amount",
+			        ISBLANK ( [Assumed Growth %] ), "Choose one annual growth assumption"
+			    )
+		displayFolder: 06 Scenario inputs
+		lineageTag: 1a38dce1-acd0-5018-a51d-0d52c879fc47
+
+		annotation CatalogueID = I10
+
+	/// Purchase price times deposit fraction.
+	measure 'Deposit GBP' =
+			IF ( ISBLANK ( [Scenario Guidance] ), [Purchase Price GBP] * [Deposit %] )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 07 Simulator
+		lineageTag: 231be4a3-253d-5685-bfff-2cd97905e2e7
+
+		annotation CatalogueID = F01
+
+	/// Purchase price less deposit.
+	measure 'Loan GBP' =
+			IF ( NOT ISBLANK ( [Deposit GBP] ), [Purchase Price GBP] - [Deposit GBP] )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 07 Simulator
+		lineageTag: 48d4261b-32a4-5c50-ace3-d1706b4318c3
+
+		annotation CatalogueID = F02
+
+	/// Positive end-of-month repayment using monthly rate and term in months. Handle zero rate and cash explicitly.
+	measure 'Monthly Repayment GBP' =
+			VAR _Loan = [Loan GBP]
+			VAR _Rate = DIVIDE ( [Mortgage Rate %], 12 )
+			VAR _Months = 12 * [Term Years]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Loan ), BLANK (),
+			        _Loan == 0, 0,
+			        _Rate == 0, DIVIDE ( _Loan, _Months ),
+			        DIVIDE ( _Loan * _Rate, 1 - ( 1 + _Rate ) ^ ( -_Months ) )
+			    )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 07 Simulator
+		lineageTag: 810eaa56-3132-5cc9-a75d-e137fc51a04a
+
+		annotation CatalogueID = F03
+
+	/// Balance after elapsed payments. Floor at zero and stop at maturity.
+	measure 'Outstanding Debt GBP' =
+			VAR _Loan = [Loan GBP]
+			VAR _Rate = DIVIDE ( [Mortgage Rate %], 12 )
+			VAR _Left = 12 * ( [Term Years] - [Holding Years] )
+			VAR _Payment = [Monthly Repayment GBP]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Loan ), BLANK (),
+			        _Loan == 0 || _Left <= 0, 0,
+			        [Holding Years] == 0, _Loan,
+			        _Rate == 0, MAX ( 0, _Loan - _Payment * 12 * [Holding Years] ),
+			        MAX ( 0, DIVIDE ( _Payment * ( 1 - ( 1 + _Rate ) ^ ( -_Left ) ), _Rate ) )
+			    )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 07 Simulator
+		lineageTag: c8073114-b360-5dc5-972c-15da606a3e1e
+
+		annotation CatalogueID = F04
+
+	/// Next month rent less operating costs and any payment still due at the horizon.
+	measure 'Monthly Cash Flow GBP' =
+			VAR _Payment = [Monthly Repayment GBP]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Payment ),
+			        [Scenario Rent GBP] - [Monthly Expenses GBP] - IF ( [Holding Years] < [Term Years], _Payment, 0 )
+			    )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 07 Simulator
+		lineageTag: e2c5da1e-4700-5b6c-9d29-22ba8fb17cc1
+
+		annotation CatalogueID = F05
+
+	/// Twelve months of assumed rent divided by purchase price.
+	measure 'Gross Yield %' =
+			IF ( ISBLANK ( [Scenario Guidance] ), DIVIDE ( 12 * [Scenario Rent GBP], [Purchase Price GBP] ) )
+		formatString: 0.00%
+		displayFolder: 07 Simulator
+		lineageTag: 0f9d59f6-0266-5e93-87a0-25f1ba1c772d
+
+		annotation CatalogueID = F06
+
+	/// Annual rent less annual operating expenses divided by purchase price.
+	measure 'Net Operating Yield %' =
+			IF ( ISBLANK ( [Scenario Guidance] ), DIVIDE ( 12 * ( [Scenario Rent GBP] - [Monthly Expenses GBP] ), [Purchase Price GBP] ) )
+		formatString: 0.00%
+		displayFolder: 07 Simulator
+		lineageTag: e1d41243-5ec5-50b6-85d4-2f9e6d461439
+
+		annotation CatalogueID = F07
+
+	/// Compound the purchase price at the annual assumption for the holding period.
+	measure 'Projected Value GBP' =
+			IF ( ISBLANK ( [Scenario Guidance] ), [Purchase Price GBP] * ( 1 + [Assumed Growth %] ) ^ [Holding Years] )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 07 Simulator
+		lineageTag: 7c9a98d1-c835-53f1-a204-b1c3338f2207
+
+		annotation CatalogueID = F08
+
+	/// Projected property value less outstanding debt. Permit negative equity.
+	measure 'Projected Equity GBP' =
+			IF ( NOT ISBLANK ( [Projected Value GBP] ), [Projected Value GBP] - [Outstanding Debt GBP] )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 07 Simulator
+		lineageTag: 3909ba83-1420-5826-bb96-f246cea1d880
+
+		annotation CatalogueID = F09
+
+	/// Projected value less purchase price before costs and taxes.
+	measure 'Capital Gain GBP' =
+			IF ( NOT ISBLANK ( [Projected Value GBP] ), [Projected Value GBP] - [Purchase Price GBP] )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 07 Simulator
+		lineageTag: 765da0bd-a0e0-55a6-9412-c5c68f25af25
+
+		annotation CatalogueID = F10
+
+	/// Constant net operating income over held months less payments for the shorter of term and holding period.
+	measure 'Cumulative Cash Flow GBP' =
+			VAR _Payment = [Monthly Repayment GBP]
+			VAR _Held = [Holding Years]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Payment ),
+			        12 * ( _Held * ( [Scenario Rent GBP] - [Monthly Expenses GBP] ) - MIN ( _Held, [Term Years] ) * _Payment )
+			    )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 07 Simulator
+		lineageTag: 86540f4d-0d36-5c9e-8c76-c3b8ea8c9834
+
+		annotation CatalogueID = F11
+
+	/// Explain unsupported context, missing period, suppressed pay or unmatched geography for selected metric.
+	measure 'Data Availability' =
+			VAR _Metric = SELECTEDVALUE ( 'Explorer Metric'[KPI] )
+			VAR _Sales = _Metric IN { "Sales 12M", "Sales Change %" }
+			VAR _Rent = _Metric IN { "Monthly Rent GBP", "Indicative Gross Yield %" }
+			VAR _Pay = _Metric = "Price to Earnings Proxy"
+			VAR _Score = _Metric = "Screening Score"
+			VAR _Segment = [Segment Context]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Metric ), "Select one metric",
+			        ISBLANK ( [Area Context] ), "Select one area",
+			        _Score && NOT HASONEVALUE ( DimGeography[Area code] ), "Select a screening area",
+			        _Score && NOT ISBLANK ( [Screening Exclusion] ), [Screening Exclusion],
+			        _Score && NOT [Peer Eligible], "Removed by the thin market setting",
+			        _Score, [Screening Guidance],
+			        ISBLANK ( _Segment ), "Unsupported segment combination",
+			        _Sales && _Segment IN { "Type", "Buyer" }, "Sales unavailable for this segment",
+			        ( _Pay || _Rent ) && _Segment <> "All", "Select all properties for this metric",
+			        _Sales && ISBLANK ( [Sales Period] ), "No sales in this period",
+			        _Rent && ISBLANK ( [Matched Rent Period] ), "No matching rent and price",
+			        NOT _Sales && NOT _Rent && ISBLANK ( [Price Period] ), "No price in this period",
+			        _Pay && ISBLANK ( [Pay Year] ), "No complete pay edition",
+			        _Pay && ISBLANK ( [Median Annual Pay GBP] ), "Pay missing or suppressed",
+			        ISBLANK (
+			            SWITCH (
+			                SELECTEDVALUE ( 'Explorer Metric'[KPI] ),
+			                "Average Price GBP", [Average Price GBP],
+			                "House Price Index", [House Price Index],
+			                "Annual Growth %", [Annual Growth %],
+			                "Five Year CAGR %", [Five Year CAGR %],
+			                "UK Performance Gap pp", [UK Performance Gap pp],
+			                "Sales 12M", [Sales 12M],
+			                "Sales Change %", [Sales Change %],
+			                "Price to Earnings Proxy", IF ( [Segment Context] = "All", [Price to Earnings Proxy] ),
+			                "Real Annual Growth %", [Real Annual Growth %],
+			                "Monthly Rent GBP", IF ( [Segment Context] = "All", [Monthly Rent GBP] ),
+			                "Indicative Gross Yield %", IF ( [Segment Context] = "All", [Indicative Gross Yield %] ),
+			                "Screening Score", [Screening Score]
+			            )
+			        ), "Incomplete history or missing comparison",
+			        "Available"
+			    )
+		displayFolder: 08 Presentation and quality
+		lineageTag: 006ed137-4186-5ade-b0b0-83abab4056a9
+
+		annotation CatalogueID = Q01
+
+	/// Use the selected metric’s own period, frequency and earnings year where relevant.
+	measure 'Observation Label' =
+			VAR _Metric = SELECTEDVALUE ( 'Explorer Metric'[KPI] )
+			VAR _Sales = _Metric IN { "Sales 12M", "Sales Change %" }
+			VAR _Rent = _Metric IN { "Monthly Rent GBP", "Indicative Gross Yield %" }
+			VAR _Pay = _Metric = "Price to Earnings Proxy"
+			VAR _Score = _Metric = "Screening Score"
+			VAR _At = SWITCH ( TRUE (), _Score, [Screening Period], _Sales, [Sales Period], _Rent, [Matched Rent Period], [Price Period] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Metric ) && NOT ISBLANK ( _At ),
+			        SWITCH (
+			            TRUE (),
+			            _Pay, IF ( NOT ISBLANK ( [Pay Year] ), "Calendar year " & [Pay Year] ),
+			            _Score, "Screening " & FORMAT ( _At, "MMM yyyy" ) & " · pay " &
+			                CALCULATE ( SELECTEDVALUE ( FactDataQuality[Pay year] ), REMOVEFILTERS ( DimGeography ) ),
+			            _Sales, "12 months to " & FORMAT ( _At, "MMM yyyy" ),
+			            _Rent, "Matched " & FORMAT ( _At, "MMM yyyy" ),
+			            [Observation Frequency] & " · " & FORMAT ( _At, "MMM yyyy" )
+			        )
+			    )
+		displayFolder: 08 Presentation and quality
+		lineageTag: 28f8920f-ced4-5c29-9256-47c48fa9cae6
+
+		annotation CatalogueID = Q02
+
+	/// Show pay edition and evidenced HPI revision status. Otherwise state that status is unavailable.
+	measure 'Revision Notice' =
+			VAR _Year = [Pay Year]
+			VAR _Code = [Area Context]
+			VAR _Edition = CALCULATE (
+			    SELECTEDVALUE ( FactEarnings[Edition] ), REMOVEFILTERS ( DimDate ),
+			    DimDate[Date] = DATE ( _Year, 12, 31 ), DimGeography[Area code] = _Code
+			)
+			VAR _Provisional = CALCULATE (
+			    SELECTEDVALUE ( FactEarnings[Is provisional] ), REMOVEFILTERS ( DimDate ),
+			    DimDate[Date] = DATE ( _Year, 12, 31 ), DimGeography[Area code] = _Code
+			)
+			VAR _HPI = FORMAT ( [Price Period], "yyyy-MM" )
+			VAR _Revision = CALCULATE (
+			    SELECTEDVALUE ( 'Release Evidence'[Revision] ),
+			    'Release Evidence'[Series] = "HPI", 'Release Evidence'[Edition] = _HPI
+			)
+			RETURN
+			    IF ( ISBLANK ( _Edition ), "Pay edition unavailable", "Pay " & _Edition & IF ( _Provisional, " (provisional)", "" ) ) &
+			    " · HPI revision " & COALESCE ( _Revision, "status unavailable" )
+		displayFolder: 08 Presentation and quality
+		lineageTag: b1dde7a8-2efc-5f82-8333-331e3757f873
+
+		annotation CatalogueID = Q03
+
+	/// Publisher release date for the selected series and edition only.
+	measure 'Source Release Date' =
+			VAR _Metric = SELECTEDVALUE ( 'Explorer Metric'[KPI] )
+			VAR _Sales = _Metric IN { "Sales 12M", "Sales Change %" }
+			VAR _Rent = _Metric IN { "Monthly Rent GBP", "Indicative Gross Yield %" }
+			VAR _Pay = _Metric = "Price to Earnings Proxy"
+			VAR _Score = _Metric = "Screening Score"
+			VAR _Year = [Pay Year]
+			VAR _Code = [Area Context]
+			VAR _Edition = CALCULATE (
+			    SELECTEDVALUE ( FactEarnings[Edition] ), REMOVEFILTERS ( DimDate ),
+			    DimDate[Date] = DATE ( _Year, 12, 31 ), DimGeography[Area code] = _Code
+			)
+			VAR _Series = SWITCH ( TRUE (), _Pay, "Pay", _Rent, "Rent", _Sales, "Sales", "HPI" )
+			VAR _Key = SWITCH (
+			    TRUE (), _Pay, _Edition, _Rent, FORMAT ( [Matched Rent Period], "yyyy-MM" ),
+			    _Sales, FORMAT ( [Sales Period], "yyyy-MM" ), FORMAT ( [Price Period], "yyyy-MM" )
+			)
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Metric ) && NOT _Score && LEN ( _Key ) > 0,
+			        CALCULATE (
+			            SELECTEDVALUE ( 'Release Evidence'[Published] ),
+			            'Release Evidence'[Series] = _Series, 'Release Evidence'[Edition] = _Key
+			        )
+			    )
+		formatString: dd MMM yyyy
+		displayFolder: 08 Presentation and quality
+		lineageTag: 4b32a9d3-3a2a-51e9-8597-08615930d901
+
+		annotation CatalogueID = Q04
+
+	/// Read the verified successful semantic model refresh completion time.
+	measure 'Last Successful Refresh UTC' =
+			CALCULATE ( MAX ( 'Refresh Evidence'[Completed UTC] ), 'Refresh Evidence'[Successful] = TRUE () )
+		formatString: dd MMM yyyy HH:mm "UTC"
+		displayFolder: 08 Presentation and quality
+		lineageTag: c8bbb0f0-fc7f-5fee-9bba-95e244e0d1a8
+
+		annotation CatalogueID = Q05
+
+	/// Select a numeric KPI and honour its supported axes. Use a dynamic format or field parameter.
+	measure 'Explorer Value' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Explorer Metric'[KPI] ),
+			    "Average Price GBP", [Average Price GBP],
+			    "House Price Index", [House Price Index],
+			    "Annual Growth %", [Annual Growth %],
+			    "Five Year CAGR %", [Five Year CAGR %],
+			    "UK Performance Gap pp", [UK Performance Gap pp],
+			    "Sales 12M", [Sales 12M],
+			    "Sales Change %", [Sales Change %],
+			    "Price to Earnings Proxy", IF ( [Segment Context] = "All", [Price to Earnings Proxy] ),
+			    "Real Annual Growth %", [Real Annual Growth %],
+			    "Monthly Rent GBP", IF ( [Segment Context] = "All", [Monthly Rent GBP] ),
+			    "Indicative Gross Yield %", IF ( [Segment Context] = "All", [Indicative Gross Yield %] ),
+			    "Screening Score", [Screening Score]
+			)
+		displayFolder: 08 Presentation and quality
+		lineageTag: b4faceea-8cca-5b07-8503-51e3ec33f708
+
+		formatStringDefinition =
+				SWITCH (
+				    SELECTEDVALUE ( 'Explorer Metric'[KPI] ),
+				    "Average Price GBP", "£#,0.00",
+				    "House Price Index", "0.00",
+				    "Annual Growth %", "0.0%",
+				    "Five Year CAGR %", "0.0%",
+				    "UK Performance Gap pp", "+0.0"" pp"";-0.0"" pp"";0.0"" pp""",
+				    "Sales 12M", "#,0",
+				    "Sales Change %", "0.0%",
+				    "Price to Earnings Proxy", "0.00""×""",
+				    "Real Annual Growth %", "0.0%",
+				    "Monthly Rent GBP", "£#,0.00",
+				    "Indicative Gross Yield %", "0.0%",
+				    "Screening Score", "0.00"
+				)
+
+		annotation CatalogueID = Q06
+
+	/// Show the selected analysis, scope and period. Simulator titles identify illustrative assumptions.
+	measure 'Context Title' =
+			VAR _Metric = SELECTEDVALUE ( 'Explorer Metric'[KPI] )
+			VAR _Area = LOOKUPVALUE ( DimGeography[Area], DimGeography[Area code], [Area Context] )
+			VAR _Scope = SWITCH (
+			    [Segment Context],
+			    "Type", SELECTEDVALUE ( DimPropertyType[Property type] ),
+			    "Buyer", SELECTEDVALUE ( DimBuyerType[Buyer type] ),
+			    "Method", SELECTEDVALUE ( DimPurchaseMethod[Purchase method] ),
+			    "Build", SELECTEDVALUE ( DimBuildStatus[Build status] ),
+			    "All", "All properties", "Unsupported segment"
+			)
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Scenario Name] ),
+			        "Illustrative scenario · " & [Scenario Name],
+			        IF (
+			            ISBLANK ( _Metric ), "Select one metric",
+			            _Metric & " · " & COALESCE ( _Area, "Select area" ) & " · " &
+			            IF ( _Metric = "Screening Score", "All properties", _Scope ) & " · " &
+			            COALESCE ( [Observation Label], "Period unavailable" )
+			        )
+			    )
+		displayFolder: 08 Presentation and quality
+		lineageTag: 9e3044b2-6d6b-52c9-956b-91542f5633c6
+
+		annotation CatalogueID = Q07
+
+	/// Show reported coefficient of variation for the same pay estimate.
+	measure 'Pay Reliability %' =
+			VAR _Year = [Pay Year]
+			VAR _Code = [Area Context]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Median Annual Pay GBP] ),
+			        CALCULATE (
+			            SELECTEDVALUE ( FactEarnings[Coefficient of variation] ),
+			            REMOVEFILTERS ( DimDate ), DimDate[Date] = DATE ( _Year, 12, 31 ),
+			            DimGeography[Area code] = _Code
+			        )
+			    )
+		formatString: 0.00%
+		displayFolder: 08 Presentation and quality
+		lineageTag: 1fd0c567-d980-5402-b8b8-f707f759c3db
+
+		annotation CatalogueID = Q08
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

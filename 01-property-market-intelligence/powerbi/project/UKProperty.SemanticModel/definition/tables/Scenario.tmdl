@@ -1,0 +1,15 @@
+/// Select one case name.
+table 'Scenario'
+	lineageTag: ab102f70-8804-53cc-aa56-67f93093438f
+
+	/// Case name. Select one case name.
+	column 'Case name'
+		dataType: string
+		lineageTag: b0f5a978-1545-5c0e-b79b-902f4fe58655
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Scenario' = calculated
+		mode: import
+		source =
+			{ "Conservative", "Base", "Optimistic" }

@@ -1,0 +1,7 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    Strategy[Preference], 'Market Sensitivity'[Thin markets], DimGeography[Area code],
+    TREATAS ( { "Balanced", "Growth focused", "Risk averse" }, Strategy[Preference] ),
+    TREATAS ( { TRUE () }, DimGeography[Screening area] ),
+    "Score", [Screening Score], "Rank", [Peer Rank], "Position", [Shortlist Position]
+)

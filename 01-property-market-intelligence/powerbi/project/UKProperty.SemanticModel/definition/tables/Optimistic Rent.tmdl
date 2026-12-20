@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Optimistic Rent'
+	lineageTag: 64a3bdae-6235-59f8-a615-38d63b2190d0
+
+	/// GBP. Independent illustrative input. Select one value.
+	column 'GBP'
+		dataType: int64
+		formatString: "£"#,0
+		lineageTag: 1643aedd-4a2e-576e-9133-aebba854c412
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Optimistic Rent' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 20000, 25 )

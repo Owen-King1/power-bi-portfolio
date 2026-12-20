@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Optimistic Holding'
+	lineageTag: c365a9d8-a840-5036-9482-66e9528a4649
+
+	/// Years. Independent illustrative input. Select one value.
+	column 'Years'
+		dataType: int64
+		formatString: 0
+		lineageTag: 17d217e7-b40c-5e01-be23-39d9106e752f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Optimistic Holding' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 50, 1 )

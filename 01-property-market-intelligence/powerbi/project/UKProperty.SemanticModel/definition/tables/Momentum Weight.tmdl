@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Momentum Weight'
+	lineageTag: ab2d13e1-8ac8-524d-8a28-f4301fbc54cd
+
+	/// Points. Independent illustrative input. Select one value.
+	column 'Points'
+		dataType: int64
+		formatString: 0
+		lineageTag: 26f3079a-0f42-5cec-8913-66085c551aed
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Momentum Weight' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 100, 1 )

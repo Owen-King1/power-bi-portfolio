@@ -1,0 +1,25 @@
+/// Optional location filter applied after ranking.
+table 'Candidate Location'
+	lineageTag: c67f1b8c-49e1-5cb0-b5af-199d406cff75
+
+	/// Code. Optional location filter applied after ranking.
+	column 'Code'
+		dataType: string
+		lineageTag: e4c8cb0d-1d58-558d-9d8c-e076e292be4b
+		summarizeBy: none
+		sourceColumn: [Code]
+
+	/// Market. Optional location filter applied after ranking.
+	column 'Market'
+		dataType: string
+		lineageTag: 6eb5c270-28e2-565c-8da1-69dffe5facbb
+		summarizeBy: none
+		sourceColumn: [Market]
+
+	partition 'Candidate Location' = calculated
+		mode: import
+		source =
+			SELECTCOLUMNS (
+			    FILTER ( DimGeography, DimGeography[Screening area] ),
+			    "Code", DimGeography[Area code], "Market", DimGeography[Area]
+			)

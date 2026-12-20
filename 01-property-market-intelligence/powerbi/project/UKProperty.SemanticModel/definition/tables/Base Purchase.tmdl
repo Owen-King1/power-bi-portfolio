@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Base Purchase'
+	lineageTag: 241cf963-95ae-5e1d-b50b-f451ee6398fa
+
+	/// GBP. Independent illustrative input. Select one value.
+	column 'GBP'
+		dataType: int64
+		formatString: "£"#,0
+		lineageTag: 35753564-0358-5f8b-ab4e-8f8a4a5e4b1f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Base Purchase' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 1000, 5000000, 1000 )

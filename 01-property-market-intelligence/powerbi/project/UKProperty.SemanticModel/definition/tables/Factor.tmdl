@@ -1,0 +1,15 @@
+/// Select one component.
+table 'Factor'
+	lineageTag: f1df0536-2180-5e14-9ce8-e966f2ddb0de
+
+	/// Component. Select one component.
+	column 'Component'
+		dataType: string
+		lineageTag: 2f608409-9e03-5764-9e5a-87f195d087e8
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Factor' = calculated
+		mode: import
+		source =
+			{ "Growth", "Affordability", "Activity", "Stability", "Momentum" }

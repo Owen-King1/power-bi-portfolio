@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Conservative Costs'
+	lineageTag: 472817b5-6699-5c5a-9b08-6abd163652ef
+
+	/// GBP. Independent illustrative input. Select one value.
+	column 'GBP'
+		dataType: int64
+		formatString: "£"#,0
+		lineageTag: 74cb4bf8-990e-5df4-a6a9-ab83b2f85697
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Conservative Costs' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 10000, 25 )

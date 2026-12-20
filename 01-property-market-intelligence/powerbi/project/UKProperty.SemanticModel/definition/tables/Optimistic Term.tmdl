@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Optimistic Term'
+	lineageTag: c1a55542-9d1a-5720-9336-e06f1b5c1dcb
+
+	/// Years. Independent illustrative input. Select one value.
+	column 'Years'
+		dataType: int64
+		formatString: 0
+		lineageTag: fbc08aba-036f-53bb-9489-3f3539a59b43
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Optimistic Term' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 1, 40, 1 )

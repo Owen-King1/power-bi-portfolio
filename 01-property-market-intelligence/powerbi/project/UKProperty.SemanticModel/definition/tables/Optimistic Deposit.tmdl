@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Optimistic Deposit'
+	lineageTag: 0619ce88-e30b-5294-a02e-1cd5002ad567
+
+	/// Percent. Independent illustrative input. Select one value.
+	column 'Percent'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9040e6ac-b5c7-5d9c-8ae0-8ccaa12d5fa6
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Optimistic Deposit' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 100, 1 )

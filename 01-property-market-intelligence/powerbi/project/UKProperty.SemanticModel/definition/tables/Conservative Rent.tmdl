@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Conservative Rent'
+	lineageTag: a75ff03d-308a-5b5e-8269-ee53a6e66905
+
+	/// GBP. Independent illustrative input. Select one value.
+	column 'GBP'
+		dataType: int64
+		formatString: "£"#,0
+		lineageTag: 27bc4ec3-5288-5ba8-a08c-1aff78db83fa
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Conservative Rent' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 20000, 25 )

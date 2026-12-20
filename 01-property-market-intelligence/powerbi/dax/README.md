@@ -2,7 +2,7 @@
 
 [Measure catalogue](measures.csv) · [Approved brief](../../documentation/business-requirements.md) · [Validated model](../validation.md) · [Runnable design example](../tests/architecture.dax)
 
-**Phases 7.1–7.4 approved.** [Phase 7.5](screening.md) adds S01–S06 for review, bringing the implemented total to 45. See [affordability and economy](economy.md). See also [time intelligence and benchmarking](time-intelligence.md). The catalogue defines 87 measures, including 12 hidden helpers. [Phase 7.2](market.md) implements M01–M11 on a dedicated Report Measures table alongside the 19 data tables. The decision is whether the committee can explain a shortlist of up to five markets and compare financing scenarios without mixing observed and assumed values.
+**Phases 7.1–7.4 approved.** [Screening](screening.md) and the [integrated review](review.md) cover all 87 implemented measures, including 12 hidden helpers. See [market](market.md), [time intelligence](time-intelligence.md) and [affordability](economy.md) for the underlying calculations.
 
 ## Build order
 
@@ -62,9 +62,9 @@ Start with Balanced. Choose five-year CAGR, price-to-earnings, successive annual
 - Sum percentile × weight and divide by total weight. Use unrounded inputs. Require all five valid factors even if a preference weight is zero. Negative weights are invalid. A zero total suppresses scoring and prompts for a positive weight. Show component contributions and preserve the original peer rank when filtering candidates.
 - Apply the location selection and purchase budget after scoring. Select at most five by descending score then ascending official area code. Give equal scores the same peer rank and distinct display positions. Separate exclusions, warnings and filtered-out candidates. Scores represent relative preferences and carry no return forecast.
 
-## Proposed inputs and dependencies
+## Inputs and dependencies
 
-Names starting with @ denote logical inputs. Purchase Budget and Market Sensitivity now supply @Budget and @Sensitivity. There are 25 measures with a direct dependency on one or more of these inputs. Later measures can also depend on them indirectly.
+Names starting with @ denote logical inputs. See the [review guide](review.md) for implemented selectors, defaults and the two pending external evidence feeds.
 
 | Inputs | Design and ownership |
 |---|---|

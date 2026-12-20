@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Stability Weight'
+	lineageTag: 7475db41-2f24-5303-8b54-7fb44192a435
+
+	/// Points. Independent illustrative input. Select one value.
+	column 'Points'
+		dataType: int64
+		formatString: 0
+		lineageTag: ea5a06a7-e692-525f-8973-6ab51c0f026a
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Stability Weight' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 100, 1 )

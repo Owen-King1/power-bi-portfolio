@@ -1,0 +1,76 @@
+-- Phase 7 integrated DAX tests for the reviewed source snapshot.
+EVALUATE
+VAR _Area = TREATAS ( { "E06000001" }, DimGeography[Area code] )
+VAR _Base = TREATAS ( { "Base" }, Scenario[Case name] )
+VAR _Zero = TREATAS ( { 0 }, 'Base Mortgage'[Basis points] )
+VAR _Custom = TREATAS ( { "Custom" }, Strategy[Preference] )
+VAR _Checks =
+    UNION (
+        ROW ( "Case", "01 Default strategy", "Pass", [Selected Strategy] == "Balanced" && [Candidate Count] == 348 ),
+        ROW ( "Case", "02 Factor decomposition", "Pass", CALCULATE (
+            [Factor Weight %] == 0.3 && ABS ( [Factor Value] - [Five Year CAGR %] ) < 1E-9 &&
+            ABS ( [Score Contribution] - 0.3 * [Factor Percentile] ) < 1E-9,
+            _Area, Factor[Component] = "Growth", DimDate[Date] = DATE ( 2026, 8, 1 ) ) ),
+        ROW ( "Case", "03 Balanced winner", "Pass", CALCULATE (
+            [Shortlist Position] == 1 && [Peer Rank] == 1 && [Balanced Score Difference] == 0 &&
+            ABS ( [Screening Score] - 91.74351585 ) < 1E-7, DimGeography[Area code] = "S12000014" ) ),
+        ROW ( "Case", "04 Post-rank location", "Pass", CALCULATE (
+            [Shortlist Position] == 1 && [Peer Rank] == 128 && [Candidate Count] == 1 && [Candidate],
+            _Area, 'Candidate Location'[Code] = "E06000001", 'Purchase Budget'[Amount GBP] = 140000 ) ),
+        ROW ( "Case", "05 No match", "Pass", CALCULATE (
+            [Candidate Count] == 0 && NOT [Candidate] && ISBLANK ( [Shortlist Position] ) &&
+            CONTAINSSTRING ( [Screening Guidance], "No matches" ), _Area, 'Purchase Budget'[Amount GBP] = 1000 ) ),
+        ROW ( "Case", "06 Invalid budget", "Pass", CALCULATE (
+            [Screening Guidance] == "Select one positive budget", 'Purchase Budget'[Amount GBP] IN { 1000, 2000 } ) ),
+        ROW ( "Case", "07 Zero weights", "Pass", CALCULATE (
+            [Active Weight %] == 0 && ISBLANK ( [Screening Score] ) && ISBLANK ( [Peer Rank] ) &&
+            [Screening Guidance] == "Choose at least one positive weight", _Area, _Custom,
+            'Growth Weight'[Points] = 0, 'Affordability Weight'[Points] = 0,
+            'Activity Weight'[Points] = 0, 'Stability Weight'[Points] = 0, 'Momentum Weight'[Points] = 0 ) ),
+        ROW ( "Case", "08 Normalisation", "Pass", CALCULATE (
+            ABS ( [Active Weight %] - 1.7 ) < 1E-9 && [Screening Score] > 0 &&
+            [Balanced Score Difference] <> 0, _Custom, _Area, 'Growth Weight'[Points] = 100 ) ),
+        ROW ( "Case", "09 No scenario total", "Pass",
+            ISBLANK ( [Scenario Name] ) && ISBLANK ( [Projected Equity GBP] ) && ISBLANK ( [Monthly Repayment GBP] ) ),
+        ROW ( "Case", "10 Interest-free", "Pass", CALCULATE (
+            [Deposit GBP] == 50000 && [Loan GBP] == 150000 && [Monthly Repayment GBP] == 500 &&
+            [Outstanding Debt GBP] == 120000 && [Cumulative Cash Flow GBP] == 15000, _Base, _Zero ) ),
+        ROW ( "Case", "11 Cash ignores financing", "Pass", CALCULATE (
+            [Loan GBP] == 0 && [Monthly Repayment GBP] == 0 && [Projected Equity GBP] == [Projected Value GBP] &&
+            [Monthly Cash Flow GBP] == 750, _Base, 'Base Deposit'[Percent] = 100, 'Base Term'[Years] IN { 5, 10 } ) ),
+        ROW ( "Case", "12 Past maturity", "Pass", CALCULATE (
+            [Outstanding Debt GBP] == 0 && [Monthly Cash Flow GBP] == 750 &&
+            [Cumulative Cash Flow GBP] == 120000, _Base, _Zero, 'Base Holding'[Years] = 30 ) ),
+        ROW ( "Case", "13 Negative equity", "Pass", CALCULATE (
+            [Projected Equity GBP] < 0 && [Capital Gain GBP] < 0, _Base, 'Base Growth'[Basis points] = -2500 ) ),
+        ROW ( "Case", "14 Zero holding", "Pass", CALCULATE (
+            [Projected Value GBP] == 200000 && [Outstanding Debt GBP] == 150000 &&
+            [Cumulative Cash Flow GBP] == 0, _Base, 'Base Holding'[Years] = 0 ) ),
+        ROW ( "Case", "15 Invalid input", "Pass", CALCULATE (
+            NOT ISBLANK ( [Scenario Guidance] ) && ISBLANK ( [Gross Yield %] ) &&
+            ISBLANK ( [Capital Gain GBP] ), _Base, 'Base Purchase'[GBP] IN { 100000, 200000 } ) ),
+        ROW ( "Case", "16 Independent inputs", "Pass", CALCULATE (
+            [Purchase Price GBP] == 200000 && [Gross Yield %] == 0.06 && [Net Operating Yield %] == 0.045 &&
+            ABS ( [Monthly Repayment GBP] - 876.88506226 ) < 1E-6 &&
+            ABS ( [Projected Equity GBP] - 87945.87705 ) < 0.001, _Base, 'Optimistic Purchase'[GBP] = 500000 ) ),
+        ROW ( "Case", "17 Scenario label", "Pass", CALCULATE (
+            CONTAINSSTRING ( [Context Title], "Illustrative" ), _Base ) ),
+        ROW ( "Case", "18 Sales segment", "Pass", CALCULATE (
+            ISBLANK ( [Explorer Value] ) && CONTAINSSTRING ( [Data Availability], "unavailable" ),
+            _Area, 'Explorer Metric'[KPI] = "Sales 12M", DimPropertyType[Property type code] = "Detached" ) ),
+        ROW ( "Case", "19 Price date", "Pass", CALCULATE (
+            [Explorer Value] == 140517 && CONTAINSSTRING ( [Observation Label], "Oct 2026" ) &&
+            CONTAINSSTRING ( [Context Title], "Hartlepool" ), _Area, 'Explorer Metric'[KPI] = "Average Price GBP" ) ),
+        ROW ( "Case", "20 Volume date", "Pass", CALCULATE (
+            [Explorer Value] == 1284 && CONTAINSSTRING ( [Observation Label], "Aug 2026" ),
+            _Area, 'Explorer Metric'[KPI] = "Sales 12M" ) ),
+        ROW ( "Case", "21 Evidence gaps", "Pass", CALCULATE (
+            ISBLANK ( [Source Release Date] ) && ISBLANK ( [Last Successful Refresh UTC] ) &&
+            CONTAINSSTRING ( [Revision Notice], "2025revised" ) &&
+            ABS ( [Pay Reliability %] - 0.069 ) < 1E-9, _Area, 'Explorer Metric'[KPI] = "Price to Earnings Proxy" ) ),
+        ROW ( "Case", "22 Suppressed pay", "Pass", CALCULATE (
+            [Data Availability] == "Pay missing or suppressed" && ISBLANK ( [Pay Reliability %] ),
+            DimGeography[Area code] = "E09000001", 'Explorer Metric'[KPI] = "Price to Earnings Proxy" ) )
+    )
+RETURN _Checks
+ORDER BY [Case]

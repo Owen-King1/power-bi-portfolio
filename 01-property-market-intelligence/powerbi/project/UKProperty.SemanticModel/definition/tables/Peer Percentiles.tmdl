@@ -1,0 +1,99 @@
+/// Tie-adjusted percentiles for each sensitivity choice across the full public population.
+table 'Peer Percentiles'
+	isHidden
+	lineageTag: b77d3865-629a-50b4-8666-bd493752dbc0
+
+	/// Mode. Tie-adjusted percentiles for each sensitivity choice across the full public population.
+	column 'Mode'
+		dataType: string
+		lineageTag: 9cd5503a-4df2-59a6-9720-70a9f2c69495
+		summarizeBy: none
+		sourceColumn: [Mode]
+
+	/// Code. Tie-adjusted percentiles for each sensitivity choice across the full public population.
+	column 'Code'
+		dataType: string
+		lineageTag: d76b5353-701e-5aa8-b632-a7bf318376d6
+		summarizeBy: none
+		sourceColumn: [Code]
+
+	/// Price. Tie-adjusted percentiles for each sensitivity choice across the full public population.
+	column 'Price'
+		dataType: double
+		lineageTag: 95ed4b03-39ef-578b-99c4-3140a7fe4f7c
+		summarizeBy: none
+		sourceColumn: [Price]
+
+	/// Growth. Tie-adjusted percentiles for each sensitivity choice across the full public population.
+	column 'Growth'
+		dataType: double
+		lineageTag: 50495d76-aa61-59ea-a324-e10df2d6b15b
+		summarizeBy: none
+		sourceColumn: [Growth]
+
+	/// Affordability. Tie-adjusted percentiles for each sensitivity choice across the full public population.
+	column 'Affordability'
+		dataType: double
+		lineageTag: f57241f2-6410-54e7-9643-ba66ebdd20cf
+		summarizeBy: none
+		sourceColumn: [Affordability]
+
+	/// Activity. Tie-adjusted percentiles for each sensitivity choice across the full public population.
+	column 'Activity'
+		dataType: double
+		lineageTag: 10907c5d-8f42-5b64-a721-b478d8608b26
+		summarizeBy: none
+		sourceColumn: [Activity]
+
+	/// Stability. Tie-adjusted percentiles for each sensitivity choice across the full public population.
+	column 'Stability'
+		dataType: double
+		lineageTag: 168addca-b4fc-5273-a316-6d10411b40dd
+		summarizeBy: none
+		sourceColumn: [Stability]
+
+	/// Momentum. Tie-adjusted percentiles for each sensitivity choice across the full public population.
+	column 'Momentum'
+		dataType: double
+		lineageTag: df4c667d-8086-5147-af31-9d6e9c47b4f2
+		summarizeBy: none
+		sourceColumn: [Momentum]
+
+	partition 'Peer Percentiles' = calculated
+		mode: import
+		source =
+			GENERATE (
+			    SELECTCOLUMNS ( { "Include", "Exclude" }, "Mode", [Value] ),
+			    VAR _Mode = [Mode]
+			    VAR _Peers = FILTER ( 'Peer Inputs', _Mode = "Include" || NOT 'Peer Inputs'[Thin] )
+			    VAR _N = COUNTROWS ( _Peers )
+			    RETURN
+			        SELECTCOLUMNS (
+			            _Peers, "Code", 'Peer Inputs'[Code], "Price", 'Peer Inputs'[Price],
+			            "Growth",
+			                VAR _X = 'Peer Inputs'[Growth]
+			                VAR _Worse = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Growth] < _X ) ) + 0
+			                VAR _Equal = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Growth] = _X ) )
+			                RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			            "Affordability",
+			                VAR _X = 'Peer Inputs'[Affordability]
+			                VAR _Worse = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Affordability] > _X ) ) + 0
+			                VAR _Equal = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Affordability] = _X ) )
+			                RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			            "Activity",
+			                VAR _X = 'Peer Inputs'[Activity]
+			                VAR _Worse = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Activity] < _X ) ) + 0
+			                VAR _Equal = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Activity] = _X ) )
+			                RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			            "Stability",
+			                VAR _X = 'Peer Inputs'[Stability]
+			                VAR _Worse = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Stability] > _X ) ) + 0
+			                VAR _Equal = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Stability] = _X ) )
+			                RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			            "Momentum",
+			                VAR _X = 'Peer Inputs'[Momentum]
+			                VAR _Worse = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Momentum] < _X ) ) + 0
+			                VAR _Equal = COUNTROWS ( FILTER ( _Peers, 'Peer Inputs'[Momentum] = _X ) )
+			                RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 )
+			        )
+			)

@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Activity Weight'
+	lineageTag: e9c34d6f-59e0-562e-89ed-54668bbfc2e3
+
+	/// Points. Independent illustrative input. Select one value.
+	column 'Points'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4137be11-747e-5ad6-bf51-73c7483eb394
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Activity Weight' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 100, 1 )

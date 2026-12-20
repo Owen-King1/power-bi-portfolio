@@ -1,0 +1,16 @@
+/// Independent illustrative input. Select one value.
+table 'Base Costs'
+	lineageTag: 6692032f-6efa-5e90-9777-b4afd3a04527
+
+	/// GBP. Independent illustrative input. Select one value.
+	column 'GBP'
+		dataType: int64
+		formatString: "£"#,0
+		lineageTag: f762ca4f-d7e4-5776-9227-67041609993a
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Base Costs' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 0, 10000, 25 )
