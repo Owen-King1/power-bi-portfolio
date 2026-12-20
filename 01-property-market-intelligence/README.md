@@ -4,7 +4,7 @@
 
 [![UK property data refresh](https://github.com/Owen-King1/power-bi-portfolio/actions/workflows/refresh-property-data.yml/badge.svg)](https://github.com/Owen-King1/power-bi-portfolio/actions/workflows/refresh-property-data.yml)
 
-[Weekly refresh guide](documentation/automation.md) · [Successful checks](data/metadata/refresh_history.csv)
+[Weekly refresh guide](documentation/automation.md) · [Successful checks](data/metadata/refresh_history.csv) · [Model validation and coverage](powerbi/validation.md)
 
 A residential investment committee needs a shortlist of up to five local markets each quarter. An analyst must be able to explain why each area qualified and how the shortlist changes when the committee prioritises affordability or price stability.
 

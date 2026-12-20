@@ -1,0 +1,14 @@
+-- Inspect the current snapshot after refresh. Counts may change with each release.
+EVALUATE
+ROW(
+    "Days", COUNTROWS(DimDate),
+    "Geographies", COUNTROWS(DimGeography),
+    "Screen", CALCULATE(COUNTROWS(DimGeography), DimGeography[Screening area]),
+    "Complete", CALCULATE(COUNTROWS(FactDataQuality), FactDataQuality[Has core inputs]),
+    "Thin", CALCULATE(COUNTROWS(FactDataQuality), FactDataQuality[Thin market]),
+    "No pay", CALCULATE(COUNTROWS(FactDataQuality), FactDataQuality[Missing pay]),
+    "Sales only", CALCULATE(COUNTROWS(FactPropertyConditions),
+        FactPropertyConditions[Has sales], NOT FactPropertyConditions[Has price],
+        DimBuildStatus[Build status code] = "New"),
+    "Pay blanks", COUNTBLANK(FactEarnings[Median annual pay GBP])
+)
