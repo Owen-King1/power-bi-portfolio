@@ -1,6 +1,6 @@
 # Navigation and page templates
 
-**Phase 8.5 approved** · [Phase 8.6 components ready for review](components.md)
+**Phase 8.6 approved** · [Reusable components](components.md) · [Phase 8.7 accessibility and design standards ready for review](accessibility.md)
 
 Open [UKProperty.pbip](project/UKProperty.pbip). In Desktop edit mode, Ctrl-click the left menu buttons to follow their actions. Alternatively select the button and press Ctrl+Enter. The link text and icons are part of the embedded menu artwork. Native Power BI buttons above the artwork provide the destinations and accessible names.
 

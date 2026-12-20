@@ -7,7 +7,7 @@
     "width": 281,
     "height": 111,
     "z": 5012,
-    "tabOrder": 5012
+    "tabOrder": 209
   },
   "visual": {
     "visualType": "card",
@@ -143,7 +143,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Annual growth'"
+                  "Value": "'Annual change in the house price index. The caption compares with the previous month when available.'"
                 }
               }
             },

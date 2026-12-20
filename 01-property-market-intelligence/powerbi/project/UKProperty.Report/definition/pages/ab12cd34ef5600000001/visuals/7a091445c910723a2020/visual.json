@@ -7,7 +7,7 @@
     "width": 340,
     "height": 66,
     "z": 5003,
-    "tabOrder": 5003
+    "tabOrder": 238
   },
   "visual": {
     "visualType": "slicer",
@@ -189,7 +189,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Property type'"
+                  "Value": "'Property type. Select a category or clear for all properties and sales volumes.'"
                 }
               }
             },

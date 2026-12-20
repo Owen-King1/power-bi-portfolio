@@ -7,7 +7,7 @@
     "width": 48,
     "height": 44,
     "z": 5023,
-    "tabOrder": 230
+    "tabOrder": 109
   },
   "visual": {
     "visualType": "actionButton",
@@ -283,7 +283,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Market Trends'"
+                  "Value": "'Current page. Market Trends'"
                 }
               }
             },
@@ -317,7 +317,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Market Trends'"
+                  "Value": "'Current page. Market Trends'"
                 }
               }
             },

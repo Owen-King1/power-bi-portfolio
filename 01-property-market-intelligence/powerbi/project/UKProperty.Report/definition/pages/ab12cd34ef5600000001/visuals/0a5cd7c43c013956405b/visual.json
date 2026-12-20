@@ -7,7 +7,7 @@
     "width": 250,
     "height": 111,
     "z": 5004,
-    "tabOrder": 5004
+    "tabOrder": 220
   },
   "visual": {
     "visualType": "card",
@@ -138,7 +138,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average price'"
+                  "Value": "'Average price in pounds. The caption gives the latest available price month and observation frequency.'"
                 }
               }
             },

@@ -15,7 +15,7 @@ def test_component_fields():
     folder = ROOT / "UKProperty.SemanticModel/definition/tables"
     text = (folder / "Report Measures.tmdl").read_text(encoding="utf-8-sig")
     ids = re.findall(r"annotation CatalogueID = (V\d+)", text)
-    assert sorted(ids) == [f"V{i:02}" for i in range(1, 20)]
+    assert sorted(ids) == [f"V{i:02}" for i in range(1, 21)]
 
     def walk(node):
         if isinstance(node, list):

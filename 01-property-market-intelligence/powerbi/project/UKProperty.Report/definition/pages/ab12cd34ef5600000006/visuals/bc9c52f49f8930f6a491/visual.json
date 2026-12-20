@@ -7,7 +7,7 @@
     "width": 172,
     "height": 48,
     "z": 5010,
-    "tabOrder": 100
+    "tabOrder": 40
   },
   "visual": {
     "visualType": "actionButton",
@@ -283,7 +283,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Methods and sources'"
+                  "Value": "'Methods and sources. Open the guide for Investment Opportunities.'"
                 }
               }
             },
@@ -317,7 +317,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Methods and sources'"
+                  "Value": "'Methods and sources. Open the guide for Investment Opportunities.'"
                 }
               }
             },

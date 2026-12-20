@@ -7,7 +7,7 @@
     "width": 1049,
     "height": 74,
     "z": 1035,
-    "tabOrder": 350
+    "tabOrder": 289
   },
   "visual": {
     "visualType": "textbox",
@@ -96,7 +96,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'UK PROPERTY MARKET INTELLIGENCE Investment Opportunities'"
+                  "Value": "'Investment Opportunities. UK Property Market Intelligence.'"
                 }
               }
             },

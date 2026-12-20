@@ -7,7 +7,7 @@
     "width": 425,
     "height": 333,
     "z": 5009,
-    "tabOrder": 5009
+    "tabOrder": 170
   },
   "visual": {
     "visualType": "tableEx",
@@ -74,6 +74,21 @@
               "queryRef": "Report Measures.Listed Score",
               "nativeQueryRef": "Score",
               "displayName": "Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Listed Volume"
+                }
+              },
+              "queryRef": "Report Measures.Listed Volume",
+              "nativeQueryRef": "Sales",
+              "displayName": "Sales"
             }
           ]
         }
@@ -239,7 +254,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "55D"
+                  "Value": "48D"
                 }
               }
             }
@@ -253,7 +268,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "175D"
+                  "Value": "132D"
                 }
               }
             }
@@ -267,7 +282,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "92D"
                 }
               }
             }
@@ -281,7 +296,21 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "75D"
+                  "Value": "67D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Report Measures.Listed Volume"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "65D"
                 }
               }
             }
@@ -340,7 +369,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Five highest ranked eligible GB markets'"
+                  "Value": "'Five highest ranked eligible GB markets. Annual sales below 500 indicate low volume. Area, year and property type filters do not change this list.'"
                 }
               }
             },

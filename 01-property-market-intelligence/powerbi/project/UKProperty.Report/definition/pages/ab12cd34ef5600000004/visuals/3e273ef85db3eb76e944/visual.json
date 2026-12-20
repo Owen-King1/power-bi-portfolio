@@ -7,7 +7,7 @@
     "width": 1049,
     "height": 74,
     "z": 1034,
-    "tabOrder": 340
+    "tabOrder": 289
   },
   "visual": {
     "visualType": "textbox",
@@ -96,7 +96,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'UK PROPERTY MARKET INTELLIGENCE Property Type Analysis'"
+                  "Value": "'Property Type Analysis. UK Property Market Intelligence.'"
                 }
               }
             },

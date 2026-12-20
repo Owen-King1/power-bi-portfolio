@@ -7,7 +7,7 @@
     "width": 281,
     "height": 111,
     "z": 5013,
-    "tabOrder": 5013
+    "tabOrder": 199
   },
   "visual": {
     "visualType": "card",
@@ -143,7 +143,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gap to UK'"
+                  "Value": "'Annual growth minus UK growth in percentage points. A positive gap means faster growth than the UK.'"
                 }
               }
             },

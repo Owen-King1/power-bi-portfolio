@@ -7,7 +7,7 @@
     "width": 168,
     "height": 44,
     "z": 5005,
-    "tabOrder": 50
+    "tabOrder": 90
   },
   "visual": {
     "visualType": "actionButton",
@@ -283,7 +283,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Property Type Analysis'"
+                  "Value": "'Current page. Property Type Analysis'"
                 }
               }
             },
@@ -317,7 +317,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Property Type Analysis'"
+                  "Value": "'Current page. Property Type Analysis'"
                 }
               }
             },

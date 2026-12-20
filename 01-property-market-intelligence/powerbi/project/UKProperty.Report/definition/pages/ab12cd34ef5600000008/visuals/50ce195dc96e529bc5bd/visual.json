@@ -7,7 +7,7 @@
     "width": 48,
     "height": 44,
     "z": 5028,
-    "tabOrder": 280
+    "tabOrder": 49
   },
   "visual": {
     "visualType": "actionButton",
@@ -283,7 +283,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Market Explorer'"
+                  "Value": "'Current page. Market Explorer'"
                 }
               }
             },
@@ -317,7 +317,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Market Explorer'"
+                  "Value": "'Current page. Market Explorer'"
                 }
               }
             },

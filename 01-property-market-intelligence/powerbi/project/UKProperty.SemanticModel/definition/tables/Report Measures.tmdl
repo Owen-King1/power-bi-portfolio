@@ -1972,7 +1972,7 @@ table 'Report Measures'
 
 	/// State the screening date and flag meaning.
 	measure 'Shortlist Caption' =
-			"GB  ·  " & FORMAT ( [Screening Period], "MMM yyyy" ) & "  ·  Copper flags fewer than 500 sales"
+			"GB  ·  " & FORMAT ( [Screening Period], "MMM yyyy" ) & "  ·  Annual sales below 500 flag low volume"
 		displayFolder: 09 Visual components
 		lineageTag: 6650c45b-2f39-5975-9297-509529fc858c
 
@@ -2013,6 +2013,19 @@ table 'Report Measures'
 		lineageTag: 6bb72677-6e88-5955-bbdf-15647f7706a4
 
 		annotation CatalogueID = V19
+
+	/// Show the screening volume band in text alongside the score colour.
+	measure 'Listed Volume' =
+			VAR _Thin = [Thin Market Flag]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Shortlist Position] ),
+			        SWITCH ( TRUE (), ISBLANK ( _Thin ), "N/A", _Thin, "<500", "500+" )
+			    )
+		displayFolder: 09 Visual components
+		lineageTag: 1e19813f-f261-4513-b561-4edb73d65727
+
+		annotation CatalogueID = V20
 
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder

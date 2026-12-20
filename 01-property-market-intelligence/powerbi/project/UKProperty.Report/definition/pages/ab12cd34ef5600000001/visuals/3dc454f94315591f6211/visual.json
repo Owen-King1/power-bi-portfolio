@@ -7,7 +7,7 @@
     "width": 168,
     "height": 44,
     "z": 5002,
-    "tabOrder": 20
+    "tabOrder": 120
   },
   "visual": {
     "visualType": "actionButton",
@@ -283,7 +283,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Executive Overview'"
+                  "Value": "'Current page. Executive Overview'"
                 }
               }
             },
@@ -317,7 +317,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Executive Overview'"
+                  "Value": "'Current page. Executive Overview'"
                 }
               }
             },

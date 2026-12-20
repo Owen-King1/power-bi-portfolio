@@ -7,7 +7,7 @@
     "width": 52,
     "height": 48,
     "z": 5034,
-    "tabOrder": 340
+    "tabOrder": 39
   },
   "visual": {
     "visualType": "actionButton",
@@ -283,7 +283,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Methods and sources'"
+                  "Value": "'Methods and sources. Open the guide for Affordability & Economics.'"
                 }
               }
             },
@@ -317,7 +317,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Methods and sources'"
+                  "Value": "'Methods and sources. Open the guide for Affordability & Economics.'"
                 }
               }
             },

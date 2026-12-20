@@ -7,7 +7,7 @@
     "width": 280,
     "height": 111,
     "z": 5014,
-    "tabOrder": 5014
+    "tabOrder": 189
   },
   "visual": {
     "visualType": "card",
@@ -143,7 +143,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales over 12 months'"
+                  "Value": "'Sales in the latest complete twelve months. The caption gives the end month and change from the previous twelve months.'"
                 }
               }
             },

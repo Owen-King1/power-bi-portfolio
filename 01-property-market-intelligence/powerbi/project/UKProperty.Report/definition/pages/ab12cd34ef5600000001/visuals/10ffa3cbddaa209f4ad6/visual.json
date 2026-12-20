@@ -7,7 +7,7 @@
     "width": 204,
     "height": 44,
     "z": 5049,
-    "tabOrder": 490
+    "tabOrder": 17
   },
   "visual": {
     "visualType": "actionButton",
@@ -315,7 +315,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Return to Executive Overview'"
+                  "Value": "'Back to report. Return to Executive Overview with expanded navigation.'"
                 }
               }
             },
@@ -349,7 +349,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Return to Executive Overview'"
+                  "Value": "'Back to report. Return to Executive Overview with expanded navigation.'"
                 }
               }
             },

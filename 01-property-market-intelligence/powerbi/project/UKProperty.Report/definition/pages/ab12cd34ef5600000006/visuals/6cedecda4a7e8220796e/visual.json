@@ -7,7 +7,7 @@
     "width": 48,
     "height": 44,
     "z": 5031,
-    "tabOrder": 310
+    "tabOrder": 69
   },
   "visual": {
     "visualType": "actionButton",
@@ -283,7 +283,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Investment Opportunities'"
+                  "Value": "'Current page. Investment Opportunities'"
                 }
               }
             },
@@ -317,7 +317,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Investment Opportunities'"
+                  "Value": "'Current page. Investment Opportunities'"
                 }
               }
             },

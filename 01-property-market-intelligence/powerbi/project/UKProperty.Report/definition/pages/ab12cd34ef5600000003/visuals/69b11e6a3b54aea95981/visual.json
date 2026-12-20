@@ -7,7 +7,7 @@
     "width": 124,
     "height": 40,
     "z": 5034,
-    "tabOrder": 340
+    "tabOrder": 229
   },
   "visual": {
     "visualType": "actionButton",
@@ -315,7 +315,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clear slicer selections on this page'"
+                  "Value": "'Reset filters. Clear all slicers on this page.'"
                 }
               }
             },
@@ -349,7 +349,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clear slicer selections on this page'"
+                  "Value": "'Reset filters. Clear all slicers on this page.'"
                 }
               }
             }

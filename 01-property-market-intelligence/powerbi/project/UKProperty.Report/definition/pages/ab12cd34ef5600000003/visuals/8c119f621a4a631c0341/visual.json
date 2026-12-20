@@ -7,7 +7,7 @@
     "width": 1040,
     "height": 580,
     "z": 1040,
-    "tabOrder": 400
+    "tabOrder": 27
   },
   "visual": {
     "visualType": "textbox",
@@ -276,7 +276,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'WHITFELL ANALYTICS     /     UK PROPERTY MARKET INTELLIGENCE Methods & sources  Market data UK House Price Index · Compare official price indices for the same geography, segment and month. Northern Ireland uses quarter-end observations. Volume and price releases can cover different months.  Affordability and economics ONS · Annual earnings, consumer prices, private rents and district boundaries. Bank of England · Bank Rate. The price-to-earnings proxy compares twelve monthly prices with median pay for the same calendar year.  Investment screening Five factors compare eligible GB markets. Low sales volume is a warning unless explicitly excluded. Budget and location narrow the shortlist after ranking. Scores are relative and do not forecast returns.  Simulator Illustrative fixed-rate scenarios assume constant rent and expenses. Taxes, fees and overpayments are excluded.'"
+                  "Value": "'Methods and sources. House prices, publication periods, affordability, screening rules and simulator assumptions. Use Back to report to return.'"
                 }
               }
             },

@@ -7,7 +7,7 @@
     "width": 78,
     "height": 40,
     "z": 1012,
-    "tabOrder": 120
+    "tabOrder": 280
   },
   "visual": {
     "visualType": "textbox",
@@ -84,7 +84,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'08   /   08'"
+                  "Value": "'Page 8 of 8'"
                 }
               }
             },

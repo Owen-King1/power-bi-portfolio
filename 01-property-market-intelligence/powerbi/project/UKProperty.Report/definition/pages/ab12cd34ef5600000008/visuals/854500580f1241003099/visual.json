@@ -7,7 +7,7 @@
     "width": 1044,
     "height": 461,
     "z": 5004,
-    "tabOrder": 5004
+    "tabOrder": 180
   },
   "visual": {
     "visualType": "pivotTable",
@@ -481,7 +481,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly values with UK benchmark and availability'"
+                  "Value": "'Monthly prices, annual local and UK growth, gap in percentage points, sales and coverage. Read the coverage column for missing data.'"
                 }
               }
             },

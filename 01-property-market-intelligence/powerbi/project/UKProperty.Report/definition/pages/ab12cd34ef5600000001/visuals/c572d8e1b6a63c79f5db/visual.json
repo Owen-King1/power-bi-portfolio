@@ -7,7 +7,7 @@
     "width": 64,
     "height": 720,
     "z": 124,
-    "tabOrder": 240
+    "tabOrder": -1
   },
   "visual": {
     "visualType": "image",
@@ -92,7 +92,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Whitfell Analytics · Executive Overview'"
+                  "Value": "'Navigation artwork'"
                 }
               }
             },

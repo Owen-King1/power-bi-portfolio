@@ -7,7 +7,7 @@
     "width": 337,
     "height": 66,
     "z": 5001,
-    "tabOrder": 5001
+    "tabOrder": 258
   },
   "visual": {
     "visualType": "slicer",
@@ -236,7 +236,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Area'"
+                  "Value": "'Area. Choose one market. Clear to show the United Kingdom.'"
                 }
               }
             },

@@ -7,7 +7,7 @@
     "width": 360,
     "height": 100,
     "z": 5010,
-    "tabOrder": 5010
+    "tabOrder": 290
   },
   "visual": {
     "visualType": "card",
@@ -138,7 +138,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Screening price'"
+                  "Value": "'Average price in pounds at the screening date.'"
                 }
               }
             },

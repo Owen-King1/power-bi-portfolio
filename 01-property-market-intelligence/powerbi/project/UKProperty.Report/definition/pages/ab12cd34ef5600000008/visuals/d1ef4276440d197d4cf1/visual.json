@@ -7,7 +7,7 @@
     "width": 1164,
     "height": 54,
     "z": 5007,
-    "tabOrder": 5007
+    "tabOrder": 159
   },
   "visual": {
     "visualType": "card",
@@ -138,7 +138,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Coverage Note'"
+                  "Value": "'Data coverage for the current selection. Prices and sales can have different latest months.'"
                 }
               }
             },

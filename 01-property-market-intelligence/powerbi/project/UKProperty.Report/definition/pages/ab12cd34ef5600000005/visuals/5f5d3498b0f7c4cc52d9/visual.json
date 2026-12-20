@@ -7,7 +7,7 @@
     "width": 168,
     "height": 44,
     "z": 5006,
-    "tabOrder": 60
+    "tabOrder": 80
   },
   "visual": {
     "visualType": "actionButton",
@@ -283,7 +283,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Affordability & Economics'"
+                  "Value": "'Current page. Affordability & Economics'"
                 }
               }
             },
@@ -317,7 +317,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Affordability & Economics'"
+                  "Value": "'Current page. Affordability & Economics'"
                 }
               }
             },

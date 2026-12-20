@@ -7,7 +7,7 @@
     "width": 337,
     "height": 40,
     "z": 1013,
-    "tabOrder": 130
+    "tabOrder": -1
   },
   "visual": {
     "visualType": "textbox",
@@ -79,7 +79,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Which GB markets merit a closer look?'"
+                  "Value": "'Filter group'"
                 }
               }
             },

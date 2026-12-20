@@ -7,7 +7,7 @@
     "width": 206,
     "height": 66,
     "z": 5002,
-    "tabOrder": 5002
+    "tabOrder": 248
   },
   "visual": {
     "visualType": "slicer",
@@ -189,7 +189,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Year'"
+                  "Value": "'Year. Select a year or clear to show all years.'"
                 }
               }
             },

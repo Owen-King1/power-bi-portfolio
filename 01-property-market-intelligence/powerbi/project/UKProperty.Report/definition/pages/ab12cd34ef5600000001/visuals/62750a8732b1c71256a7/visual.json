@@ -7,7 +7,7 @@
     "width": 723,
     "height": 333,
     "z": 5015,
-    "tabOrder": 5015
+    "tabOrder": 179
   },
   "visual": {
     "visualType": "lineChart",
@@ -273,7 +273,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Annual growth for the selection and UK'"
+                  "Value": "'Annual house price growth by month. Solid line for the selection, dashed line for the UK. Market Explorer provides the monthly values.'"
                 }
               }
             },
@@ -360,6 +360,44 @@
               "expr": {
                 "Literal": {
                   "Value": "'4ee403925fb034b532d2'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Solid line for selection   /   Dashed line for UK'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#505958'"
+                    }
+                  }
                 }
               }
             }
