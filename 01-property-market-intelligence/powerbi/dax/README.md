@@ -2,7 +2,7 @@
 
 [Measure catalogue](measures.csv) · [Approved brief](../../documentation/business-requirements.md) · [Validated model](../validation.md) · [Runnable design example](../tests/architecture.dax)
 
-**Phase 7.1 approved.** The catalogue defines 87 measures, including 12 hidden helpers. [Phase 7.2](market.md) implements M01–M11 on a dedicated Report Measures table alongside the 19 data tables. The decision is whether the committee can explain a shortlist of up to five markets and compare financing scenarios without mixing observed and assumed values.
+**Phases 7.1 and 7.2 approved.** [Phase 7.3](time-intelligence.md) adds T01–T14 for review, bringing the implemented total to 25. The catalogue defines 87 measures, including 12 hidden helpers. [Phase 7.2](market.md) implements M01–M11 on a dedicated Report Measures table alongside the 19 data tables. The decision is whether the committee can explain a shortlist of up to five markets and compare financing scenarios without mixing observed and assumed values.
 
 ## Build order
 

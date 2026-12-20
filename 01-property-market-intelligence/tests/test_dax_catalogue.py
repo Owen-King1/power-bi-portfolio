@@ -72,8 +72,8 @@ def test_strategy_specification():
     assert settings["screening"]["warn_below_annual_sales"] == 500
 
 
-def test_market_measures():
-    rows = {row["ID"]: row for row in catalogue() if row["Phase"] == "7.2"}
+def test_market_and_time_measures():
+    rows = {row["ID"]: row for row in catalogue() if row["Phase"] in {"7.2", "7.3"}}
     text = (MODEL / "Report Measures.tmdl").read_text(encoding="utf-8-sig")
     assert "column Placeholder" in text and "isHidden" in text.split("column Placeholder")[1]
     blocks = re.split(r"\n\tmeasure '", text)[1:]
@@ -83,7 +83,9 @@ def test_market_measures():
         if key in rows:
             assert key not in actual
             actual[key] = block.split("annotation CatalogueID")[0]
-    assert set(actual) == set(rows) == {f"M{i:02}" for i in range(1, 12)}
+    assert set(actual) == set(rows) == (
+        {f"M{i:02}" for i in range(1, 12)} | {f"T{i:02}" for i in range(1, 15)}
+    )
     for key, block in actual.items():
         row = rows[key]
         assert row["Status"] == "Verified"

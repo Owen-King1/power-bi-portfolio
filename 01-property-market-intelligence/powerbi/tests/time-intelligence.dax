@@ -1,0 +1,73 @@
+-- Phase 7.3 snapshot checks. Run in DAX query view.
+EVALUATE
+VAR _Aug = TREATAS ( { DATE ( 2026, 8, 1 ) }, DimDate[Date] )
+VAR _Sep = TREATAS ( { DATE ( 2026, 9, 1 ) }, DimDate[Date] )
+VAR _NI = TREATAS ( { "N92000002" }, DimGeography[Area code] )
+VAR _Local = TREATAS ( { "E06000001" }, DimGeography[Area code] )
+VAR _Mixed =
+    SUMMARIZECOLUMNS (
+        DimDate[Month start], DimGeography[Area code],
+        TREATAS ( { 2026 }, DimDate[Year] ),
+        TREATAS ( { "K02000001", "N92000002" }, DimGeography[Area code] ),
+        "Base", [Shared Start], "Value", [Rebased HPI], "End", [Comparable Quarter]
+    )
+VAR _Checks =
+    UNION (
+        ROW ( "Case", "01 UK monthly", "Pass", CALCULATE (
+            ABS ( [Monthly Growth %] - ( 105.2 / 105 - 1 ) ) < 1E-9, _Aug ) ),
+        ROW ( "Case", "02 Completed quarter", "Pass", CALCULATE (
+            ABS ( [Quarterly Growth %] - ( 104.8 / 103.9 - 1 ) ) < 1E-9, _Sep ) ),
+        ROW ( "Case", "03 Partial Q4", "Pass", CALCULATE (
+            ISBLANK ( [Quarterly Growth %] ) && ISBLANK ( [Comparable Quarter] ),
+            DimDate[Date] = DATE ( 2026, 10, 1 ) ) ),
+        ROW ( "Case", "04 NI annual and quarterly", "Pass", CALCULATE (
+            ABS ( [Annual Growth %] - ( 127.6 / 118.8 - 1 ) ) < 1E-9 &&
+            ABS ( [Quarterly Growth %] - ( 127.6 / 124.2 - 1 ) ) < 1E-9 &&
+            ISBLANK ( [Monthly Growth %] ) && ISBLANK ( [Monthly Volatility 36M %] ), _NI, _Sep ) ),
+        ROW ( "Case", "05 Five years", "Pass", CALCULATE (
+            ABS ( [Five Year CAGR %] - 0.02852276533612 ) < 1E-9, _Aug ) ),
+        ROW ( "Case", "06 Insufficient history", "Pass", CALCULATE (
+            ISBLANK ( [Five Year CAGR %] ) && ISBLANK ( [Annual Growth %] ) &&
+            ISBLANK ( [Monthly Volatility 36M %] ), DimDate[Year] = 2000 ) ),
+        ROW ( "Case", "07 Hartlepool gap", "Pass", CALCULATE (
+            ABS ( [UK Performance Gap pp] - 100 * ( 109.2 / 102.1 - 105.2 / 103.7 ) ) < 1E-9,
+            _Local, _Aug ) ),
+        ROW ( "Case", "08 Detached benchmark", "Pass", CALCULATE (
+            ABS ( [UK Annual Growth %] - ( 104.3 / 102.3 - 1 ) ) < 1E-9 &&
+            ABS ( [UK Performance Gap pp] - 100 * ( 108 / 101.1 - 104.3 / 102.3 ) ) < 1E-9,
+            _Local, _Aug, DimPropertyType[Property type code] = "Detached" ) ),
+        ROW ( "Case", "09 Missing UK cash", "Pass", CALCULATE (
+            ISBLANK ( [UK Annual Growth %] ) && ISBLANK ( [UK Performance Gap pp] ) &&
+            ISBLANK ( [Rebased HPI] ), _Local, _Aug, DimPurchaseMethod[Purchase method code] = "Cash" ) ),
+        ROW ( "Case", "10 Common origin", "Pass",
+            COUNTROWS ( FILTER ( _Mixed, [Base] == DATE ( 2026, 3, 1 ) && [Value] == 100 ) ) == 2 ),
+        ROW ( "Case", "11 Quarterly chart gaps", "Pass",
+            COUNTX ( _Mixed, [Value] ) == 6 &&
+            COUNTROWS ( FILTER ( _Mixed, MOD ( MONTH ( DimDate[Month start] ), 3 ) <> 0 && NOT ISBLANK ( [Value] ) ) ) = 0 &&
+            ABS ( MAXX ( _Mixed, [Value] ) - 100 * 127.6 / 122 ) < 1E-9 ),
+        ROW ( "Case", "12 Sales windows", "Pass", CALCULATE (
+            [Sales 12M] == 847557 && [Previous Sales 12M] == 961193 &&
+            ABS ( [Sales Change %] - ( 847557 / 961193 - 1 ) ) < 1E-9, _Aug ) ),
+        ROW ( "Case", "13 Missing interior sale", "Pass", CALCULATE (
+            ISBLANK ( [Sales 12M] ) && ISBLANK ( [Sales Change %] ),
+            _Aug, FactSalesVolumes[Date] <> DATE ( 2026, 2, 1 ) ) ),
+        ROW ( "Case", "14 First complete year", "Pass", CALCULATE (
+            [Sales 12M] > 0 && ISBLANK ( [Previous Sales 12M] ) && ISBLANK ( [Sales Change %] ),
+            DimDate[Year] = 2005 ) ),
+        ROW ( "Case", "15 Volatility", "Pass", CALCULATE (
+            ABS ( [Monthly Volatility 36M %] - 0.00787765614557 ) < 1E-9, _Aug ) ),
+        ROW ( "Case", "16 Missing interior index", "Pass", CALCULATE (
+            ISBLANK ( [Monthly Volatility 36M %] ), _Aug, FactHousePrices[Date] <> DATE ( 2025, 2, 1 ) ) ),
+        ROW ( "Case", "17 Ordered events", "Pass", CALCULATE (
+            [Timeline Events] == "Bank Rate cut to 0.10%" & UNICHAR ( 10 ) & "UK stay-at-home announcement",
+            DimDate[Date] = DATE ( 2020, 3, 1 ) ) ),
+        ROW ( "Case", "18 Four nations", "Pass", CALCULATE (
+            [Comparable Quarter] == DATE ( 2026, 9, 1 ), DimDate[Year] = 2026 ) ),
+        ROW ( "Case", "19 Mixed chart end", "Pass",
+            COUNTROWS ( FILTER ( _Mixed, [End] == DATE ( 2026, 9, 1 ) ) ) == 24 ),
+        ROW ( "Case", "20 Ambiguous total", "Pass", CALCULATE (
+            ISBLANK ( [UK Performance Gap pp] ) && ISBLANK ( [Sales 12M] ) && ISBLANK ( [Rebased HPI] ),
+            DimGeography[Area code] IN { "E06000001", "E06000002" }, _Aug ) )
+    )
+RETURN _Checks
+ORDER BY [Case]

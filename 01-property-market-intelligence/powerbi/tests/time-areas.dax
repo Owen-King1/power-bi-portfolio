@@ -1,0 +1,14 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimGeography[Area code],
+    TREATAS ( { DATE ( 2026, 8, 1 ) }, DimDate[Date] ),
+    "Include", 1,
+    "Monthly", [Monthly Growth %],
+    "Annual", [Annual Growth %],
+    "CAGR", [Five Year CAGR %],
+    "Gap", [UK Performance Gap pp],
+    "Sales", [Sales 12M],
+    "Previous", [Previous Sales 12M],
+    "Change", [Sales Change %],
+    "Volatility", [Monthly Volatility 36M %]
+)

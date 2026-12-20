@@ -232,6 +232,311 @@ table 'Report Measures'
 
 		annotation CatalogueID = M11
 
+	/// Divide HPI by HPI one month earlier and subtract one. Monthly series only.
+	measure 'Monthly Growth %' =
+			VAR _Anchor = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Anchor ) && [Observation Frequency] = "Monthly",
+			        VAR _Prior = EDATE ( _Anchor, -1 )
+			        VAR _NowIndex = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Anchor )
+			        VAR _ThenIndex = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Prior )
+			        RETURN
+			            IF ( _NowIndex > 0 && _ThenIndex > 0, DIVIDE ( _NowIndex, _ThenIndex ) - 1 )
+			    )
+		formatString: 0.0%
+		displayFolder: 02 Time and benchmarks
+		lineageTag: 17415df4-df66-5ca1-9dfc-9c6aa61833cb
+
+		annotation CatalogueID = T01
+
+	/// Use final month of a completed quarter versus three months earlier.
+	measure 'Quarterly Growth %' =
+			VAR _Anchor = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Anchor ) && MOD ( MONTH ( _Anchor ), 3 ) = 0,
+			        VAR _Prior = EDATE ( _Anchor, -3 )
+			        VAR _NowIndex = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Anchor )
+			        VAR _ThenIndex = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Prior )
+			        RETURN
+			            IF ( _NowIndex > 0 && _ThenIndex > 0, DIVIDE ( _NowIndex, _ThenIndex ) - 1 )
+			    )
+		formatString: 0.0%
+		displayFolder: 02 Time and benchmarks
+		lineageTag: 3840bf6e-c33e-5eb6-b150-9e533dbe6e1a
+
+		annotation CatalogueID = T02
+
+	/// Compare the current index with the exact month twelve months earlier.
+	measure 'Annual Growth %' =
+			VAR _Anchor = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Anchor ),
+			        VAR _Prior = EDATE ( _Anchor, -12 )
+			        VAR _NowIndex = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Anchor )
+			        VAR _ThenIndex = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Prior )
+			        RETURN
+			            IF ( _NowIndex > 0 && _ThenIndex > 0, DIVIDE ( _NowIndex, _ThenIndex ) - 1 )
+			    )
+		formatString: 0.0%
+		displayFolder: 02 Time and benchmarks
+		lineageTag: a4152590-82ed-5037-bd40-73fce701072e
+
+		annotation CatalogueID = T03
+
+	/// Positive index ratio over 60 months raised to 0.2 minus one.
+	measure 'Five Year CAGR %' =
+			VAR _Anchor = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Anchor ),
+			        VAR _Prior = EDATE ( _Anchor, -60 )
+			        VAR _NowIndex = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Anchor )
+			        VAR _ThenIndex = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Prior )
+			        RETURN
+			            IF ( _NowIndex > 0 && _ThenIndex > 0, DIVIDE ( _NowIndex, _ThenIndex ) ^ 0.2 - 1 )
+			    )
+		formatString: 0.0%
+		displayFolder: 02 Time and benchmarks
+		lineageTag: 309b2ac8-2573-52d2-a333-1c59e885bf68
+
+		annotation CatalogueID = T04
+
+	/// Capture the area date before replacing geography with K02000001. Preserve segment.
+	measure 'UK Annual Growth %' =
+			VAR _Anchor = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Anchor ),
+			        CALCULATE (
+			            [Annual Growth %],
+			            REMOVEFILTERS ( DimDate ), DimDate[Date] = _Anchor,
+			            REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001"
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: 02 Time and benchmarks
+		lineageTag: b80b332e-9c85-5d8a-aa53-a3fa42d9cc19
+
+		annotation CatalogueID = T05
+
+	/// Multiply the difference of two available growth ratios by 100.
+	measure 'UK Performance Gap pp' =
+			VAR _Local = [Annual Growth %]
+			VAR _UK = [UK Annual Growth %]
+			RETURN
+			    IF ( NOT ISBLANK ( _Local ) && NOT ISBLANK ( _UK ), ( _Local - _UK ) * 100 )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: 02 Time and benchmarks
+		lineageTag: 5081e04c-46e0-5800-b21a-1307f5626058
+
+		annotation CatalogueID = T06
+
+	/// First visible positive index shared by selected series and UK. Use quarter ends for mixed frequency.
+	measure 'Shared Start' =
+			VAR _Selected = ALLSELECTED ( DimGeography )
+			VAR _Explicit = COUNTROWS ( _Selected ) < COUNTROWS ( ALL ( DimGeography ) )
+			VAR _Peers =
+			    DISTINCT (
+			        UNION (
+			            SELECTCOLUMNS ( FILTER ( _Selected, _Explicit ), "Code", DimGeography[Area code] ),
+			            ROW ( "Code", "K02000001" )
+			        )
+			    )
+			VAR _Quarterly = CONTAINSROW ( _Peers, "N92000002" )
+			VAR _Months =
+			    CALCULATETABLE (
+			        VALUES ( DimDate[Month start] ),
+			        ALLSELECTED ( DimDate ), KEEPFILTERS ( DimDate[In reporting window] = TRUE () )
+			    )
+			RETURN
+			    IF (
+			        _Explicit || NOT ISCROSSFILTERED ( DimGeography ),
+			        MINX (
+			            FILTER (
+			                FILTER ( _Months, NOT _Quarterly || MOD ( MONTH ( DimDate[Month start] ), 3 ) = 0 ),
+			                VAR _At = DimDate[Month start]
+			                RETURN
+			                    COUNTROWS (
+			                        FILTER (
+			                            _Peers,
+			                            VAR _Code = [Code]
+			                            RETURN
+			                                CALCULATE (
+			                                    [Index Observation],
+			                                    REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Code,
+			                                    REMOVEFILTERS ( DimDate ), DimDate[Date] = _At
+			                                ) > 0
+			                        )
+			                    ) = COUNTROWS ( _Peers )
+			            ),
+			            DimDate[Month start]
+			        )
+			    )
+		isHidden
+		formatString: MMM yyyy
+		displayFolder: 02 Time and benchmarks
+		lineageTag: 5124e1c5-b435-58ce-9311-6033aa3b0060
+
+		annotation CatalogueID = T07
+
+	/// Scale each series to 100 at the shared start. Keep gaps.
+	measure 'Rebased HPI' =
+			VAR _Selected = ALLSELECTED ( DimGeography )
+			VAR _Explicit = COUNTROWS ( _Selected ) < COUNTROWS ( ALL ( DimGeography ) )
+			VAR _Quarterly = _Explicit && CONTAINS ( _Selected, DimGeography[Area code], "N92000002" )
+			VAR _Base = [Shared Start]
+			VAR _Anchor = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Base ) && _Anchor >= _Base && ( NOT _Quarterly || MOD ( MONTH ( _Anchor ), 3 ) = 0 ),
+			        VAR _Initial = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Base )
+			        VAR _Latest = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Anchor )
+			        RETURN
+			            IF ( _Initial > 0 && _Latest > 0, 100 * DIVIDE ( _Latest, _Initial ) )
+			    )
+		formatString: 0.00
+		displayFolder: 02 Time and benchmarks
+		lineageTag: dde1b947-b3c7-585d-9f01-1d6bae71da83
+
+		annotation CatalogueID = T08
+
+	/// Sum twelve consecutive months ending at the anchor. Require twelve observations.
+	measure 'Sales 12M' =
+			VAR _Anchor = [Sales Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Anchor ),
+			        VAR _Window =
+			            ADDCOLUMNS (
+			                GENERATESERIES ( 0, 11 ),
+			                "@Observation",
+			                    VAR _At = EDATE ( _Anchor, -[Value] )
+			                    RETURN CALCULATE ( [Sales Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = _At )
+			            )
+			        RETURN
+			            IF ( COUNTX ( _Window, [@Observation] ) = 12, SUMX ( _Window, [@Observation] ) )
+			    )
+		formatString: #,0
+		displayFolder: 02 Time and benchmarks
+		lineageTag: edce0e5a-c9b1-5534-8db9-04e07da31c9f
+
+		annotation CatalogueID = T09
+
+	/// Move the same anchor back twelve months and repeat the completeness check.
+	measure 'Previous Sales 12M' =
+			VAR _Anchor = [Sales Period]
+			VAR _Prior = EDATE ( _Anchor, -12 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Anchor ),
+			        CALCULATE ( [Sales 12M], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Prior )
+			    )
+		isHidden
+		formatString: #,0
+		displayFolder: 02 Time and benchmarks
+		lineageTag: 7cf510ee-a97b-5b11-9b0a-f92bac7cd677
+
+		annotation CatalogueID = T10
+
+	/// Current volume divided by positive previous total minus one.
+	measure 'Sales Change %' =
+			VAR _Latest = [Sales 12M]
+			VAR _Earlier = [Previous Sales 12M]
+			RETURN
+			    IF ( NOT ISBLANK ( _Latest ) && _Earlier > 0, DIVIDE ( _Latest, _Earlier ) - 1 )
+		formatString: 0.0%
+		displayFolder: 02 Time and benchmarks
+		lineageTag: 3bf03adb-e97a-5d22-b975-6ff5c64b8e29
+
+		annotation CatalogueID = T11
+
+	/// Population standard deviation over exactly 36 monthly returns from 37 positive index levels.
+	measure 'Monthly Volatility 36M %' =
+			VAR _Anchor = [Price Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Anchor ),
+			        VAR _Window =
+			            ADDCOLUMNS (
+			                GENERATESERIES ( 0, 35 ),
+			                "@Observation",
+			                    VAR _At = EDATE ( _Anchor, -[Value] )
+			                    RETURN CALCULATE ( [Monthly Growth %], REMOVEFILTERS ( DimDate ), DimDate[Date] = _At )
+			            )
+			        RETURN
+			            IF ( COUNTX ( _Window, [@Observation] ) = 36, STDEVX.P ( _Window, [@Observation] ) )
+			    )
+		formatString: 0.0%
+		displayFolder: 02 Time and benchmarks
+		lineageTag: ead571fa-0b03-53d3-b0b1-d5e134ff435e
+
+		annotation CatalogueID = T12
+
+	/// List all events within the visible month ordered by exact date. Retain source links in detail.
+	measure 'Timeline Events' =
+			VAR _At = SELECTEDVALUE ( DimDate[Month start] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _At ),
+			        CALCULATE (
+			            CONCATENATEX ( FactEvents, FactEvents[Event], UNICHAR ( 10 ), FactEvents[Date], ASC, FactEvents[Event], ASC ),
+			            REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At
+			        )
+			    )
+		displayFolder: 02 Time and benchmarks
+		lineageTag: e7440b5c-c772-5d4d-bf93-29d327a71366
+
+		annotation CatalogueID = T13
+
+	/// Latest completed quarter with a positive closing index for every selected nation and UK.
+	measure 'Comparable Quarter' =
+			VAR _Selected = ALLSELECTED ( DimGeography )
+			VAR _Countries = DISTINCT ( SELECTCOLUMNS ( _Selected, "Nation", DimGeography[Country] ) )
+			VAR _Nations =
+			    SELECTCOLUMNS (
+			        FILTER (
+			            ALL ( DimGeography ),
+			            DimGeography[Geography level] = "Nation" && DimGeography[Country] IN _Countries
+			        ),
+			        "Code", DimGeography[Area code]
+			    )
+			VAR _Quarterly = TRUE ()
+			VAR _Peers = UNION ( _Nations, ROW ( "Code", "K02000001" ) )
+			VAR _Months =
+			    CALCULATETABLE (
+			        VALUES ( DimDate[Month start] ),
+			        ALLSELECTED ( DimDate ), KEEPFILTERS ( DimDate[In reporting window] = TRUE () )
+			    )
+			RETURN
+			    MAXX (
+			        FILTER (
+			            FILTER ( _Months, NOT _Quarterly || MOD ( MONTH ( DimDate[Month start] ), 3 ) = 0 ),
+			            VAR _At = DimDate[Month start]
+			            RETURN
+			                COUNTROWS (
+			                    FILTER (
+			                        _Peers,
+			                        VAR _Code = [Code]
+			                        RETURN
+			                            CALCULATE (
+			                                [Index Observation],
+			                                REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Code,
+			                                REMOVEFILTERS ( DimDate ), DimDate[Date] = _At
+			                            ) > 0
+			                    )
+			                ) = COUNTROWS ( _Peers )
+			        ),
+			        DimDate[Month start]
+			    )
+		formatString: MMM yyyy
+		displayFolder: 02 Time and benchmarks
+		lineageTag: 03730ad9-71ea-5893-b9db-54d89bc23ea4
+
+		annotation CatalogueID = T14
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64
