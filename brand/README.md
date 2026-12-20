@@ -42,4 +42,4 @@ Lead with the business question. Give the finding, explain what changes it and t
 
 ## Scope of approval
 
-The name, W mark and positioning are approved for the portfolio. The board records the monochrome identity study. Colour and typography are under review in phase 8.2. Company-name, trade mark and domain availability remain unverified.
+The name, W mark and positioning are approved for the portfolio. The board records the monochrome identity study. Phase 8.2 approved Pine & Copper with Georgia and Segoe UI. [View the approved palette and reusable Power BI theme](theme.md). Company-name, trade mark and domain availability remain unverified.

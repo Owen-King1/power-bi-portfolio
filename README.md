@@ -3,7 +3,7 @@
 
 I help teams answer business questions and reduce the manual work around them. My work spans data analysis, Microsoft Fabric, Power BI and Power Automate.
 
-[Consulting services and identity](brand/)
+[Consulting services and identity](brand/) · [Reusable Power BI theme](brand/theme.md)
 
 ## [01 · UK Property Market Intelligence](01-property-market-intelligence/)
 
