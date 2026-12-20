@@ -520,3 +520,213 @@ expression stgSourceManifest =
 	queryGroup: '02 Staging'
 
 	annotation PBI_ResultType = Table
+
+/// Unpivot complete metric groups by exact prefix. Preserve zero, partial observations and source keys.
+expression fnUnpivotSegments =
+		(source as table, labels as record, category as text, withSales as logical) as table =>
+		let
+		    Keys = {"Date", "AreaCode"},
+		    Groups = List.Buffer(Record.FieldNames(labels)),
+		    Metrics = if withSales then {"Price", "Index", "SalesVolume"} else {"Price", "Index"},
+		    Expected = Keys & List.Combine(List.Transform(Groups, (g) => List.Transform(Metrics, (m) => g & m))),
+		    Checked = if List.IsEmpty(Groups) then error "Missing category definitions"
+		        else fnValidateSchema(source, Expected, true, category),
+		    // A record keeps all attributes together, even if the price or volume is null.
+		    Packed = List.Accumulate(Groups, Checked, (state, g) =>
+		        let Columns = List.Buffer(List.Transform(Metrics, (m) => g & m))
+		        in Table.AddColumn(state, g, (row) =>
+		            let Values = List.Transform(Columns, (col) => Record.Field(row, col))
+		            in if List.NonNullCount(Values) = 0 then null else Record.FromList(Values, Metrics),
+		            type nullable record)),
+		    Slim = Table.SelectColumns(Packed, Keys & Groups),
+		    Long = Table.Unpivot(Slim, Groups, category & "Code", "Observation"),
+		    Expanded = Table.ExpandRecordColumn(Long, "Observation", Metrics, Metrics),
+		    Labelled = Table.AddColumn(Expanded, category, each Record.Field(labels, Record.Field(_, category & "Code")), type text),
+		    Types = {{category & "Code", type text}, {"Price", Currency.Type}, {"Index", type number}}
+		        & (if withSales then {{"SalesVolume", Int64.Type}} else {}),
+		    Typed = Table.TransformColumnTypes(Labelled, Types, "en-GB"),
+		    Availability = Table.AddColumn(Typed, "HasPrice", each [Price] <> null, type logical)
+		in
+		    if withSales then Table.AddColumn(Availability, "HasSales", each [SalesVolume] <> null, type logical)
+		    else Availability
+	lineageTag: c536eeff-351c-492c-9f23-3b4cd6470287
+	queryGroup: '01 Functions'
+
+	annotation PBI_ResultType = Function
+
+/// Keep original month keys. Add period end, native frequency and a reporting flag without truncating history.
+expression fnReportingPeriod =
+		(source as table, optional hpi as nullable logical) as table =>
+		let
+		    Frequency = Table.AddColumn(source, "Frequency", each
+		        if hpi = true and Text.StartsWith([AreaCode], "N") then "Quarterly" else "Monthly", type text),
+		    Ended = Table.AddColumn(Frequency, "PeriodEnd", each
+		        if [Frequency] = "Quarterly" then Date.EndOfQuarter([Date]) else Date.EndOfMonth([Date]), type date),
+		    Flagged = Table.AddColumn(Ended, "InReportingWindow", each [PeriodEnd] >= pStartDate, type logical)
+		in
+		    Flagged
+	lineageTag: 29efcfe7-1445-4fb2-ab94-103894c83862
+	queryGroup: '01 Functions'
+
+	annotation PBI_ResultType = Function
+
+/// One row per date, area and PropertyType with at least one published metric.
+expression trPropertyPrices =
+		let
+		    Categories = Record.FromList(stgPropertyTypes[Label], stgPropertyTypes[Prefix]),
+		    Long = fnUnpivotSegments(stgPropertyPrices, Categories, "PropertyType", false),
+		    Periods = fnReportingPeriod(Long, true)
+		in
+		    Periods
+	lineageTag: 61ad3bc4-7fc7-42a7-b579-10cea9c927e5
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// One row per date, area and BuyerType with at least one published metric.
+expression trBuyerTypes =
+		let
+		    Categories = [FTB="First-time buyer", FOO="Former owner-occupier"],
+		    Long = fnUnpivotSegments(stgBuyerTypes, Categories, "BuyerType", false),
+		    Periods = fnReportingPeriod(Long, true)
+		in
+		    Periods
+	lineageTag: d64b5be4-41e9-4809-afbd-7230cb65ffdc
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// One row per date, area and PurchaseMethod with at least one published metric.
+expression trPurchaseMethods =
+		let
+		    Categories = [Cash="Cash", Mortgage="Mortgage"],
+		    Long = fnUnpivotSegments(stgPurchaseMethods, Categories, "PurchaseMethod", true),
+		    Periods = fnReportingPeriod(Long, true)
+		in
+		    Periods
+	lineageTag: 7089d5d8-998f-49f1-9926-b2226c00b75d
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// One row per date, area and BuildStatus with at least one published metric.
+expression trPropertyConditions =
+		let
+		    Categories = [New="New build", Old="Existing property"],
+		    Long = fnUnpivotSegments(stgPropertyConditions, Categories, "BuildStatus", true),
+		    Periods = fnReportingPeriod(Long, true)
+		in
+		    Periods
+	lineageTag: 14bb20e6-3328-4e38-9fbc-275b4fadc830
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// Keep the official all-property price and index. Convert published percentage points to fractions once.
+expression trHousePrices =
+		let
+		    Rates = Table.TransformColumns(stgHousePrices, {
+		        {"MonthlyChangePct", each _ / 100, type nullable number},
+		        {"AnnualChangePct", each _ / 100, type nullable number}}),
+		    Named = Table.RenameColumns(Rates, {{"MonthlyChangePct","MonthlyGrowth"}, {"AnnualChangePct","AnnualGrowth"}}),
+		    Periods = fnReportingPeriod(Named, true)
+		in
+		    Periods
+	lineageTag: ba89f223-56a1-4a90-a535-4d257d4ef524
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// Monthly published totals. Retain actual zero counts.
+expression trSalesVolumes = fnReportingPeriod(stgSalesVolumes)
+	lineageTag: dcdb58ce-7dcf-4f2c-a7de-32e5f1305f7a
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// Monthly rent level and index. Retain the native rental frequency.
+expression trRentalPrices = fnReportingPeriod(stgRentalPrices)
+	lineageTag: 2d652805-2707-41b3-aecc-cfc5473e8d1b
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// Monthly CPI with period end. Retain historical index levels.
+expression trInflation = fnReportingPeriod(stgInflation)
+	lineageTag: b78ffb21-7578-49ad-8042-a1398fccf5b7
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// Monthly policy rate as a decimal fraction. Keep the original effective date.
+expression trInterestRates =
+		let
+		    Named = Table.RenameColumns(stgInterestRates, {{"month_end","PeriodEnd"}, {"effective_date","EffectiveDate"}, {"bank_rate_pct","BankRate"}}),
+		    Rates = Table.TransformColumns(Named, {{"BankRate", each _ / 100, type number}}),
+		    Flagged = Table.AddColumn(Rates, "InReportingWindow", each [PeriodEnd] >= pStartDate, type logical)
+		in
+		    Flagged
+	lineageTag: e13fed08-0d21-4afb-a071-ffcb695b0932
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// Preserve individual change dates and the history before the reporting window.
+expression trBankRateChanges =
+		let
+		    Named = Table.RenameColumns(stgBankRateChanges, {{"effective_date","EffectiveDate"}, {"bank_rate_pct","BankRate"}}),
+		    Rates = Table.TransformColumns(Named, {{"BankRate", each _ / 100, type number}}),
+		    Month = Table.AddColumn(Rates, "MonthStart", each Date.StartOfMonth([EffectiveDate]), type date),
+		    Flagged = Table.AddColumn(Month, "InReportingWindow", each [EffectiveDate] >= pStartDate, type logical)
+		in
+		    Flagged
+	lineageTag: a543d2bd-f652-4151-9ceb-ce1ab107d618
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// Annual survey reference year, availability and edition. Year end is a reporting key, not a publication date.
+expression trEarnings =
+		let
+		    Normalised = Table.TransformColumns(stgEarnings, {{"CVPct", each _ / 100, type nullable number}}),
+		    Named = Table.RenameColumns(Normalised, {{"CVPct", "CoefficientOfVariation"}}),
+		    Period = Table.AddColumn(Named, "PeriodEnd", each #date([Year], 12, 31), type date),
+		    History = Table.AddColumn(Period, "InReportingWindow", each [PeriodEnd] >= pStartDate, type logical),
+		    Available = Table.AddColumn(History, "HasPay", each [MedianPayGBP] <> null, type logical),
+		    Edition = Table.AddColumn(Available, "IsProvisional", each Text.Contains([Edition], "provisional", Comparer.OrdinalIgnoreCase), type logical)
+		in
+		    Edition
+	lineageTag: ad0a9f61-f9c8-471c-954f-cef691d37df4
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// Separate missing inputs from thin-market warnings. Preserve source flags and comparison periods.
+expression trDataQuality =
+		let
+		    Normalised = Table.TransformColumns(stgDataQuality, {{"CVPct", each _ / 100, type nullable number}}),
+		    Named = Table.RenameColumns(Normalised, {{"CVPct","CoefficientOfVariation"}}),
+		    Status = Table.AddColumn(Named, "HasCoreInputs", each
+		        [MissingPay] = false and [MedianPayGBP] <> null and [MedianPayGBP] > 0
+		        and [SalesMonths] = 24 and [PriceMonths] = 61 and [Sales12M] <> null, type logical),
+		    Reason = Table.AddColumn(Status, "ReviewStatus", each
+		        if not [HasCoreInputs] then "Incomplete inputs"
+		        else if [ThinMarket] = true then "Review low volume" else "Inputs available", type text)
+		in
+		    Reason
+	lineageTag: 57a6b247-614a-4686-b3dd-2f9f0b6401fa
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table
+
+/// Keep exact event dates and a separate monthly alignment key.
+expression trEvents =
+		let
+		    Month = Table.AddColumn(stgEvents, "MonthStart", each Date.StartOfMonth([Date]), type date),
+		    Flagged = Table.AddColumn(Month, "InReportingWindow", each [Date] >= pStartDate, type logical)
+		in
+		    Flagged
+	lineageTag: f11ff4df-b1c9-4673-8ace-cd5672830db0
+	queryGroup: '02a Transformations'
+
+	annotation PBI_ResultType = Table

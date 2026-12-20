@@ -57,7 +57,8 @@ def check(root):
             require(token in block, f"Check {name} metadata: {token}")
     require("expression cfgDataPath =" in expressions, "Missing GitHub relative path")
     require("queryGroup '01 Functions'" in lines, "Missing function group")
-    for name in ("fnGetFile", "fnReadCsv", "fnReadJson", "fnValidateSchema", "fnApplyDataTypes"):
+    for name in ("fnGetFile", "fnReadCsv", "fnReadJson", "fnValidateSchema", "fnApplyDataTypes",
+                 "fnUnpivotSegments", "fnReportingPeriod"):
         label = f"expression {name} ="
         require(expressions.count(label) == 1, f"Expected one {name}")
         block = expressions.split(label)[1].split("\nexpression ")[0]
@@ -80,7 +81,17 @@ def check(root):
                 if file.parent.name in {"processed", "lookups", "metadata"}}
     require(paths == expected | {"metadata/source_manifest.json"}, "Unexpected staging files")
     print("Verified 18 staging queries against the published file list.")
-    print("Verified the five shared M function definitions.")
+    group = "02a Transformations"
+    require(f"queryGroup '{group}'" in lines, "Missing transformation group")
+    derived = [block for block in expressions.split("\nexpression ") if block.startswith("tr")]
+    require(len(derived) == 13, "Expected 13 transformation queries")
+    for block in derived:
+        name = block.split()[0]
+        require(f"queryGroup: '{group}'" in block and "PBI_ResultType = Table" in block,
+                f"Check {name} configuration")
+        require("stg" + name[2:] in block and "Web.Contents(" not in block,
+                f"Reference the corresponding staging query in {name}")
+    print("Verified seven shared functions and thirteen transformation references.")
     print("Verified five required Power Query parameters and the path query.")
     print(f"Verified project references, {len(MAIN)} main canvases and model defaults.")
 

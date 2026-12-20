@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory)][string]$PQTest,
     [switch]$Staging,
+    [switch]$Transformations,
     [string]$DesktopBin = "$env:ProgramFiles\Microsoft Power BI Desktop\bin"
 )
 $ErrorActionPreference = 'Stop'
@@ -12,11 +13,19 @@ $db = [Microsoft.AnalysisServices.Tabular.TmdlSerializer]::DeserializeDatabaseFr
 $names = 'pGitHubOwner','pRepository','pGitHubRef','pDataFolder','pStartDate','cfgDataPath',
          'fnGetFile','fnReadCsv','fnReadJson','fnValidateSchema','fnApplyDataTypes'
 $suite = 'functions'
-if ($Staging) {
+if ($Staging -or $Transformations) {
     $suite = 'staging'
     $stages = @($db.Model.Expressions | Where-Object { $_.QueryGroup.Folder -eq '02 Staging' })
     if ($stages.Count -ne 18) { throw "Expected 18 staging queries" }
     $names += $stages.Name
+}
+$expected = 18
+if ($Transformations) {
+    $suite = 'transformations'
+    $expected = 13
+    $derived = @($db.Model.Expressions | Where-Object { $_.QueryGroup.Folder -eq '02a Transformations' })
+    $names += 'fnUnpivotSegments','fnReportingPeriod'
+    $names += $derived.Name
 }
 $parts = foreach ($name in $names) {
     $expression = $db.Model.Expressions[$name]
@@ -34,10 +43,16 @@ try {
         & $exe set-credential -dsk Web -dsp 'https://raw.githubusercontent.com/' -cfp $cache | ConvertFrom-Json
     if ($auth.Status -ne 'Success') { throw "Anonymous setup failed: $($auth.Message)" }
     $result = & $exe run-test -q $query -cfp $cache | ConvertFrom-Json
-    if ($result.Status -ne 'Passed' -or $result.RowCount -ne 18) {
+    if ($result.Status -ne 'Passed' -or $result.RowCount -ne $expected) {
         throw "Power Query $suite checks failed: $($result.Error.Message)"
     }
-    if ($Staging) {
+    if ($Transformations) {
+        $result.Output | Format-Table Query,Rows,Verified
+        $passed = @($result.Output | Where-Object { $_.Verified -eq $true } | ForEach-Object Query)
+        if ($passed.Count -ne $expected -or (Compare-Object $derived.Name $passed)) {
+            throw "Transformation audit failed"
+        }
+    } elseif ($Staging) {
         $observed = @($result.Output | Where-Object { $_.Rows -gt 0 -and $_.Columns -gt 0 } | ForEach-Object Query)
         if (Compare-Object $stages.Name $observed) { throw "Incomplete staging results" }
         $result.Output | Format-Table Query,Rows,Columns

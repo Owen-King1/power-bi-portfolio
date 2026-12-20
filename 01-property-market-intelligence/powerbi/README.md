@@ -6,9 +6,9 @@
 
 Keep the complete [project folder](project/) together. Open **UKProperty.pbip** in Power BI Desktop. For a new checkout, use a short local path to leave room for nested visual files. The entry file points to UKProperty.Report, which uses a relative path to UKProperty.SemanticModel. No Python installation is needed to open the report.
 
-**Phase 6.4** · Verified in Power BI Desktop 2.160.1151.0. The opening page is Executive Overview. All eight canvases are intentionally empty. Desktop shows its add-data prompt until the first queries are loaded. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
+**Phase 6.5** · Verified in Power BI Desktop 2.160.1151.0. The opening page is Executive Overview. All eight canvases are intentionally empty. Desktop shows its add-data prompt until the first queries are loaded. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
 
-[18 GitHub staging queries](staging.md) are connected in Power Query with model loading disabled.
+Phase 6.4 is approved. The [18 GitHub staging queries](staging.md) feed [13 transformation queries](transformations.md). Both groups have model loading disabled.
 
 ## GitHub connection parameters
 
@@ -26,7 +26,7 @@ For a reproducible check, set pGitHubRef to `7bc7a0d0bd313e6141d3ae465ca00bb4d2e
 
 The generated path ends with a slash. For example, appending `processed/inflation.csv` selects the CPI file. The [reader functions](functions.md) use the literal host `https://raw.githubusercontent.com` with the RelativePath option. Keep the host fixed so queries share a single source. The date parameter is independent of the URL. Apply it only after retaining necessary history for growth and rate calculations.
 
-**Verification** · Desktop evaluated the default relative path. An independent anonymous HTTP check matched the CPI file to the published SHA-256 manifest on main and the pinned revision. The [five reusable functions](functions.md) passed 18 checks in the Power Query engine. The project has no loaded tables or service refresh configuration.
+**Verification** · Desktop evaluated the default relative path. An independent anonymous HTTP check matched the CPI file to the published SHA-256 manifest on main and the pinned revision. The [five source functions](functions.md) passed 18 checks in the Power Query engine. The project has no loaded tables or service refresh configuration.
 
 ## Page plan
 
@@ -54,6 +54,7 @@ Keep the main pages in this order on 1280 × 720 canvases. Add supporting drill-
 | 00 Parameters | pGitHubRef | Configuration only |
 | 01 Functions | fnReadCsv | Reusable functions only |
 | 02 Staging | stgHousePrices | Reference from model queries and disable load |
+| 02a Transformations | trPropertyPrices | Reference staging queries and disable load |
 | 03 Dimensions | DimGeography | Load once per unique business key |
 | 04 Facts | FactHousePrices | Load at the documented grain |
 | 05 Monitoring | RefreshHistory | Separate pipeline checks from observation dates |
