@@ -1,6 +1,6 @@
 # Affordability and economy
 
-**Phase 7.4 ready for review.** Open [UKProperty.pbip](../project/UKProperty.pbip) and expand Report Measures → 03 Affordability and economy. Thirteen measures are visible. Mean Annual Price GBP is a hidden helper. The disconnected Purchase Budget table supplies a future slicer.
+**Phase 7.4 approved.** Open [UKProperty.pbip](../project/UKProperty.pbip) and expand Report Measures → 03 Affordability and economy. Thirteen measures are visible. Mean Annual Price GBP is a hidden helper. The disconnected Purchase Budget table supplies a future slicer.
 
 ## How far would £180,000 go?
 

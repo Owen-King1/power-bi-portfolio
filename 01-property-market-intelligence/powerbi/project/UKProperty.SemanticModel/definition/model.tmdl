@@ -41,3 +41,4 @@ ref table FactDataQuality
 ref table FactEvents
 ref table 'Report Measures'
 ref table 'Purchase Budget'
+ref table 'Market Sensitivity'

@@ -1,0 +1,14 @@
+/// Independent sensitivity selector for GB market screening.
+table 'Market Sensitivity'
+	lineageTag: 43041a28-912c-4fc0-bdee-2601b54754e8
+
+	/// Include by default. Exclude removes markets flagged for low transaction volume.
+	column 'Thin markets'
+		dataType: string
+		lineageTag: a7e2b316-7f39-459b-9395-06e3488526ca
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Market Sensitivity' = calculated
+		mode: import
+		source = { "Include", "Exclude" }

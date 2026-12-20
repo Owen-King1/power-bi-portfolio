@@ -2,7 +2,7 @@
 
 [Measure catalogue](measures.csv) · [Approved brief](../../documentation/business-requirements.md) · [Validated model](../validation.md) · [Runnable design example](../tests/architecture.dax)
 
-**Phases 7.1–7.3 approved.** [Phase 7.4](economy.md) adds E01–E14 for review, bringing the implemented total to 39. See also [time intelligence and benchmarking](time-intelligence.md). The catalogue defines 87 measures, including 12 hidden helpers. [Phase 7.2](market.md) implements M01–M11 on a dedicated Report Measures table alongside the 19 data tables. The decision is whether the committee can explain a shortlist of up to five markets and compare financing scenarios without mixing observed and assumed values.
+**Phases 7.1–7.4 approved.** [Phase 7.5](screening.md) adds S01–S06 for review, bringing the implemented total to 45. See [affordability and economy](economy.md). See also [time intelligence and benchmarking](time-intelligence.md). The catalogue defines 87 measures, including 12 hidden helpers. [Phase 7.2](market.md) implements M01–M11 on a dedicated Report Measures table alongside the 19 data tables. The decision is whether the committee can explain a shortlist of up to five markets and compare financing scenarios without mixing observed and assumed values.
 
 ## Build order
 
@@ -64,7 +64,7 @@ Start with Balanced. Choose five-year CAGR, price-to-earnings, successive annual
 
 ## Proposed inputs and dependencies
 
-Names starting with @ denote planned inputs. These are not existing columns. There are 25 measures with a direct dependency on one or more of these inputs. Later measures can also depend on them indirectly.
+Names starting with @ denote logical inputs. Purchase Budget and Market Sensitivity now supply @Budget and @Sensitivity. There are 25 measures with a direct dependency on one or more of these inputs. Later measures can also depend on them indirectly.
 
 | Inputs | Design and ownership |
 |---|---|

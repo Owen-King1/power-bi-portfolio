@@ -1,0 +1,46 @@
+-- Latest screening snapshot. Review expected membership when the sources change.
+EVALUATE
+VAR _Local = TREATAS ( { "E06000001" }, DimGeography[Area code] )
+VAR _City = TREATAS ( { "E09000001" }, DimGeography[Area code] )
+VAR _Island = TREATAS ( { "S12000023" }, DimGeography[Area code] )
+VAR _Strict = TREATAS ( { "Exclude" }, 'Market Sensitivity'[Thin markets] )
+VAR _Checks =
+    UNION (
+        ROW ( "Case", "01 Common period", "Pass", [Screening Period] == DATE ( 2026, 8, 1 ) ),
+        ROW ( "Case", "02 Peer count", "Pass", [Eligible Peer Count] == 348 ),
+        ROW ( "Case", "03 Exclude thin", "Pass", CALCULATE ( [Eligible Peer Count] == 345, _Strict ) ),
+        ROW ( "Case", "04 Missing pay outranks warning", "Pass", CALCULATE (
+            [Screening Exclusion] == "Missing pay" && [Thin Market Flag] && NOT [Peer Eligible], _City ) ),
+        ROW ( "Case", "05 Warning retained", "Pass", CALCULATE (
+            [Thin Market Flag] && [Peer Eligible] && ISBLANK ( [Screening Exclusion] ), _Island ) ),
+        ROW ( "Case", "06 Sensitivity separate from exclusion", "Pass", CALCULATE (
+            NOT [Peer Eligible] && [Thin Market Flag] && ISBLANK ( [Screening Exclusion] ), _Island, _Strict ) ),
+        ROW ( "Case", "07 Budget and region independent", "Pass", CALCULATE (
+            [Eligible Peer Count] == 348, 'Purchase Budget'[Amount GBP] = 100000, DimGeography[Country] = "Wales" ) ),
+        ROW ( "Case", "08 Fixed all-property price", "Pass", CALCULATE (
+            [Screening Price GBP] == 139620 && [Peer Eligible] && NOT [Thin Market Flag],
+            _Local, DimDate[Year] = 2005, DimPropertyType[Property type code] = "Detached",
+            DimPurchaseMethod[Purchase method code] = "Cash" ) ),
+        ROW ( "Case", "09 National aggregate", "Pass", CALCULATE (
+            ISBLANK ( [Screening Price GBP] ) && NOT [Peer Eligible] &&
+            [Screening Exclusion] == "Outside GB screening universe", DimGeography[Area code] = "K02000001" ) ),
+        ROW ( "Case", "10 No single district", "Pass",
+            ISBLANK ( [Screening Price GBP] ) && ISBLANK ( [Screening Exclusion] ) ),
+        ROW ( "Case", "11 Missing interior price", "Pass", CALCULATE (
+            [Screening Exclusion] == "Incomplete price or index history" && NOT [Peer Eligible],
+            _Local, FactHousePrices[Date] <> DATE ( 2023, 1, 1 ) ) ),
+        ROW ( "Case", "12 Missing interior volume", "Pass", CALCULATE (
+            [Screening Exclusion] == "Incomplete sales history" && NOT [Peer Eligible],
+            _Local, FactSalesVolumes[Date] <> DATE ( 2025, 1, 1 ) ) ),
+        ROW ( "Case", "13 Missing anchor sales", "Pass", CALCULATE (
+            ISBLANK ( [Screening Period] ) && ISBLANK ( [Eligible Peer Count] ),
+            FactSalesVolumes[Date] <> DATE ( 2026, 8, 1 ) ) ),
+        ROW ( "Case", "14 Pay edition absent", "Pass", CALCULATE (
+            ISBLANK ( [Screening Period] ), FactEarnings[Edition] <> "2025revised" ) ),
+        ROW ( "Case", "15 Fixed peer set per row", "Pass", CALCULATE (
+            [Eligible Peer Count] == 345, _Island, _Strict, DimDate[Year] = 2000 ) ),
+        ROW ( "Case", "16 Missing anchor index", "Pass", CALCULATE (
+            ISBLANK ( [Screening Period] ), FactHousePrices[Date] <> DATE ( 2026, 8, 1 ) ) )
+    )
+RETURN _Checks
+ORDER BY [Case]

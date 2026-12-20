@@ -73,7 +73,7 @@ def test_strategy_specification():
 
 
 def test_implemented_measures():
-    rows = {row["ID"]: row for row in catalogue() if row["Phase"] in {"7.2", "7.3", "7.4"}}
+    rows = {row["ID"]: row for row in catalogue() if row["Phase"] in {"7.2", "7.3", "7.4", "7.5"}}
     text = (MODEL / "Report Measures.tmdl").read_text(encoding="utf-8-sig")
     assert "column Placeholder" in text and "isHidden" in text.split("column Placeholder")[1]
     blocks = re.split(r"\n\tmeasure '", text)[1:]
@@ -85,6 +85,7 @@ def test_implemented_measures():
             actual[key] = block.split("annotation CatalogueID")[0]
     assert set(actual) == set(rows) == (
         {f"M{i:02}" for i in range(1, 12)} | {f"{group}{i:02}" for group in "TE" for i in range(1, 15)}
+        | {f"S{i:02}" for i in range(1, 7)}
     )
     for key, block in actual.items():
         row = rows[key]
@@ -92,7 +93,7 @@ def test_implemented_measures():
         assert block.startswith(row["Measure"] + "' =")
         assert "displayFolder: " + row["Folder"] in block
         assert ("isHidden" in block) == (row["Visibility"] == "Hidden")
-        assert ("formatString:" in block) == (row["Format"] != "Text")
+        assert ("formatString:" in block) == (row["Format"] not in {"Text", "Flag"})
         dependencies = {other for other, item in rows.items()
                         if f'[{item["Measure"]}]' in block}
         assert dependencies == set(row["DependsOn"].split()), key

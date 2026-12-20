@@ -301,6 +301,20 @@
           "zIndex": 20,
           "nodeType": "Table",
           "expanded": true
+        },
+        {
+          "location": {
+            "x": 1310,
+            "y": 1610
+          },
+          "nodeIndex": "Market Sensitivity",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 21,
+          "nodeType": "Table",
+          "expanded": true
         }
       ],
       "name": "All tables",

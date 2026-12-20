@@ -1,0 +1,12 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimGeography[Area code],
+    TREATAS ( { TRUE () }, DimGeography[Screening area] ),
+    "PeriodKey", INT ( [Screening Period] ),
+    "Thin", [Thin Market Flag],
+    "Reason", [Screening Exclusion],
+    "DefaultEligible", [Peer Eligible],
+    "StrictEligible", CALCULATE ( [Peer Eligible], 'Market Sensitivity'[Thin markets] = "Exclude" ),
+    "Price", [Screening Price GBP]
+)
+ORDER BY DimGeography[Area code]

@@ -810,6 +810,168 @@ table 'Report Measures'
 
 		annotation CatalogueID = E14
 
+	/// Use the validated common snapshot cutoff across accessible GB peers. Confirm price and sales coverage and one shared pay year.
+	measure 'Screening Period' =
+			VAR _GB = FILTER ( ALL ( DimGeography ), DimGeography[Screening area] )
+			VAR _At = CALCULATE ( SELECTEDVALUE ( FactDataQuality[Sales through] ), _GB, REMOVEFILTERS ( DimDate ) )
+			VAR _Year = CALCULATE ( SELECTEDVALUE ( FactDataQuality[Pay year] ), _GB, REMOVEFILTERS ( DimDate ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _At ) && NOT ISBLANK ( _Year ),
+			        VAR _Cutoff = EOMONTH ( _At, 0 )
+			        VAR _Edition = CALCULATE (
+			            MAX ( FactEarnings[Period end] ), REMOVEFILTERS ( DimGeography ),
+			            REMOVEFILTERS ( DimDate ), FactEarnings[Period end] <= _Cutoff
+			        )
+			        VAR _Prices = CALCULATE (
+			            COUNT ( FactHousePrices[House price index] ), _GB,
+			            REMOVEFILTERS ( DimDate ), DimDate[Date] = _At
+			        )
+			        VAR _Sales = CALCULATE (
+			            COUNT ( FactSalesVolumes[Sales volume] ), _GB,
+			            REMOVEFILTERS ( DimDate ), DimDate[Date] = _At
+			        )
+			        RETURN IF ( YEAR ( _Edition ) = _Year && _Prices > 0 && _Sales > 0, _At )
+			    )
+		formatString: MMM yyyy
+		displayFolder: 04 Screening
+		lineageTag: 5f20e17f-5581-5a94-b6c8-d0a318ab9ea6
+
+		annotation CatalogueID = S01
+
+	/// Use the published warning for trailing sales below the configured threshold.
+	measure 'Thin Market Flag' =
+			VAR _At = [Screening Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _At ) && HASONEVALUE ( DimGeography[Area code] ) &&
+			        SELECTEDVALUE ( DimGeography[Screening area] ) && SELECTEDVALUE ( FactDataQuality[Sales through] ) == _At,
+			        SELECTEDVALUE ( FactDataQuality[Thin market] )
+			    )
+		displayFolder: 04 Screening
+		lineageTag: f98df8d9-0079-52c6-acd5-b9aa5609e27f
+
+		annotation CatalogueID = S02
+
+	/// Check GB membership, 61 monthly prices and indices, 24 sales months, valid pay and five factors at the common anchor. Give first failure.
+	measure 'Screening Exclusion' =
+			VAR _At = [Screening Period]
+			RETURN
+			    IF (
+			        HASONEVALUE ( DimGeography[Area code] ),
+			        SWITCH (
+			            TRUE (),
+			            NOT SELECTEDVALUE ( DimGeography[Screening area] ), "Outside GB screening universe",
+			            ISBLANK ( _At ), "Invalid common snapshot",
+			            COUNTROWS ( FactDataQuality ) <> 1, "Missing or duplicate snapshot",
+			            SELECTEDVALUE ( FactDataQuality[Price months] ) <> 61, "Incomplete price history",
+			            SELECTEDVALUE ( FactDataQuality[Sales months] ) <> 24, "Incomplete sales history",
+			            SELECTEDVALUE ( FactDataQuality[Missing pay] ) ||
+			                NOT ( SELECTEDVALUE ( FactDataQuality[Median annual pay GBP] ) > 0 ), "Missing pay",
+			            NOT SELECTEDVALUE ( FactDataQuality[Has core inputs] ), "Incomplete core inputs",
+			            VAR _From = EDATE ( _At, -60 )
+			            VAR _SalesFrom = EDATE ( _At, -23 )
+			            // 61 positive monthly levels cover CAGR, annual growth and all 36 returns.
+			            VAR _Prices = CALCULATETABLE (
+			                FactHousePrices, REMOVEFILTERS ( DimDate ),
+			                DimDate[Date] >= _From && DimDate[Date] <= _At
+			            )
+			            VAR _Volumes = CALCULATETABLE (
+			                FactSalesVolumes, REMOVEFILTERS ( DimDate ),
+			                DimDate[Date] >= _SalesFrom && DimDate[Date] <= _At
+			            )
+			            RETURN
+			                SWITCH (
+			                    TRUE (),
+			                    COUNTROWS ( _Prices ) <> 61 ||
+			                        COUNTROWS ( SUMMARIZE ( _Prices, FactHousePrices[Date] ) ) <> 61 ||
+			                        COUNTROWS ( FILTER ( _Prices,
+			                            FactHousePrices[Average price GBP] <= 0 || FactHousePrices[House price index] <= 0 ||
+			                            FactHousePrices[Frequency] <> "Monthly" ) ) > 0, "Incomplete price or index history",
+			                    COUNTROWS ( _Volumes ) <> 24 ||
+			                        COUNTROWS ( SUMMARIZE ( _Volumes, FactSalesVolumes[Date] ) ) <> 24 ||
+			                        COUNTX ( _Volumes, FactSalesVolumes[Sales volume] ) <> 24, "Incomplete sales history",
+			                    VAR _Split = EDATE ( _At, -11 )
+			                    VAR _Latest = SUMX ( FILTER ( _Volumes, FactSalesVolumes[Date] >= _Split ), FactSalesVolumes[Sales volume] )
+			                    VAR _Previous = SUMX ( FILTER ( _Volumes, FactSalesVolumes[Date] < _Split ), FactSalesVolumes[Sales volume] )
+			                    VAR _Year = SELECTEDVALUE ( FactDataQuality[Pay year] )
+			                    VAR _Pay = CALCULATE (
+			                        SELECTEDVALUE ( FactEarnings[Median annual pay GBP] ),
+			                        REMOVEFILTERS ( DimDate ), DimDate[Date] = DATE ( _Year, 12, 31 )
+			                    )
+			                    VAR _PayPrices = CALCULATETABLE (
+			                        FactHousePrices, REMOVEFILTERS ( DimDate ), DimDate[Year] = _Year
+			                    )
+			                    RETURN
+			                        SWITCH (
+			                            TRUE (),
+			                            _Pay <= 0, "Missing pay",
+			                            _Pay <> SELECTEDVALUE ( FactDataQuality[Median annual pay GBP] ), "Pay mismatch",
+			                            _Latest <> SELECTEDVALUE ( FactDataQuality[Trailing 12 month sales] ), "Sales mismatch",
+			                            _Previous <= 0, "Missing sales change",
+			                            COUNTROWS ( _PayPrices ) <> 12 ||
+			                                COUNTX ( _PayPrices, FactHousePrices[Average price GBP] ) <> 12 ||
+			                                MINX ( _PayPrices, FactHousePrices[Average price GBP] ) <= 0, "Missing affordability"
+			                        )
+			                )
+			        )
+			    )
+		displayFolder: 04 Screening
+		lineageTag: 8ecc3308-7d30-5239-a3d0-f9efafb4ebd5
+
+		annotation CatalogueID = S03
+
+	/// Require no exclusion. Only the explicit sensitivity switch may remove thin markets.
+	measure 'Peer Eligible' =
+			VAR _Exclude = SELECTEDVALUE ( 'Market Sensitivity'[Thin markets], "Include" ) = "Exclude"
+			RETURN
+			    IF (
+			        HASONEVALUE ( DimGeography[Area code] ),
+			        ISBLANK ( [Screening Exclusion] ) && NOT ( _Exclude && [Thin Market Flag] )
+			    )
+		isHidden
+		displayFolder: 04 Screening
+		lineageTag: 8647b15d-8aad-5b8e-9d3b-2c02ad3bb6c4
+
+		annotation CatalogueID = S04
+
+	/// Count eligible peers before budget and location filters. Respect security.
+	measure 'Eligible Peer Count' =
+			VAR _Peers = FILTER ( ALL ( DimGeography ), DimGeography[Screening area] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Screening Period] ),
+			        CALCULATE (
+			            COUNTROWS ( FILTER ( _Peers, [Peer Eligible] ) ) + 0,
+			            REMOVEFILTERS ( DimGeography )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 04 Screening
+		lineageTag: 2ce720e7-61a8-519d-a06b-a046a03c2712
+
+		annotation CatalogueID = S05
+
+	/// Use all-property price at the common screening month for each candidate.
+	measure 'Screening Price GBP' =
+			VAR _At = [Screening Period]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _At ) && HASONEVALUE ( DimGeography[Area code] ) &&
+			        SELECTEDVALUE ( DimGeography[Screening area] ),
+			        CALCULATE (
+			            [Price Observation GBP],
+			            REMOVEFILTERS ( DimDate ), DimDate[Date] = _At,
+			            REMOVEFILTERS ( DimPropertyType ), REMOVEFILTERS ( DimBuyerType ),
+			            REMOVEFILTERS ( DimPurchaseMethod ), REMOVEFILTERS ( DimBuildStatus )
+			        )
+			    )
+		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
+		displayFolder: 04 Screening
+		lineageTag: b6acddca-8ffc-5a6e-a6d7-326e9ba94c0b
+
+		annotation CatalogueID = S06
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64
