@@ -1831,6 +1831,189 @@ table 'Report Measures'
 
 		annotation CatalogueID = Q08
 
+	/// Display the latest price or an explicit unavailable state.
+	measure 'Price Card' =
+			VAR _Value = [Average Price GBP]
+			RETURN IF ( ISBLANK ( _Value ), "Unavailable", FORMAT ( _Value, "£#,0" ) )
+		displayFolder: 09 Visual components
+		lineageTag: 5d65c1da-5128-50e0-9489-38a86f92f161
+
+		annotation CatalogueID = V01
+
+	/// Display the annual growth or an explicit unavailable state.
+	measure 'Growth Card' =
+			VAR _Value = [Annual Growth %]
+			RETURN IF ( ISBLANK ( _Value ), "Unavailable", FORMAT ( _Value, "+0.0%;-0.0%;0.0%" ) )
+		displayFolder: 09 Visual components
+		lineageTag: 00a1b723-895e-5bcb-bf9b-05aa8c3bf9f9
+
+		annotation CatalogueID = V02
+
+	/// Display the gap to UK or an explicit unavailable state.
+	measure 'Gap Card' =
+			VAR _Value = [UK Performance Gap pp]
+			RETURN IF ( ISBLANK ( _Value ), "Unavailable", FORMAT ( _Value, "+0.0;-0.0;0.0" ) & " pp" )
+		displayFolder: 09 Visual components
+		lineageTag: ec6487d8-e50c-5fb2-a65e-2cf1eeb91b0f
+
+		annotation CatalogueID = V03
+
+	/// Display the rolling sales or an explicit unavailable state.
+	measure 'Sales Card' =
+			VAR _Value = [Sales 12M]
+			RETURN IF ( ISBLANK ( _Value ), "Unavailable", FORMAT ( _Value, "#,0" ) )
+		displayFolder: 09 Visual components
+		lineageTag: e05128b8-a3c6-5601-8959-e6643e566e7a
+
+		annotation CatalogueID = V04
+
+	/// Colour by direction with a neutral fallback.
+	measure 'Growth Ink' =
+			VAR _Value = [Annual Growth %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( _Value ), "#505958", _Value > 0, "#006E69", _Value < 0, "#A34E24", "#123F39" )
+		displayFolder: 09 Visual components
+		lineageTag: d59e5c54-432a-5827-895d-e66247cb8b19
+
+		annotation CatalogueID = V05
+
+	/// Colour by direction with a neutral fallback.
+	measure 'Gap Ink' =
+			VAR _Value = [UK Performance Gap pp]
+			RETURN SWITCH ( TRUE (), ISBLANK ( _Value ), "#505958", _Value > 0, "#006E69", _Value < 0, "#A34E24", "#123F39" )
+		displayFolder: 09 Visual components
+		lineageTag: 2380a8ca-e154-5994-b8fc-4fef12d7ea64
+
+		annotation CatalogueID = V06
+
+	/// Colour by direction with a neutral fallback.
+	measure 'Sales Ink' =
+			VAR _Value = [Sales Change %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( _Value ), "#505958", _Value > 0, "#006E69", _Value < 0, "#A34E24", "#123F39" )
+		displayFolder: 09 Visual components
+		lineageTag: 6a8292f9-b837-5b4c-9747-5f310162d943
+
+		annotation CatalogueID = V07
+
+	/// Identify the effective month and frequency.
+	measure 'Price Caption' =
+			IF ( ISBLANK ( [Price Period] ), "Check selection", FORMAT ( [Price Period], "MMM yyyy" ) & "  ·  " & [Observation Frequency] )
+		displayFolder: 09 Visual components
+		lineageTag: 6563f97a-97db-56e5-8328-9d7b5e73834a
+
+		annotation CatalogueID = V08
+
+	/// Compare with the prior month.
+	measure 'Growth Caption' =
+			IF ( ISBLANK ( [Monthly Growth %] ), "No monthly comparison", FORMAT ( [Monthly Growth %], "+0.0%;-0.0%;0.0%" ) & " month on month" )
+		displayFolder: 09 Visual components
+		lineageTag: 38dbd5e7-aa8c-5956-a4c6-21ccdf16f95b
+
+		annotation CatalogueID = V09
+
+	/// Label the matching benchmark.
+	measure 'UK Caption' =
+			IF ( ISBLANK ( [UK Annual Growth %] ), "No UK comparison", "UK growth  " & FORMAT ( [UK Annual Growth %], "+0.0%;-0.0%;0.0%" ) )
+		displayFolder: 09 Visual components
+		lineageTag: 146c1905-9f8e-5bdf-ac54-0718cb739fd8
+
+		annotation CatalogueID = V10
+
+	/// Keep sales lag and history visible.
+	measure 'Sales Caption' =
+			IF ( [Segment Context] <> "All", "Clear property type", IF ( ISBLANK ( [Sales 12M] ), "Incomplete history", "To " & FORMAT ( [Sales Period], "MMM yyyy" ) & IF ( NOT ISBLANK ( [Sales Change %] ), "  ·  " & FORMAT ( [Sales Change %], "+0.0%;-0.0%;0.0%" ) & " YoY" ) ) )
+		displayFolder: 09 Visual components
+		lineageTag: 2f49dc35-65a9-5523-b50d-e752b852f6e8
+
+		annotation CatalogueID = V11
+
+	/// Round the difference between unrounded rates to one decimal place.
+	measure 'Market Reading' =
+			VAR _Gap = ROUND ( [UK Performance Gap pp], 1 )
+			VAR _Area = SELECTEDVALUE ( DimGeography[Area], "United Kingdom" )
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( [Area Context] ), "Select one area to compare with the UK.",
+			    ISBLANK ( [Price Period] ), "No price observation. Try another year or clear the property type.",
+			    ISBLANK ( _Gap ), "Annual comparison unavailable. Check the previous year’s coverage.",
+			    [Area Context] = "K02000001", "Showing the UK series. Choose a local area to compare its growth with the UK.",
+			    _Area & "  ·  " & FORMAT ( [Price Period], "MMM yyyy" ) & "   |   " &
+			    IF ( _Gap = 0, "Annual growth matched the UK to one decimal place.",
+			         "Annual growth was " & FORMAT ( ABS ( _Gap ), "0.0" ) & " pp " & IF ( _Gap > 0, "above", "below" ) & " the UK rate." )
+			)
+		displayFolder: 09 Visual components
+		lineageTag: 294b861f-1c25-52f0-8af5-b2381505f528
+
+		annotation CatalogueID = V12
+
+	/// Return only shortlisted scores.
+	measure 'Listed Score' =
+			IF ( NOT ISBLANK ( [Shortlist Position] ), [Screening Score] )
+		formatString: 0.0
+		displayFolder: 09 Visual components
+		lineageTag: 231f0a56-a67c-51d8-9513-d2f7ad2e7c3c
+
+		annotation CatalogueID = V13
+
+	/// Return only shortlisted prices.
+	measure 'Listed Price' =
+			IF ( NOT ISBLANK ( [Shortlist Position] ), [Screening Price GBP] )
+		formatString: £#,0
+		displayFolder: 09 Visual components
+		lineageTag: 0e54f170-4e31-5c32-a45f-70bcaedf42a0
+
+		annotation CatalogueID = V14
+
+	/// Flag low sales volumes for shortlisted markets only.
+	measure 'Volume Ink' =
+			IF ( NOT ISBLANK ( [Shortlist Position] ), IF ( [Thin Market Flag] = TRUE (), "#A34E24", "#006E69" ) )
+		displayFolder: 09 Visual components
+		lineageTag: 080c0135-aed4-500f-8c7a-4cd4cf982a41
+
+		annotation CatalogueID = V15
+
+	/// State the screening date and flag meaning.
+	measure 'Shortlist Caption' =
+			"GB  ·  " & FORMAT ( [Screening Period], "MMM yyyy" ) & "  ·  Copper flags fewer than 500 sales"
+		displayFolder: 09 Visual components
+		lineageTag: 6650c45b-2f39-5975-9297-509529fc858c
+
+		annotation CatalogueID = V16
+
+	/// Differentiate missing prices, missing history and lagging sales.
+	measure 'Coverage Status' =
+			SWITCH ( TRUE (),
+			    ISBLANK ( [Average Price GBP] ) && ISBLANK ( [Monthly Sales] ), BLANK (),
+			    ISBLANK ( [Average Price GBP] ), "Price unavailable",
+			    ISBLANK ( [Annual Growth %] ), "No prior year",
+			    [Segment Context] <> "All", "Sales by type unavailable",
+			    ISBLANK ( [Monthly Sales] ), "Sales unavailable",
+			    "Available"
+			)
+		displayFolder: 09 Visual components
+		lineageTag: 5db8d387-1d10-5731-b06b-ad68d6bf2cb7
+
+		annotation CatalogueID = V17
+
+	/// Distinguish coverage labels without relying on colour alone.
+	measure 'Coverage Ink' =
+			IF ( NOT ISBLANK ( [Coverage Status] ), IF ( [Coverage Status] = "Available", "#006E69", "#A34E24" ) )
+		displayFolder: 09 Visual components
+		lineageTag: ba61c9ac-9512-5c77-9887-503e1d138aef
+
+		annotation CatalogueID = V18
+
+	/// Explain scope or missing observations.
+	measure 'Coverage Note' =
+			SWITCH ( TRUE (),
+			    ISBLANK ( [Price Period] ), "No prices for this selection. Try a different area, year or property type.",
+			    [Segment Context] <> "All", "Sales volumes are unavailable by property type. Clear the property type to see all sales.",
+			    "Latest price  ·  " & FORMAT ( [Price Period], "MMM yyyy" ) & "     |     Latest sales  ·  " &
+			    IF ( ISBLANK ( [Sales Period] ), "Unavailable", FORMAT ( [Sales Period], "MMM yyyy" ) ) & "     |     Blank values indicate missing observations."
+			)
+		displayFolder: 09 Visual components
+		lineageTag: 6bb72677-6e88-5955-bbdf-15647f7706a4
+
+		annotation CatalogueID = V19
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

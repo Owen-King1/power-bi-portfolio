@@ -1,6 +1,6 @@
 # Navigation and page templates
 
-**Phase 8.4 approved · Phase 8.5 ready for review**
+**Phase 8.5 approved** · [Phase 8.6 components ready for review](components.md)
 
 Open [UKProperty.pbip](project/UKProperty.pbip). In Desktop edit mode, Ctrl-click the left menu buttons to follow their actions. Alternatively select the button and press Ctrl+Enter. The link text and icons are part of the embedded menu artwork. Native Power BI buttons above the artwork provide the destinations and accessible names.
 
@@ -11,11 +11,11 @@ Open [UKProperty.pbip](project/UKProperty.pbip). In Desktop edit mode, Ctrl-clic
 3. Open Methods & sources using the label or information icon. Back to report restores that page with the expanded menu.
 4. Select any of the eight destinations. Menu state belongs to each page independently.
 
-The controls use display bookmarks with data capture disabled. Reset filters and Reset inputs use the native clear-slicers action. These controls will have a visible effect once the corresponding slicers are in place.
+The controls use display bookmarks with data capture disabled. Reset filters and Reset inputs use the native clear-slicers action. The controls clear the live slicers on Overview and Explorer.
 
 ## Template structure
 
-Each 1280 × 720 page retains its original identifier. The report uses the [Pine & Copper theme](../../brand/theme.md). The page title, question, KPI spaces, chart headings, commentary and sources are editable text boxes. The approved wireframes below illustrate the intended finished pages. The templates currently contain layout spaces and guidance text. The figures shown in the wireframes are design examples.
+Each 1280 × 720 page retains its original identifier. The report uses the [Pine & Copper theme](../../brand/theme.md). The page title, question, KPI spaces, chart headings, commentary and sources are editable text boxes. The approved wireframes below illustrate the intended finished pages. Overview and Explorer now contain working components. The six other templates contain layout spaces and guidance text. The figures shown in the wireframes are design examples.
 
 ![Approved eight-page wireframes](wireframes.png)
 

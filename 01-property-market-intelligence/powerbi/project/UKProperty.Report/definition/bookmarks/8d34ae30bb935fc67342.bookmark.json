@@ -46,7 +46,10 @@
       "81728f6de3b3a38bbdc0",
       "fe54f073e35046b8bd30",
       "002293f2d0a9c0db4174",
-      "4f60f2b1be6075b4afd0"
+      "4f60f2b1be6075b4afd0",
+      "d725449174b466fc193d",
+      "2228ff0aa04e9d40fee3",
+      "25b7d9452800d4938a73"
     ]
   },
   "explorationState": {
@@ -132,12 +135,12 @@
           },
           "854500580f1241003099": {
             "singleVisual": {
-              "visualType": "textbox"
+              "visualType": "pivotTable"
             }
           },
           "5fa8596bbc2512f4676a": {
             "singleVisual": {
-              "visualType": "textbox"
+              "visualType": "card"
             }
           },
           "129b801df9ebda79df62": {
@@ -272,7 +275,7 @@
           },
           "1091166ea05aa171037c": {
             "singleVisual": {
-              "visualType": "textbox",
+              "visualType": "pivotTable",
               "display": {
                 "mode": "hidden"
               }
@@ -280,7 +283,7 @@
           },
           "d1ef4276440d197d4cf1": {
             "singleVisual": {
-              "visualType": "textbox",
+              "visualType": "card",
               "display": {
                 "mode": "hidden"
               }
@@ -316,6 +319,21 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "d725449174b466fc193d": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "2228ff0aa04e9d40fee3": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "25b7d9452800d4938a73": {
+            "singleVisual": {
+              "visualType": "slicer"
             }
           }
         }

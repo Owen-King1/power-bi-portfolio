@@ -4,7 +4,7 @@
   "position": {
     "x": 90,
     "y": 83,
-    "width": 1025,
+    "width": 110,
     "height": 40,
     "z": 1037,
     "tabOrder": 370
@@ -19,12 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which GB markets merit a closer look?",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#505958"
-                    }
+                    "value": "Filters"
                   }
                 ]
               }

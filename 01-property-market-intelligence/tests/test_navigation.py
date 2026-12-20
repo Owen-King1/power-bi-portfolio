@@ -62,7 +62,10 @@ def test_page_navigation(page):
                        if state["singleVisual"].get("display", {}).get("mode") != "hidden"}
     wide, slim, help_view = list(books)[:3]
     assert states[wide] == {k for k in visuals if not visuals[k].get("isHidden")}
-    assert sum(map(len, states.values())) == len(set.union(*states.values())) == len(visuals)
+    shared = states[wide] & states[slim]
+    assert shared == {k for k, v in visuals.items() if v["visual"]["visualType"] == "slicer"}
+    assert not states[help_view] & (states[wide] | states[slim])
+    assert set.union(*states.values()) == set(visuals)
     resources = {x["name"]: x["path"] for package in read(DEFINITION / "report.json")["resourcePackages"]
                  for x in package["items"] if x["type"] == "Image"}
     for state, visible in states.items():

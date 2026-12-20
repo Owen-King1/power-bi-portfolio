@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "570366df0ca6aaabda24",
+  "displayName": "Market detail",
+  "displayOption": "FitToPage",
+  "height": 200,
+  "width": 360,
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip",
+  "pageBinding": {
+    "name": "5bfa4be93a5184e7f992",
+    "type": "Tooltip"
+  }
+}

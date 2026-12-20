@@ -4,7 +4,7 @@
   "position": {
     "x": 90,
     "y": 83,
-    "width": 1025,
+    "width": 110,
     "height": 40,
     "z": 1032,
     "tabOrder": 320
@@ -19,12 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which observations support the comparison?",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#505958"
-                    }
+                    "value": "Filters"
                   }
                 ]
               }
