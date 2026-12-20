@@ -1,0 +1,70 @@
+/// One area and observation date per buyer type. Preserve partially reported metrics.
+table FactBuyerTypes
+	lineageTag: d73f19c5-88e6-4c1f-9a80-256c481a209a
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 489f6973-5d7f-4d81-a2f7-805484ce4490
+		sourceColumn: Date
+		summarizeBy: none
+		isHidden
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Area code'
+		dataType: string
+		lineageTag: 50370cd5-75a3-47b2-a97e-5ee6a0431a55
+		sourceColumn: AreaCode
+		summarizeBy: none
+		isHidden
+
+	column 'Period end'
+		dataType: dateTime
+		lineageTag: 34729636-d824-4bfc-8a94-d7396e560804
+		sourceColumn: PeriodEnd
+		summarizeBy: none
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Frequency'
+		dataType: string
+		lineageTag: 2b2fd21e-8462-4f4c-b866-51f728423007
+		sourceColumn: Frequency
+		summarizeBy: none
+
+	column 'Buyer type code'
+		dataType: string
+		lineageTag: fa2f88d2-ec3e-4f94-ae66-6b214b79d55d
+		sourceColumn: BuyerTypeCode
+		summarizeBy: none
+		isHidden
+
+	column 'Price GBP'
+		dataType: decimal
+		lineageTag: f4931e56-d11d-4643-a856-249e3a231dde
+		sourceColumn: Price
+		summarizeBy: none
+		formatString: "£"#,0.00
+
+	column 'House price index'
+		dataType: double
+		lineageTag: e19733c2-c81a-4689-ba48-c67890abcaf5
+		sourceColumn: Index
+		summarizeBy: none
+		formatString: 0.00
+
+	column 'Has price'
+		dataType: boolean
+		lineageTag: 671dd53b-dacd-4f69-ba49-884b013173b7
+		sourceColumn: HasPrice
+		summarizeBy: none
+
+	partition FactBuyerTypes = m
+		mode: import
+		queryGroup: '04 Facts'
+		source =
+			Table.SelectColumns(trBuyerTypes, {"Date", "AreaCode", "PeriodEnd", "Frequency", "BuyerTypeCode", "Price", "Index", "HasPrice"})
+
+	annotation PBI_ResultType = Table

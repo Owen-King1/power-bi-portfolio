@@ -4,6 +4,7 @@ param(
     [switch]$Staging,
     [switch]$Transformations,
     [switch]$Dimensions,
+    [switch]$Facts,
     [string]$DesktopBin = "$env:ProgramFiles\Microsoft Power BI Desktop\bin"
 )
 $ErrorActionPreference = 'Stop'
@@ -14,14 +15,14 @@ $db = [Microsoft.AnalysisServices.Tabular.TmdlSerializer]::DeserializeDatabaseFr
 $names = 'pGitHubOwner','pRepository','pGitHubRef','pDataFolder','pStartDate','cfgDataPath',
          'fnGetFile','fnReadCsv','fnReadJson','fnValidateSchema','fnApplyDataTypes'
 $suite = 'functions'
-if ($Staging -or $Transformations -or $Dimensions) {
+if ($Staging -or $Transformations -or $Dimensions -or $Facts) {
     $suite = 'staging'
     $stages = @($db.Model.Expressions | Where-Object { $_.QueryGroup.Folder -eq '02 Staging' })
     if ($stages.Count -ne 18) { throw "Expected 18 staging queries" }
     $names += $stages.Name
 }
 $expected = 18
-if ($Transformations -or $Dimensions) {
+if ($Transformations -or $Dimensions -or $Facts) {
     $suite = 'transformations'
     $expected = 13
     $derived = @($db.Model.Expressions | Where-Object { $_.QueryGroup.Folder -eq '02a Transformations' })
@@ -33,7 +34,7 @@ $parts = foreach ($name in $names) {
     if (!$expression) { throw "Missing expression $name" }
     "$name = " + $expression.Expression
 }
-if ($Dimensions) {
+if ($Dimensions -or $Facts) {
     $suite = 'dimensions'
     $expected = 6
     $derived = @($db.Model.Tables | Where-Object { $_.Name -like 'Dim*' })
@@ -41,6 +42,21 @@ if ($Dimensions) {
         $partition = $table.Partitions[0]
         if ($partition.QueryGroup.Folder -ne '03 Dimensions' -or $partition.Mode -ne 'Import') {
             throw "Check partition for $($table.Name)"
+        }
+        $parts += "$($table.Name) = " + $partition.Source.Expression
+    }
+}
+if ($Facts) {
+    $suite = 'facts'
+    $expected = 13
+    $derived = @($db.Model.Tables | Where-Object { $_.Name -like 'Fact*' })
+    foreach ($table in $derived) {
+        $partition = $table.Partitions[0]
+        $cols = ($table.Columns | ForEach-Object { '"' + $_.SourceColumn + '"' }) -join ', '
+        $source = 'tr' + $table.Name.Substring(4)
+        if ($partition.QueryGroup.Folder -ne '04 Facts' -or $partition.Mode -ne 'Import' -or
+            $partition.Source.Expression.Trim() -cne "Table.SelectColumns($source, {$cols})") {
+            throw "Check partition and field mapping for $($table.Name)"
         }
         $parts += "$($table.Name) = " + $partition.Source.Expression
     }
@@ -59,7 +75,7 @@ try {
     if ($result.Status -ne 'Passed' -or $result.RowCount -ne $expected) {
         throw "Power Query $suite checks failed: $($result.Error.Message)"
     }
-    if ($Transformations -or $Dimensions) {
+    if ($Transformations -or $Dimensions -or $Facts) {
         $result.Output | Format-Table Query,Rows,Verified
         $passed = @($result.Output | Where-Object { $_.Verified -eq $true } | ForEach-Object Query)
         if ($passed.Count -ne $expected -or (Compare-Object $derived.Name $passed)) {

@@ -1,0 +1,42 @@
+/// Monthly rent and index by area. Use the source geography directly.
+table FactRentalPrices
+	lineageTag: 86fc5928-0863-4a00-8a99-7e44b116d045
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: e69c50cc-984d-4747-9ea0-69537ba1e608
+		sourceColumn: Date
+		summarizeBy: none
+		isHidden
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Area code'
+		dataType: string
+		lineageTag: 88ed682c-6dfb-43c9-850e-295e6222c9fe
+		sourceColumn: AreaCode
+		summarizeBy: none
+		isHidden
+
+	column 'Monthly rent GBP'
+		dataType: decimal
+		lineageTag: 06a51bc8-8839-4e13-b64d-95fc6779a37d
+		sourceColumn: MonthlyRentGBP
+		summarizeBy: none
+		formatString: "£"#,0.00
+
+	column 'Rent index'
+		dataType: double
+		lineageTag: cb33f4cf-bf07-4f66-9dc2-ff2e277ff2ea
+		sourceColumn: RentIndex
+		summarizeBy: none
+		formatString: 0.00
+
+	partition FactRentalPrices = m
+		mode: import
+		queryGroup: '04 Facts'
+		source =
+			Table.SelectColumns(trRentalPrices, {"Date", "AreaCode", "MonthlyRentGBP", "RentIndex"})
+
+	annotation PBI_ResultType = Table

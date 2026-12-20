@@ -1,0 +1,83 @@
+/// One area and observation date per build status. Preserve partially reported metrics.
+table FactPropertyConditions
+	lineageTag: 6217c1dd-22ea-469b-91db-71ee9857e157
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 36afdfab-0164-44b8-8b29-3003958fca8f
+		sourceColumn: Date
+		summarizeBy: none
+		isHidden
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Area code'
+		dataType: string
+		lineageTag: 3e60f339-35df-4fc7-af3e-b2f2ced0c245
+		sourceColumn: AreaCode
+		summarizeBy: none
+		isHidden
+
+	column 'Period end'
+		dataType: dateTime
+		lineageTag: 2182c9dc-6445-4772-b2d7-bb4f4b138d29
+		sourceColumn: PeriodEnd
+		summarizeBy: none
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Frequency'
+		dataType: string
+		lineageTag: 109c6812-3230-45dd-a948-3696546462da
+		sourceColumn: Frequency
+		summarizeBy: none
+
+	column 'Build status code'
+		dataType: string
+		lineageTag: 65752000-676b-4ef0-bfce-73d2efe7d2ce
+		sourceColumn: BuildStatusCode
+		summarizeBy: none
+		isHidden
+
+	column 'Price GBP'
+		dataType: decimal
+		lineageTag: 12c2af50-4bc4-4a73-a6cf-ec2db9164802
+		sourceColumn: Price
+		summarizeBy: none
+		formatString: "£"#,0.00
+
+	column 'House price index'
+		dataType: double
+		lineageTag: 3b4554e4-074b-47f6-8eb8-2adfda76a3bf
+		sourceColumn: Index
+		summarizeBy: none
+		formatString: 0.00
+
+	column 'Has price'
+		dataType: boolean
+		lineageTag: d163816f-7f59-4e6f-8df2-b85e6d278003
+		sourceColumn: HasPrice
+		summarizeBy: none
+
+	column 'Sales volume'
+		dataType: int64
+		lineageTag: ad5913e6-b608-4a51-94a0-69630c958f0b
+		sourceColumn: SalesVolume
+		summarizeBy: none
+		formatString: #,0
+
+	column 'Has sales'
+		dataType: boolean
+		lineageTag: 5780aa7f-5b92-491e-8b3e-7b22a096806c
+		sourceColumn: HasSales
+		summarizeBy: none
+
+	partition FactPropertyConditions = m
+		mode: import
+		queryGroup: '04 Facts'
+		source =
+			Table.SelectColumns(trPropertyConditions, {"Date", "AreaCode", "PeriodEnd", "Frequency", "BuildStatusCode", "Price", "Index", "HasPrice", "SalesVolume", "HasSales"})
+
+	annotation PBI_ResultType = Table

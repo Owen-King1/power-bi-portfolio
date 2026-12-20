@@ -1,0 +1,85 @@
+/// Official HPI per area and observation date. Use published aggregate rows for benchmarks.
+table FactHousePrices
+	lineageTag: 9dc6b617-ce19-49e8-96e2-0a484e695d9c
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: fb1bf290-c4b2-4eaa-8b29-14e26af4addd
+		sourceColumn: Date
+		summarizeBy: none
+		isHidden
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Area code'
+		dataType: string
+		lineageTag: 8c01c100-5c75-4285-8c7a-9c4b5151a06f
+		sourceColumn: AreaCode
+		summarizeBy: none
+		isHidden
+
+	column 'Period end'
+		dataType: dateTime
+		lineageTag: f0d95fd9-f404-4b17-a256-76762ac4003e
+		sourceColumn: PeriodEnd
+		summarizeBy: none
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Frequency'
+		dataType: string
+		lineageTag: 3dc2ce92-a8e3-4cf5-8097-fb67797b9abc
+		sourceColumn: Frequency
+		summarizeBy: none
+
+	column 'Average price GBP'
+		dataType: decimal
+		lineageTag: 82d5cc58-bcfa-44a4-92c0-d955f74361c5
+		sourceColumn: AveragePrice
+		summarizeBy: none
+		formatString: "£"#,0.00
+
+	column 'House price index'
+		dataType: double
+		lineageTag: 9870211a-8a3b-40c5-a0e7-5641750609b5
+		sourceColumn: Index
+		summarizeBy: none
+		formatString: 0.00
+
+	column 'Seasonally adjusted price GBP'
+		dataType: decimal
+		lineageTag: d2da9fab-e07b-4700-8ef3-017c40642499
+		sourceColumn: AveragePriceSA
+		summarizeBy: none
+		formatString: "£"#,0.00
+
+	column 'Seasonally adjusted index'
+		dataType: double
+		lineageTag: 96a99b2a-2c88-416e-b905-3e2d6d023ff8
+		sourceColumn: IndexSA
+		summarizeBy: none
+		formatString: 0.00
+
+	column 'Monthly growth'
+		dataType: double
+		lineageTag: c7cede1d-fe11-40eb-a6d3-3b527768a08a
+		sourceColumn: MonthlyGrowth
+		summarizeBy: none
+		formatString: 0.00%
+
+	column 'Annual growth'
+		dataType: double
+		lineageTag: 3b938aaa-730e-4cb1-9809-4296d1b0b3e2
+		sourceColumn: AnnualGrowth
+		summarizeBy: none
+		formatString: 0.00%
+
+	partition FactHousePrices = m
+		mode: import
+		queryGroup: '04 Facts'
+		source =
+			Table.SelectColumns(trHousePrices, {"Date", "AreaCode", "PeriodEnd", "Frequency", "AveragePrice", "Index", "AveragePriceSA", "IndexSA", "MonthlyGrowth", "AnnualGrowth"})
+
+	annotation PBI_ResultType = Table

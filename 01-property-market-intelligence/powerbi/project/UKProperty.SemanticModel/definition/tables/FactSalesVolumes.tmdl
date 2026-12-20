@@ -1,0 +1,35 @@
+/// Published sales per area and month. Sum only across disjoint periods and geographies.
+table FactSalesVolumes
+	lineageTag: cf2b620f-2b22-43f7-913c-2cfebeb95e15
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 787ed883-ce4e-4494-b99f-99ab5788782e
+		sourceColumn: Date
+		summarizeBy: none
+		isHidden
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Area code'
+		dataType: string
+		lineageTag: 8c01c969-c9a8-47a8-95a3-b87ef4308597
+		sourceColumn: AreaCode
+		summarizeBy: none
+		isHidden
+
+	column 'Sales volume'
+		dataType: int64
+		lineageTag: 4e91d197-3e34-49b2-a525-069676a0122e
+		sourceColumn: SalesVolume
+		summarizeBy: none
+		formatString: #,0
+
+	partition FactSalesVolumes = m
+		mode: import
+		queryGroup: '04 Facts'
+		source =
+			Table.SelectColumns(trSalesVolumes, {"Date", "AreaCode", "SalesVolume"})
+
+	annotation PBI_ResultType = Table

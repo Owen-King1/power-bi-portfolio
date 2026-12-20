@@ -110,6 +110,21 @@ def check(root):
         if name == "DimDate":
             require("dataCategory: Time" in table and "hierarchy 'Calendar'" in table,
                     "Check calendar metadata")
+    require("queryGroup '04 Facts'" in lines, "Missing fact group")
+    for block in derived:
+        source = block.split()[0]
+        name = "Fact" + source[2:]
+        require(f"ref table {name}" in lines, f"Missing table reference for {name}")
+        table = (definition / "tables" / f"{name}.tmdl").read_text(encoding="utf-8-sig")
+        fields = [line.strip().removeprefix("sourceColumn: ") for line in table.splitlines()
+                  if line.strip().startswith("sourceColumn: ")]
+        require(fields and len(fields) == len(set(fields)) == table.count("summarizeBy: none"),
+                f"Check column uniqueness and aggregation defaults in {name}")
+        columns = ", ".join(json.dumps(field) for field in fields)
+        for token in (f"table {name}", f"partition {name} = m", "mode: import",
+                      "queryGroup: '04 Facts'", f"Table.SelectColumns({source}, {{{columns}}})"):
+            require(token in table, f"Check {name} projection and partition")
+    print("Verified thirteen fact partitions and field mappings.")
     print("Verified six dimension tables and their keys.")
     print("Verified seven shared functions and thirteen transformation references.")
     print("Verified five required Power Query parameters and the path query.")

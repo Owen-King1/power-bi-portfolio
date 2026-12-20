@@ -1,0 +1,28 @@
+/// Monthly national CPI index. Compute inflation from comparable index levels.
+table FactInflation
+	lineageTag: c7cbaaf6-447f-4f70-8d0c-b0c7b32f4d74
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: f055f8df-39e2-4f5a-814c-507a6a0f8dbc
+		sourceColumn: Date
+		summarizeBy: none
+		isHidden
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Consumer price index'
+		dataType: double
+		lineageTag: e27de2a6-2f94-4ee3-b748-09f022ebdd09
+		sourceColumn: CPI
+		summarizeBy: none
+		formatString: 0.00
+
+	partition FactInflation = m
+		mode: import
+		queryGroup: '04 Facts'
+		source =
+			Table.SelectColumns(trInflation, {"Date", "CPI"})
+
+	annotation PBI_ResultType = Table

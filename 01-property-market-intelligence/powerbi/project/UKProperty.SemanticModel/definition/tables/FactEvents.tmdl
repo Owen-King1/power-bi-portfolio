@@ -1,0 +1,34 @@
+/// One historical event per date and title with its source link.
+table FactEvents
+	lineageTag: c2fd97ee-58c8-4558-a381-addefbfe58bb
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 2e20d39f-3612-441a-925b-34671591b93a
+		sourceColumn: Date
+		summarizeBy: none
+		isHidden
+		formatString: dd MMM yyyy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Event'
+		dataType: string
+		lineageTag: 8be5bfa6-fc0e-4bb2-94a5-00a77838d47a
+		sourceColumn: Event
+		summarizeBy: none
+
+	column 'Source URL'
+		dataType: string
+		lineageTag: dc16c845-2141-4524-85b3-dd8196e32761
+		sourceColumn: Source
+		summarizeBy: none
+		dataCategory: WebUrl
+
+	partition FactEvents = m
+		mode: import
+		queryGroup: '04 Facts'
+		source =
+			Table.SelectColumns(trEvents, {"Date", "Event", "Source"})
+
+	annotation PBI_ResultType = Table
