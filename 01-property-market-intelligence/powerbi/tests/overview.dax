@@ -1,0 +1,39 @@
+-- Run in DAX query view with the shipped model and no report filters.
+-- These checks use reporting dates from the model, not a fixed release month.
+EVALUATE
+VAR _Leeds = TREATAS ( { "Leeds" }, DimGeography[Area] )
+VAR _NI = TREATAS ( { "N92000002" }, DimGeography[Area code] )
+VAR _Year = TREATAS ( { 2024 }, DimDate[Year] )
+VAR _Early = TREATAS ( { 2000 }, DimDate[Year] )
+VAR _Flat = TREATAS ( { "Flats and maisonettes" }, DimPropertyType[Property type] )
+VAR _End = CALCULATE ( [Price Period], _Leeds )
+VAR _Series = SUMMARIZECOLUMNS (
+    DimDate[Month start], _Leeds, "Local", [Overview Growth %], "UK", [Overview UK %]
+)
+VAR _Historic = SUMMARIZECOLUMNS (
+    DimDate[Month start], _Leeds, _Year, "Local", [Overview Growth %], "UK", [Overview UK %]
+)
+VAR _Quarterly = SUMMARIZECOLUMNS (
+    DimDate[Month start], _NI, _Year, "Local", [Overview Growth %], "UK", [Overview UK %]
+)
+VAR _National = SUMMARIZECOLUMNS ( DimDate[Month start], "Local", [Overview Growth %], "UK", [Overview UK %] )
+VAR _Nations = SUMMARIZECOLUMNS (
+    DimGeography[Area], TREATAS ( { "England", "Wales", "Scotland", "Northern Ireland" }, DimGeography[Area] ),
+    _Year, "Price", [Average Price GBP], "Annual", [Annual Growth %], "Gap", [UK Performance Gap pp]
+)
+VAR _Ranks = SUMMARIZECOLUMNS ( DimGeography[Area], "Pos", [Shortlist Position] )
+RETURN
+    UNION (
+        ROW ( "Check", "Rolling 60 months", "Pass", COUNTROWS ( _Series ) = 60 && MINX ( _Series, DimDate[Month start] ) = EDATE ( _End, -59 ) && MAXX ( _Series, DimDate[Month start] ) = _End ),
+        ROW ( "Check", "UK paired with local", "Pass", COUNTROWS ( FILTER ( _Series, ISBLANK ( [UK] ) || ISBLANK ( [Local] ) ) ) + 0 = 0 ),
+        ROW ( "Check", "Selected year replaces default", "Pass", COUNTROWS ( _Historic ) = 12 && YEAR ( MAXX ( _Historic, DimDate[Month start] ) ) = 2024 ),
+        ROW ( "Check", "NI quarter ends", "Pass", COUNTROWS ( _Quarterly ) = 4 && COUNTROWS ( FILTER ( _Quarterly, MOD ( MONTH ( DimDate[Month start] ), 3 ) <> 0 || ISBLANK ( [UK] ) ) ) + 0 = 0 ),
+        ROW ( "Check", "NI comparison label", "Pass", CONTAINSSTRING ( CALCULATE ( [Overview Growth Caption], _NI, _Year ), "QoQ" ) ),
+        ROW ( "Check", "National reset", "Pass", COUNTROWS ( _National ) = 60 && ISBLANK ( MAXX ( _National, [UK] ) ) ),
+        ROW ( "Check", "No prior year", "Pass", ISBLANK ( CALCULATE ( [Overview Growth %], _Early, _Leeds, DimDate[Month start] = DATE ( 2000, 12, 1 ) ) ) && CONTAINSSTRING ( CALCULATE ( [Overview Trend Label], _Early, _Leeds ), "prior-year" ) ),
+        ROW ( "Check", "Property type sales suppression", "Pass", CALCULATE ( [Sales Card], _Flat, _Leeds ) = "Unavailable" && CONTAINSSTRING ( CALCULATE ( [Overview Brief], _Flat, _Leeds ), "Clear property type" ) ),
+        ROW ( "Check", "All four nations", "Pass", COUNTROWS ( FILTER ( _Nations, [Price] > 0 && NOT ISBLANK ( [Annual] ) && NOT ISBLANK ( [Gap] ) ) ) = 4 ),
+        ROW ( "Check", "Selection explains score", "Pass", COUNTROWS ( FILTER ( _Ranks, CONTAINSSTRING ( [Overview Screening Note], "points" ) ) ) = 5 ),
+        ROW ( "Check", "Five ranked markets", "Pass", COUNTROWS ( _Ranks ) = 5 && MAXX ( _Ranks, [Pos] ) = 5 ),
+        ROW ( "Check", "Contribution on each row", "Pass", COUNTROWS ( FILTER ( _Ranks, CONTAINSSTRING ( [Overview Driver], "points" ) ) ) = 5 )
+    )

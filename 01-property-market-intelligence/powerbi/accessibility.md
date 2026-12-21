@@ -1,6 +1,6 @@
 # Accessibility and design standards
 
-**Phase 8.6 approved · Phase 8.7 ready for review**
+**Phase 8.7 and phase 8 approved**
 
 Open [UKProperty.pbip](project/UKProperty.pbip) and select Executive Overview. The current checks cover eight pages, 24 bookmark views and two hidden tooltip pages. Six pages still contain layout examples. Repeat the checks as their data visuals are added.
 

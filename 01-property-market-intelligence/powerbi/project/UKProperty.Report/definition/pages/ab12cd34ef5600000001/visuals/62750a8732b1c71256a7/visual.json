@@ -42,10 +42,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Annual Growth %"
+                  "Property": "Overview Growth %"
                 }
               },
-              "queryRef": "Report Measures.Annual Growth %",
+              "queryRef": "Report Measures.Overview Growth %",
               "nativeQueryRef": "Selected area",
               "displayName": "Selected area"
             },
@@ -57,10 +57,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "UK Annual Growth %"
+                  "Property": "Overview UK %"
                 }
               },
-              "queryRef": "Report Measures.UK Annual Growth %",
+              "queryRef": "Report Measures.Overview UK %",
               "nativeQueryRef": "UK",
               "displayName": "UK"
             }
@@ -149,7 +149,7 @@
       "dataPoint": [
         {
           "selector": {
-            "metadata": "Report Measures.Annual Growth %"
+            "metadata": "Report Measures.Overview Growth %"
           },
           "properties": {
             "fill": {
@@ -167,7 +167,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.UK Annual Growth %"
+            "metadata": "Report Measures.Overview UK %"
           },
           "properties": {
             "fill": {
@@ -187,7 +187,7 @@
       "lineStyles": [
         {
           "selector": {
-            "metadata": "Report Measures.Annual Growth %"
+            "metadata": "Report Measures.Overview Growth %"
           },
           "properties": {
             "strokeWidth": {
@@ -201,7 +201,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.UK Annual Growth %"
+            "metadata": "Report Measures.Overview UK %"
           },
           "properties": {
             "strokeWidth": {
@@ -273,7 +273,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Annual house price growth by month. Solid line for the selection, dashed line for the UK. Market Explorer provides the monthly values.'"
+                  "Value": "'Annual growth over the latest five years or selected year. Solid line for the selected area, dashed line for UK. Market Explorer has the monthly values.'"
                 }
               }
             },
@@ -378,8 +378,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Solid line for selection   /   Dashed line for UK'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Overview Trend Label"
                 }
               }
             },

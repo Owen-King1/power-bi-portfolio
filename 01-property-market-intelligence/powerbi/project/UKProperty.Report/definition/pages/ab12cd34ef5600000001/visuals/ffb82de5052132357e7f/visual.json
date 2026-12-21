@@ -227,7 +227,7 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "UK Caption"
+                  "Property": "Overview Gap Caption"
                 }
               }
             },
@@ -246,13 +246,6 @@
                       "Value": "'#505958'"
                     }
                   }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },

@@ -23,12 +23,12 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Market Reading"
+                  "Property": "Overview Brief"
                 }
               },
-              "queryRef": "Report Measures.Market Reading",
-              "nativeQueryRef": "Market Reading",
-              "displayName": "Market Reading"
+              "queryRef": "Report Measures.Overview Brief",
+              "nativeQueryRef": "Overview Brief",
+              "displayName": "Overview Brief"
             }
           ]
         }
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },

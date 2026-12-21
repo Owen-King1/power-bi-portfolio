@@ -5,7 +5,7 @@
     "x": 829,
     "y": 268,
     "width": 425,
-    "height": 333,
+    "height": 291,
     "z": 5016,
     "tabOrder": 169
   },
@@ -118,7 +118,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
@@ -369,7 +369,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Five highest ranked eligible GB markets. Annual sales below 500 indicate low volume. Area, year and property type filters do not change this list.'"
+                  "Value": "'Five GB markets, ranked independently of local filters. Select a row to see its largest score contribution below. Annual sales below 500 indicate low volume.'"
                 }
               }
             },

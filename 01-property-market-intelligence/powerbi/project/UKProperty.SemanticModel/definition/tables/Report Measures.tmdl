@@ -2027,6 +2027,136 @@ table 'Report Measures'
 
 		annotation CatalogueID = V20
 
+	/// Show the latest sixty months until a year is selected. Keep quarterly observations at their published dates.
+	measure 'Overview Window' =
+			VAR _Month = SELECTEDVALUE ( DimDate[Month start] )
+			VAR _End = CALCULATE ( [Price Period], REMOVEFILTERS ( DimDate ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _Month ) && NOT ISBLANK ( _End ) &&
+			        ( ISFILTERED ( DimDate[Year] ) || ( _Month > EDATE ( _End, -60 ) && _Month <= _End ) ), 1 )
+		formatString: 0
+		displayFolder: 10 Executive Overview
+		lineageTag: 35d23744-7fd0-5486-a57b-1f91f3e9e28f
+
+		annotation CatalogueID = O01
+
+	/// Annual change for months inside the display window.
+	measure 'Overview Growth %' =
+			IF ( [Overview Window] = 1, [Annual Growth %] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 10 Executive Overview
+		lineageTag: bd81ae87-a9ed-5b91-bb9d-7bf671e35242
+
+		annotation CatalogueID = O02
+
+	/// Match periods to the selection and omit a duplicate line for the national total.
+	measure 'Overview UK %' =
+			IF ( [Overview Window] = 1 && [Area Context] <> "K02000001" && NOT ISBLANK ( [Annual Growth %] ), [UK Annual Growth %] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 10 Executive Overview
+		lineageTag: 05c327b4-6443-5dd0-8a33-41f12e4994d8
+
+		annotation CatalogueID = O03
+
+	/// Identify the display window, benchmark and missing annual comparisons.
+	measure 'Overview Trend Label' =
+			VAR _End = [Price Period]
+			VAR _Window = IF ( ISFILTERED ( DimDate[Year] ), IF ( HASONEVALUE ( DimDate[Year] ), SELECTEDVALUE ( DimDate[Year] ) & "", "Selected years" ), "Five years to " & FORMAT ( _End, "MMM yyyy" ) )
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( _End ), "No prices for these filters. Try another year or property type.",
+			    ISBLANK ( [Annual Growth %] ), "Annual growth needs a prior-year observation. Try a later year.",
+			    [Area Context] = "K02000001", _Window & "   /   UK only. Select an area to compare.",
+			    _Window & "   /   Solid line for selection   /   Dashed line for UK"
+			)
+		displayFolder: 10 Executive Overview
+		lineageTag: e4d9fbdb-b1ad-5408-8a69-6ba22c5cb9c2
+
+		annotation CatalogueID = O04
+
+	/// Show verified HPI publication and model completion dates separately. Never infer these from download times.
+	measure 'Overview Data Note' =
+			VAR _Release = CALCULATE ( [Source Release Date], 'Explorer Metric'[KPI] = "Average Price GBP" )
+			VAR _Refresh = [Last Successful Refresh UTC]
+			RETURN "UK HPI and ONS    |    HPI release " & IF ( ISBLANK ( _Release ), "unverified", FORMAT ( _Release, "dd MMM yyyy" ) ) &
+			    "    |    Model refresh " & IF ( ISBLANK ( _Refresh ), "unverified", FORMAT ( _Refresh, "dd MMM yyyy HH:mm" ) & " UTC" ) &
+			    "    |    Recent prices may be revised"
+		displayFolder: 10 Executive Overview
+		lineageTag: 069f7847-a393-53a0-af1c-cab4ebff0bcf
+
+		annotation CatalogueID = O05
+
+	/// Keep the GB screening population independent of local chart filters.
+	measure 'Overview Screening Note' =
+			VAR _Peers = [Eligible Peer Count]
+			RETURN IF ( HASONEVALUE ( DimGeography[Area code] ),
+			    SELECTEDVALUE ( DimGeography[Area] ) & "   /   " & [Overview Driver],
+			    IF ( _Peers > 0,
+			    [Selected Strategy] & "   /   " & FORMAT ( _Peers, "#,0" ) & " eligible markets   /   All property types",
+			    "No eligible markets. Check screening coverage." ) )
+		displayFolder: 10 Executive Overview
+		lineageTag: 057fdc09-1d8e-5a90-b580-a9aefbecc718
+
+		annotation CatalogueID = O06
+
+	/// Show the selected annual rate and UK comparison on hover.
+	measure 'Overview Growth Detail' =
+			IF ( ISBLANK ( [Annual Growth %] ), "Annual comparison unavailable",
+			    "Area " & [Growth Card] & "    /    " & [UK Caption] )
+		displayFolder: 10 Executive Overview
+		lineageTag: 503d4719-0312-57ae-b472-98b52e36f2db
+
+		annotation CatalogueID = O07
+
+	/// Name the largest weighted contribution and break ties by component name.
+	measure 'Overview Driver' =
+			VAR _Scores = ADDCOLUMNS ( VALUES ( Factor[Component] ), "@Points", [Score Contribution] )
+			VAR _Best = TOPN ( 1, FILTER ( _Scores, NOT ISBLANK ( [@Points] ) ), [@Points], DESC, Factor[Component], ASC )
+			RETURN IF ( NOT ISBLANK ( [Screening Score] ),
+			    CONCATENATEX ( _Best, Factor[Component] & " adds " & FORMAT ( [@Points], "0.0" ) & " points" ),
+			    "Select one eligible market" )
+		displayFolder: 10 Executive Overview
+		lineageTag: ab55b447-dadc-5c81-921e-d847a7582576
+
+		annotation CatalogueID = O08
+
+	/// Use quarter-on-quarter comparisons for Northern Ireland and monthly changes elsewhere.
+	measure 'Overview Growth Caption' =
+			VAR _Quarter = [Area Context] = "N92000002"
+			VAR _Change = IF ( _Quarter, [Quarterly Growth %], [Monthly Growth %] )
+			RETURN IF ( ISBLANK ( [Price Period] ), "No observation",
+			    FORMAT ( [Price Period], "MMM yyyy" ) & IF ( NOT ISBLANK ( _Change ),
+			        "  ·  " & FORMAT ( _Change, "+0.0%;-0.0%;0.0%" ) & IF ( _Quarter, " QoQ", " MoM" ) ) )
+		displayFolder: 10 Executive Overview
+		lineageTag: a2979ff2-8c4d-54c3-ac77-4d9f55829004
+
+		annotation CatalogueID = O09
+
+	/// Label the benchmark month directly.
+	measure 'Overview Gap Caption' =
+			IF ( ISBLANK ( [UK Annual Growth %] ), "No UK comparison",
+			    FORMAT ( [Price Period], "MMM yyyy" ) & "  ·  UK " & FORMAT ( [UK Annual Growth %], "+0.0%;-0.0%;0.0%" ) )
+		displayFolder: 10 Executive Overview
+		lineageTag: b26e4602-d750-5ffd-931b-a74a0ea26e40
+
+		annotation CatalogueID = O10
+
+	/// Summarise relative growth and changes in trading activity without conflating reporting dates.
+	measure 'Overview Brief' =
+			VAR _Sales = [Sales Change %]
+			VAR _Area = SELECTEDVALUE ( DimGeography[Area], "United Kingdom" )
+			VAR _Gap = ROUND ( [UK Performance Gap pp], 1 )
+			VAR _Text = _Area & "   |   Annual growth " &
+			    IF ( _Gap = 0, "in line with UK", FORMAT ( ABS ( _Gap ), "0.0" ) & " pp " & IF ( _Gap > 0, "above", "below" ) & " UK" )
+			RETURN IF ( ISBLANK ( [UK Performance Gap pp] ) || [Area Context] = "K02000001",
+			    [Market Reading],
+			    _Text & IF ( NOT ISBLANK ( _Sales ), "   |   Sales " & FORMAT ( _Sales, "+0.0%;-0.0%;0.0%" ) &
+			        " YoY to " & FORMAT ( [Sales Period], "MMM yyyy" ),
+			        IF ( [Segment Context] = "Type", "   |   Clear property type for sales" ) ) )
+		displayFolder: 10 Executive Overview
+		lineageTag: e910a469-8f3f-5ba7-9a0b-7b637e5d25dc
+
+		annotation CatalogueID = O11
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

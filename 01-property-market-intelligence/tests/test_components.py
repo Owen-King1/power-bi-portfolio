@@ -44,7 +44,7 @@ def test_component_interactions():
             view = [v for v in items if bool(v.get("isHidden")) == hidden]
             types = [v["visual"]["visualType"] for v in view]
             if page == ORDER[0]:
-                assert types.count("card") == 5
+                assert types.count("card") == 7
                 assert types.count("lineChart") == types.count("tableEx") == 1
                 table, = [v["name"] for v in view if v["visual"]["visualType"] == "tableEx"]
                 links = read(PAGES / page / "page.json")["visualInteractions"]

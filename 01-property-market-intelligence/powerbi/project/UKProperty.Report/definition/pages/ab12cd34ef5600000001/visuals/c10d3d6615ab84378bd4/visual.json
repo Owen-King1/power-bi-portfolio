@@ -143,7 +143,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Annual change in the house price index. The caption compares with the previous month when available.'"
+                  "Value": "'Annual change in the house price index. The caption shows monthly change or quarterly change for Northern Ireland.'"
                 }
               }
             },
@@ -227,7 +227,7 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Growth Caption"
+                  "Property": "Overview Growth Caption"
                 }
               }
             },
@@ -246,13 +246,6 @@
                       "Value": "'#505958'"
                     }
                   }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
