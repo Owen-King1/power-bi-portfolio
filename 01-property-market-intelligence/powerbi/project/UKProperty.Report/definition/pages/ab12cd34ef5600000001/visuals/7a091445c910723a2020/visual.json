@@ -99,11 +99,18 @@
             "singleSelect": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "strictSingleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectAllCheckboxEnabled": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -202,7 +209,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Property type. Select a category or clear for all properties and sales volumes.'"
+                  "Value": "'Property type. Select one or several. A subset uses equal weights. Clear or choose all four for published totals.'"
                 }
               }
             },

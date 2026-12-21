@@ -42,10 +42,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Average Price GBP"
+                  "Property": "Month Price"
                 }
               },
-              "queryRef": "Report Measures.Average Price GBP",
+              "queryRef": "Report Measures.Month Price",
               "nativeQueryRef": "Average price",
               "displayName": "Average price"
             },
@@ -57,10 +57,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Annual Growth %"
+                  "Property": "Month Rate"
                 }
               },
-              "queryRef": "Report Measures.Annual Growth %",
+              "queryRef": "Report Measures.Month Rate",
               "nativeQueryRef": "Growth",
               "displayName": "Growth"
             },
@@ -72,10 +72,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "UK Annual Growth %"
+                  "Property": "Month Benchmark"
                 }
               },
-              "queryRef": "Report Measures.UK Annual Growth %",
+              "queryRef": "Report Measures.Month Benchmark",
               "nativeQueryRef": "UK growth",
               "displayName": "UK growth"
             },
@@ -87,10 +87,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "UK Performance Gap pp"
+                  "Property": "Month Gap"
                 }
               },
-              "queryRef": "Report Measures.UK Performance Gap pp",
+              "queryRef": "Report Measures.Month Gap",
               "nativeQueryRef": "Gap to UK",
               "displayName": "Gap to UK"
             },
@@ -102,12 +102,12 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Monthly Sales"
+                  "Property": "Area Monthly Sales"
                 }
               },
-              "queryRef": "Report Measures.Monthly Sales",
-              "nativeQueryRef": "Sales",
-              "displayName": "Sales"
+              "queryRef": "Report Measures.Area Monthly Sales",
+              "nativeQueryRef": "Sales (all)",
+              "displayName": "Sales (all)"
             },
             {
               "field": {
@@ -117,10 +117,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Coverage Status"
+                  "Property": "Month Coverage"
                 }
               },
-              "queryRef": "Report Measures.Coverage Status",
+              "queryRef": "Report Measures.Month Coverage",
               "nativeQueryRef": "Coverage",
               "displayName": "Coverage"
             }
@@ -237,7 +237,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.Coverage Status",
+            "metadata": "Report Measures.Month Coverage",
             "data": [
               {
                 "dataViewWildcard": {
@@ -257,7 +257,7 @@
                           "Entity": "Report Measures"
                         }
                       },
-                      "Property": "Coverage Ink"
+                      "Property": "Month Colour"
                     }
                   }
                 }
@@ -267,7 +267,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.UK Performance Gap pp",
+            "metadata": "Report Measures.Month Gap",
             "data": [
               {
                 "dataViewWildcard": {
@@ -287,7 +287,7 @@
                           "Entity": "Report Measures"
                         }
                       },
-                      "Property": "Gap Ink"
+                      "Property": "Month Gap Ink"
                     }
                   }
                 }
@@ -346,7 +346,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.Average Price GBP"
+            "metadata": "Report Measures.Month Price"
           },
           "properties": {
             "value": {
@@ -360,7 +360,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.Annual Growth %"
+            "metadata": "Report Measures.Month Rate"
           },
           "properties": {
             "value": {
@@ -374,7 +374,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.UK Annual Growth %"
+            "metadata": "Report Measures.Month Benchmark"
           },
           "properties": {
             "value": {
@@ -388,7 +388,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.UK Performance Gap pp"
+            "metadata": "Report Measures.Month Gap"
           },
           "properties": {
             "value": {
@@ -402,7 +402,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.Monthly Sales"
+            "metadata": "Report Measures.Area Monthly Sales"
           },
           "properties": {
             "value": {
@@ -416,7 +416,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.Coverage Status"
+            "metadata": "Report Measures.Month Coverage"
           },
           "properties": {
             "value": {

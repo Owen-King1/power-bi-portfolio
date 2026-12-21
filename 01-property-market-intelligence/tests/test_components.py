@@ -48,7 +48,9 @@ def test_component_interactions():
                 assert types.count("lineChart") == types.count("tableEx") == 1
                 table, = [v["name"] for v in view if v["visual"]["visualType"] == "tableEx"]
                 links = read(PAGES / page / "page.json")["visualInteractions"]
-                assert filters <= {l["source"] for l in links
+                type_filter, = [i["name"] for i in items if i["name"] in filters
+                                and "DimPropertyType" in str(i["visual"]["query"])]
+                assert filters - {type_filter} == filters & {l["source"] for l in links
                                    if l["target"] == table and l["type"] == "NoFilter"}
             else:
                 assert types.count("pivotTable") == 1

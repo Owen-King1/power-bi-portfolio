@@ -23,12 +23,12 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Sales Card"
+                  "Property": "Activity Value"
                 }
               },
-              "queryRef": "Report Measures.Sales Card",
-              "nativeQueryRef": "Sales over 12 months",
-              "displayName": "Sales over 12 months"
+              "queryRef": "Report Measures.Activity Value",
+              "nativeQueryRef": "Activity",
+              "displayName": "Activity"
             }
           ]
         }
@@ -62,7 +62,7 @@
                           "Entity": "Report Measures"
                         }
                       },
-                      "Property": "Sales Ink"
+                      "Property": "Activity Colour"
                     }
                   }
                 }
@@ -143,7 +143,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales over twelve months across all property types. Changes with area and year only. The caption shows the end month and annual change.'"
+                  "Value": "'Twelve-month price change for filtered types with total area sales below the title. With no type filter, shows annual sales across all types.'"
                 }
               }
             },
@@ -169,8 +169,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'12-month sales · All types'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Activity Heading"
                 }
               }
             },
@@ -227,7 +232,7 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Sales Caption"
+                  "Property": "Activity Detail"
                 }
               }
             },

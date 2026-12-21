@@ -847,6 +847,20 @@
           "zIndex": 59,
           "nodeType": "Table",
           "expanded": true
+        },
+        {
+          "location": {
+            "x": 670,
+            "y": 4375
+          },
+          "nodeIndex": "Type Screen",
+          "size": {
+            "height": 310,
+            "width": 260
+          },
+          "zIndex": 60,
+          "nodeType": "Table",
+          "expanded": true
         }
       ],
       "name": "All tables",

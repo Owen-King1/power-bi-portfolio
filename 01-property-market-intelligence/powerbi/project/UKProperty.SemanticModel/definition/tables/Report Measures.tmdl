@@ -19,7 +19,7 @@ table 'Report Measures'
 
 		annotation CatalogueID = M01
 
-	/// Identify one category on one axis or all properties when no segment is filtered.
+	/// Allow property sets on one axis. All four types use the published headline.
 	measure 'Segment Context' =
 			VAR ByType = ISCROSSFILTERED ( DimPropertyType )
 			VAR ByBuyer = ISCROSSFILTERED ( DimBuyerType )
@@ -31,7 +31,8 @@ table 'Report Measures'
 			        TRUE (),
 			        Axes = 0, "All",
 			        Axes > 1, BLANK (),
-			        ByType && HASONEVALUE ( DimPropertyType[Property type code] ), "Type",
+			        ByType && COUNTROWS ( DimPropertyType ) = COUNTROWS ( ALL ( DimPropertyType ) ), "All",
+			        ByType && COUNTROWS ( DimPropertyType ) > 0, "Type",
 			        ByBuyer && HASONEVALUE ( DimBuyerType[Buyer type code] ), "Buyer",
 			        ByMethod && HASONEVALUE ( DimPurchaseMethod[Purchase method code] ), "Method",
 			        ByBuild && HASONEVALUE ( DimBuildStatus[Build status code] ), "Build"
@@ -42,18 +43,21 @@ table 'Report Measures'
 
 		annotation CatalogueID = M02
 
-	/// Read the exact official price at one area, segment and month. Require one fact row.
+	/// For a subset, average the published prices only with one nonblank row per selected type.
 	measure 'Price Observation GBP' =
 			VAR AreaCode = [Area Context]
 			VAR Segment = [Segment Context]
 			RETURN
 			    IF (
-			        NOT ISBLANK ( AreaCode ) && HASONEVALUE ( DimDate[Month start] ),
+			        NOT ISBLANK ( AreaCode ) && MIN ( DimDate[Month start] ) = MAX ( DimDate[Month start] ),
 			        CALCULATE (
 			            SWITCH (
 			                Segment,
 			                "All", IF ( COUNTROWS ( FactHousePrices ) = 1, SELECTEDVALUE ( FactHousePrices[Average price GBP] ) ),
-			                "Type", IF ( COUNTROWS ( FactPropertyPrices ) = 1, SELECTEDVALUE ( FactPropertyPrices[Price GBP] ) ),
+			                "Type",
+			                    VAR _N = COUNTROWS ( DimPropertyType )
+			                    RETURN IF ( COUNTROWS ( FactPropertyPrices ) = _N &&
+			                        COUNTA ( FactPropertyPrices[Price GBP] ) = _N, AVERAGE ( FactPropertyPrices[Price GBP] ) ),
 			                "Buyer", IF ( COUNTROWS ( FactBuyerTypes ) = 1, SELECTEDVALUE ( FactBuyerTypes[Price GBP] ) ),
 			                "Method", IF ( COUNTROWS ( FactPurchaseMethods ) = 1, SELECTEDVALUE ( FactPurchaseMethods[Price GBP] ) ),
 			                "Build", IF ( COUNTROWS ( FactPropertyConditions ) = 1, SELECTEDVALUE ( FactPropertyConditions[Price GBP] ) )
@@ -68,18 +72,21 @@ table 'Report Measures'
 
 		annotation CatalogueID = M03
 
-	/// Read the matching unadjusted index at one reference date.
+	/// Average complete sets of unadjusted type indices before computing changes.
 	measure 'Index Observation' =
 			VAR AreaCode = [Area Context]
 			VAR Segment = [Segment Context]
 			RETURN
 			    IF (
-			        NOT ISBLANK ( AreaCode ) && HASONEVALUE ( DimDate[Month start] ),
+			        NOT ISBLANK ( AreaCode ) && MIN ( DimDate[Month start] ) = MAX ( DimDate[Month start] ),
 			        CALCULATE (
 			            SWITCH (
 			                Segment,
 			                "All", IF ( COUNTROWS ( FactHousePrices ) = 1, SELECTEDVALUE ( FactHousePrices[House price index] ) ),
-			                "Type", IF ( COUNTROWS ( FactPropertyPrices ) = 1, SELECTEDVALUE ( FactPropertyPrices[House price index] ) ),
+			                "Type",
+			                    VAR _N = COUNTROWS ( DimPropertyType )
+			                    RETURN IF ( COUNTROWS ( FactPropertyPrices ) = _N &&
+			                        COUNTA ( FactPropertyPrices[House price index] ) = _N, AVERAGE ( FactPropertyPrices[House price index] ) ),
 			                "Buyer", IF ( COUNTROWS ( FactBuyerTypes ) = 1, SELECTEDVALUE ( FactBuyerTypes[House price index] ) ),
 			                "Method", IF ( COUNTROWS ( FactPurchaseMethods ) = 1, SELECTEDVALUE ( FactPurchaseMethods[House price index] ) ),
 			                "Build", IF ( COUNTROWS ( FactPropertyConditions ) = 1, SELECTEDVALUE ( FactPropertyConditions[House price index] ) )
@@ -157,7 +164,10 @@ table 'Report Measures'
 			            SWITCH (
 			                Segment,
 			                "All", IF ( COUNTROWS ( FactHousePrices ) = 1, SELECTEDVALUE ( FactHousePrices[Frequency] ) ),
-			                "Type", IF ( COUNTROWS ( FactPropertyPrices ) = 1, SELECTEDVALUE ( FactPropertyPrices[Frequency] ) ),
+			                "Type",
+			                    VAR _N = COUNTROWS ( DimPropertyType )
+			                    RETURN IF ( COUNTROWS ( FactPropertyPrices ) = _N &&
+			                        COUNTA ( FactPropertyPrices[Frequency] ) = _N, SELECTEDVALUE ( FactPropertyPrices[Frequency] ) ),
 			                "Buyer", IF ( COUNTROWS ( FactBuyerTypes ) = 1, SELECTEDVALUE ( FactBuyerTypes[Frequency] ) ),
 			                "Method", IF ( COUNTROWS ( FactPurchaseMethods ) = 1, SELECTEDVALUE ( FactPurchaseMethods[Frequency] ) ),
 			                "Build", IF ( COUNTROWS ( FactPropertyConditions ) = 1, SELECTEDVALUE ( FactPropertyConditions[Frequency] ) )
@@ -177,7 +187,7 @@ table 'Report Measures'
 			VAR Segment = [Segment Context]
 			RETURN
 			    IF (
-			        NOT ISBLANK ( AreaCode ) && HASONEVALUE ( DimDate[Month start] ),
+			        NOT ISBLANK ( AreaCode ) && MIN ( DimDate[Month start] ) = MAX ( DimDate[Month start] ),
 			        CALCULATE (
 			            SWITCH (
 			                Segment,
@@ -1951,7 +1961,7 @@ table 'Report Measures'
 
 	/// Return only shortlisted scores.
 	measure 'Listed Score' =
-			IF ( NOT ISBLANK ( [Shortlist Position] ), [Screening Score] )
+			IF ( NOT ISBLANK ( [Overview Rank] ), [Overview Score] )
 		formatString: 0.0
 		displayFolder: 09 Visual components
 		lineageTag: 231f0a56-a67c-51d8-9513-d2f7ad2e7c3c
@@ -1960,7 +1970,7 @@ table 'Report Measures'
 
 	/// Return only shortlisted prices.
 	measure 'Listed Price' =
-			IF ( NOT ISBLANK ( [Shortlist Position] ), [Screening Price GBP] )
+			IF ( NOT ISBLANK ( [Overview Rank] ), [Overview Screen Price] )
 		formatString: £#,0
 		displayFolder: 09 Visual components
 		lineageTag: 0e54f170-4e31-5c32-a45f-70bcaedf42a0
@@ -1969,7 +1979,7 @@ table 'Report Measures'
 
 	/// Flag low sales volumes for shortlisted markets only.
 	measure 'Volume Ink' =
-			IF ( NOT ISBLANK ( [Shortlist Position] ), IF ( [Thin Market Flag] = TRUE (), "#A34E24", "#006E69" ) )
+			IF ( NOT ISBLANK ( [Overview Rank] ), IF ( [Thin Market Flag] = TRUE (), "#A34E24", "#006E69" ) )
 		displayFolder: 09 Visual components
 		lineageTag: 080c0135-aed4-500f-8c7a-4cd4cf982a41
 
@@ -1977,7 +1987,7 @@ table 'Report Measures'
 
 	/// State the screening date and flag meaning.
 	measure 'Shortlist Caption' =
-			"GB  ·  " & FORMAT ( [Screening Period], "MMM yyyy" ) & "  ·  Annual sales below 500 flag low volume"
+			"GB  ·  " & FORMAT ( [Screening Period], "MMM yyyy" ) & "  ·  Sales cover all types (<500 is low)"
 		displayFolder: 09 Visual components
 		lineageTag: 6650c45b-2f39-5975-9297-509529fc858c
 
@@ -1989,7 +1999,7 @@ table 'Report Measures'
 			    ISBLANK ( [Average Price GBP] ) && ISBLANK ( [Monthly Sales] ), BLANK (),
 			    ISBLANK ( [Average Price GBP] ), "Price unavailable",
 			    ISBLANK ( [Annual Growth %] ), "No prior year",
-			    [Segment Context] <> "All", "Sales by type unavailable",
+			    [Segment Context] <> "All", IF ( ISBLANK ( [Area Monthly Sales] ), "Sales unavailable", "All-type sales" ),
 			    ISBLANK ( [Monthly Sales] ), "Sales unavailable",
 			    "Available"
 			)
@@ -2010,7 +2020,7 @@ table 'Report Measures'
 	measure 'Coverage Note' =
 			SWITCH ( TRUE (),
 			    ISBLANK ( [Price Period] ), "No prices for this selection. Try a different area, year or property type.",
-			    [Segment Context] <> "All", "Sales volumes are unavailable by property type. Clear the property type to see all sales.",
+			    [Segment Context] <> "All", [Type Label] & "   /   Sales are area totals across all types. Growth uses the selected indices.",
 			    "Latest price  ·  " & FORMAT ( [Price Period], "MMM yyyy" ) & "     |     Latest sales  ·  " &
 			    IF ( ISBLANK ( [Sales Period] ), "Unavailable", FORMAT ( [Sales Period], "MMM yyyy" ) ) & "     |     Blank values indicate missing observations."
 			)
@@ -2024,7 +2034,7 @@ table 'Report Measures'
 			VAR _Thin = [Thin Market Flag]
 			RETURN
 			    IF (
-			        NOT ISBLANK ( [Shortlist Position] ),
+			        NOT ISBLANK ( [Overview Rank] ),
 			        SWITCH ( TRUE (), ISBLANK ( _Thin ), "N/A", _Thin, "<500", "500+" )
 			    )
 		displayFolder: 09 Visual components
@@ -2070,8 +2080,8 @@ table 'Report Measures'
 			RETURN SWITCH ( TRUE (),
 			    ISBLANK ( _End ), "No prices for these filters. Try another year or property type.",
 			    ISBLANK ( [Annual Growth %] ), "Annual growth needs a prior-year observation. Try a later year.",
-			    [Area Context] = "K02000001", _Window & "   /   UK only. Select an area to compare.",
-			    _Window & "   /   Solid line for selection   /   Dashed line for UK"
+			    [Area Context] = "K02000001", _Window & "  /  " & [Type Label] & "  /  UK only",
+			    _Window & "  /  " & [Type Label] & "  /  Solid local, dashed UK"
 			)
 		displayFolder: 10 Executive Overview
 		lineageTag: e4d9fbdb-b1ad-5408-8a69-6ba22c5cb9c2
@@ -2092,11 +2102,11 @@ table 'Report Measures'
 
 	/// Keep the GB screening population independent of local chart filters.
 	measure 'Overview Screening Note' =
-			VAR _Peers = [Eligible Peer Count]
+			VAR _Peers = [Overview Eligible]
 			RETURN IF ( HASONEVALUE ( DimGeography[Area code] ),
 			    SELECTEDVALUE ( DimGeography[Area] ) & "   /   " & [Overview Driver],
 			    IF ( _Peers > 0,
-			    [Selected Strategy] & "   /   " & FORMAT ( _Peers, "#,0" ) & " eligible markets   /   All property types",
+			    [Selected Strategy] & "   /   " & FORMAT ( _Peers, "#,0" ) & " markets   /   " & [Type Label],
 			    "No eligible markets. Check screening coverage." ) )
 		displayFolder: 10 Executive Overview
 		lineageTag: 057fdc09-1d8e-5a90-b580-a9aefbecc718
@@ -2114,9 +2124,9 @@ table 'Report Measures'
 
 	/// Name the largest weighted contribution and break ties by component name.
 	measure 'Overview Driver' =
-			VAR _Scores = ADDCOLUMNS ( VALUES ( Factor[Component] ), "@Points", [Score Contribution] )
+			VAR _Scores = ADDCOLUMNS ( VALUES ( Factor[Component] ), "@Points", [Type Contribution] )
 			VAR _Best = TOPN ( 1, FILTER ( _Scores, NOT ISBLANK ( [@Points] ) ), [@Points], DESC, Factor[Component], ASC )
-			RETURN IF ( NOT ISBLANK ( [Screening Score] ),
+			RETURN IF ( NOT ISBLANK ( [Overview Score] ),
 			    CONCATENATEX ( _Best, Factor[Component] & " adds " & FORMAT ( [@Points], "0.0" ) & " points" ),
 			    "Select one eligible market" )
 		displayFolder: 10 Executive Overview
@@ -2162,6 +2172,233 @@ table 'Report Measures'
 		lineageTag: e910a469-8f3f-5ba7-9a0b-7b637e5d25dc
 
 		annotation CatalogueID = O11
+
+	/// Label the scope including the equal-weight convention.
+	measure 'Type Label' =
+			SWITCH ( TRUE (),
+			    [Segment Context] <> "Type", "All property types",
+			    HASONEVALUE ( DimPropertyType[Property type] ), SELECTEDVALUE ( DimPropertyType[Property type] ),
+			    FORMAT ( COUNTROWS ( DimPropertyType ), "0" ) & " types · equal weight"
+			)
+		displayFolder: 11 Property selections
+		lineageTag: b5fd4dbc-ce05-5d1d-bcbb-e55612cbcfab
+
+		annotation CatalogueID = P01
+
+	/// Mean within-type percentile times the active strategy weight.
+	measure 'Type Contribution' =
+			IF ( [Segment Context] <> "Type", [Score Contribution],
+			    VAR _Code = SELECTEDVALUE ( DimGeography[Area code] )
+			    VAR _Selected = VALUES ( DimPropertyType[Property type code] )
+			    VAR _Rows = FILTER ( ALL ( 'Type Screen' ), 'Type Screen'[Code] = _Code && 'Type Screen'[Category] IN _Selected )
+			    VAR _Value = SWITCH ( SELECTEDVALUE ( Factor[Component] ),
+			        "Growth", AVERAGEX ( _Rows, 'Type Screen'[Growth] ),
+			        "Affordability", AVERAGEX ( _Rows, 'Type Screen'[Affordability] ),
+			        "Activity", AVERAGEX ( _Rows, 'Type Screen'[Activity] ),
+			        "Stability", AVERAGEX ( _Rows, 'Type Screen'[Stability] ),
+			        "Momentum", AVERAGEX ( _Rows, 'Type Screen'[Momentum] ) )
+			    RETURN IF ( COUNTROWS ( _Rows ) = COUNTROWS ( _Selected ), DIVIDE ( _Value * [Factor Weight %], [Active Weight %] ) )
+			)
+		formatString: 0.00
+		displayFolder: 11 Property selections
+		lineageTag: 076b1efc-94e5-52b2-bae8-03b19dce96ec
+
+		annotation CatalogueID = P02
+
+	/// Count only areas with full coverage of the selected set.
+	measure 'Overview Eligible' =
+			VAR _Selected = VALUES ( DimPropertyType[Property type code] )
+			VAR _Allowed = CALCULATETABLE ( VALUES ( DimGeography[Area code] ), REMOVEFILTERS ( DimGeography ) )
+			VAR _Rows = FILTER ( ALL ( 'Type Screen' ), 'Type Screen'[Category] IN _Selected && 'Type Screen'[Code] IN _Allowed )
+			VAR _Full = FILTER ( GROUPBY ( _Rows, 'Type Screen'[Code], "@N", COUNTX ( CURRENTGROUP (), 1 ) ), [@N] = COUNTROWS ( _Selected ) )
+			RETURN IF ( [Segment Context] = "Type", COUNTROWS ( _Full ) + 0, [Eligible Peer Count] )
+		formatString: 0
+		displayFolder: 11 Property selections
+		lineageTag: 74f4dbd7-4de3-505f-8298-739f1b9ad3f4
+
+		annotation CatalogueID = P03
+
+	/// Top five for the selection, breaking equal scores by official area code.
+	measure 'Overview Rank' =
+			VAR _Selected = VALUES ( DimPropertyType[Property type code] )
+			VAR _Allowed = CALCULATETABLE ( VALUES ( DimGeography[Area code] ), REMOVEFILTERS ( DimGeography ) )
+			VAR _Rows = FILTER ( ALL ( 'Type Screen' ), 'Type Screen'[Category] IN _Selected && 'Type Screen'[Code] IN _Allowed )
+			VAR _W0 = CALCULATE ( [Factor Weight %], Factor[Component] = "Growth" )
+			VAR _W1 = CALCULATE ( [Factor Weight %], Factor[Component] = "Affordability" )
+			VAR _W2 = CALCULATE ( [Factor Weight %], Factor[Component] = "Activity" )
+			VAR _W3 = CALCULATE ( [Factor Weight %], Factor[Component] = "Stability" )
+			VAR _W4 = CALCULATE ( [Factor Weight %], Factor[Component] = "Momentum" )
+			VAR _Total = [Active Weight %]
+			VAR _Code = SELECTEDVALUE ( DimGeography[Area code] )
+			VAR _Scores = FILTER (
+			    GROUPBY ( _Rows, 'Type Screen'[Code], "@N", COUNTX ( CURRENTGROUP (), 1 ),
+			        "@Points", AVERAGEX ( CURRENTGROUP (), 'Type Screen'[Growth] * _W0 + 'Type Screen'[Affordability] * _W1 + 'Type Screen'[Activity] * _W2 + 'Type Screen'[Stability] * _W3 + 'Type Screen'[Momentum] * _W4 ) ),
+			    [@N] = COUNTROWS ( _Selected )
+			)
+			VAR _Best = TOPN ( 5, _Scores, [@Points], DESC, 'Type Screen'[Code], ASC )
+			VAR _Own = MAXX ( FILTER ( _Best, 'Type Screen'[Code] = _Code ), [@Points] )
+			RETURN IF ( [Segment Context] <> "Type", [Shortlist Position],
+			    IF ( _Total > 0 && NOT ISBLANK ( _Own ), 1 + COUNTROWS ( FILTER ( _Best,
+			        [@Points] > _Own || ( [@Points] = _Own && 'Type Screen'[Code] < _Code ) ) ) )
+			)
+		formatString: 0
+		displayFolder: 11 Property selections
+		lineageTag: 0dade5aa-2764-5555-af1e-dec15e8b7428
+
+		annotation CatalogueID = P04
+
+	/// Selected price at the common GB screening date.
+	measure 'Overview Screen Price' =
+			VAR _At = [Screening Period]
+			RETURN IF ( NOT ISBLANK ( _At ),
+			    CALCULATE ( [Price Observation GBP], REMOVEFILTERS ( DimDate ), DimDate[Date] = _At ) )
+		formatString: £#,0
+		displayFolder: 11 Property selections
+		lineageTag: b4feb4f9-b287-5247-af0c-69318d1ef697
+
+		annotation CatalogueID = P05
+
+	/// Preserve the national model on reset. Average the selected type scores otherwise.
+	measure 'Overview Score' =
+			IF ( [Segment Context] <> "Type", [Screening Score],
+			    SUMX ( ALL ( Factor ), [Type Contribution] ) )
+		formatString: 0.0
+		displayFolder: 11 Property selections
+		lineageTag: 1745b4f3-47f9-5225-908a-4ce2eedb0b8e
+
+		annotation CatalogueID = P06
+
+	/// Area activity across all property types.
+	measure 'Area Monthly Sales' =
+			IF ( SELECTEDVALUE ( DimDate[In reporting window] ), CALCULATE ( [Sales Observation], REMOVEFILTERS ( DimPropertyType ) ) )
+		formatString: #,0
+		displayFolder: 11 Property selections
+		lineageTag: 987446f3-4a2a-507e-9012-a36895305659
+
+		annotation CatalogueID = P07
+
+	/// Pound change in selected average price over twelve months.
+	measure 'Overview Price Move' =
+			VAR _At = [Price Period]
+			VAR _Now = [Average Price GBP]
+			VAR _Then = CALCULATE ( [Price Observation GBP], REMOVEFILTERS ( DimDate ), DimDate[Date] = EDATE ( _At, -12 ) )
+			RETURN IF ( _Now > 0 && _Then > 0, _Now - _Then )
+		formatString: £#,0
+		displayFolder: 11 Property selections
+		lineageTag: 15d1ba50-467b-5d40-bf19-027622075d10
+
+		annotation CatalogueID = P08
+
+	/// Keep the area sales total visible and show the selected annual price move for filtered types.
+	measure 'Activity Value' =
+			IF ( [Segment Context] = "Type" && NOT ISBLANK ( [Overview Price Move] ),
+			    FORMAT ( [Overview Price Move], "+£#,0;-£#,0;£0" ), [Sales Card] )
+		displayFolder: 11 Property selections
+		lineageTag: 54dde208-8228-5b9d-90a1-202d2e43e756
+
+		annotation CatalogueID = P09
+
+	/// Label the active metric.
+	measure 'Activity Heading' =
+			IF ( [Segment Context] = "Type" && NOT ISBLANK ( [Overview Price Move] ), "12-month price change", "12-month sales · All types" )
+		displayFolder: 11 Property selections
+		lineageTag: 88d54b0a-c026-598a-85b4-a42479b84427
+
+		annotation CatalogueID = P10
+
+	/// Label transaction numbers as all-type totals.
+	measure 'Activity Detail' =
+			IF ( [Segment Context] = "Type" && NOT ISBLANK ( [Overview Price Move] ),
+			    VAR _Date = CALCULATE ( [Sales Period], REMOVEFILTERS ( DimPropertyType ) )
+			    RETURN IF ( [Sales Card] = "Unavailable", "All-type sales incomplete", [Sales Card] & " sales · all types · " & FORMAT ( _Date, "MMM yy" ) ),
+			    [Sales Caption] )
+		displayFolder: 11 Property selections
+		lineageTag: f2c80538-d1d9-570b-b45f-53060d0ac1fc
+
+		annotation CatalogueID = P11
+
+	/// Colour the displayed metric only.
+	measure 'Activity Colour' =
+			IF ( [Segment Context] = "Type" && NOT ISBLANK ( [Overview Price Move] ),
+			    SWITCH ( TRUE (), [Overview Price Move] < 0, "#A34E24", [Overview Price Move] > 0, "#006E69", "#123F39" ), [Sales Ink] )
+		displayFolder: 11 Property selections
+		lineageTag: 03082691-03be-5834-97c8-3bb009b75d77
+
+		annotation CatalogueID = P12
+
+	/// Month Price for one Explorer month. Keep the month fixed when applying the selected types.
+	measure 'Month Price' =
+			IF ( SELECTEDVALUE ( DimDate[In reporting window] ), [Price Observation GBP] )
+		formatString: £#,0.00
+		displayFolder: 12 Monthly detail
+		lineageTag: 0a30b471-e5dd-5366-8d6e-04b561c0f0be
+
+		annotation CatalogueID = D01
+
+	/// Month Rate for one Explorer month. Keep the month fixed when applying the selected types.
+	measure 'Month Rate' =
+			VAR _Date = SELECTEDVALUE ( DimDate[Month start] )
+			VAR _This = [Index Observation]
+			VAR _Prev = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Date] = EDATE ( _Date, -12 ) )
+			RETURN IF ( NOT ISBLANK ( [Month Price] ) && _This > 0 && _Prev > 0, DIVIDE ( _This, _Prev ) - 1 )
+		formatString: 0.0%
+		displayFolder: 12 Monthly detail
+		lineageTag: 7bfbf079-6601-5bde-a9a5-70db68baf7b5
+
+		annotation CatalogueID = D02
+
+	/// Month Benchmark for one Explorer month. Keep the month fixed when applying the selected types.
+	measure 'Month Benchmark' =
+			IF ( NOT ISBLANK ( [Month Price] ),
+			    CALCULATE ( [Month Rate], REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001" ) )
+		formatString: 0.0%
+		displayFolder: 12 Monthly detail
+		lineageTag: e05114e5-c607-5e48-9961-2ada68f28919
+
+		annotation CatalogueID = D03
+
+	/// Month Gap for one Explorer month. Keep the month fixed when applying the selected types.
+	measure 'Month Gap' =
+			VAR _Rate = [Month Rate]
+			VAR _UK = [Month Benchmark]
+			RETURN IF ( NOT ISBLANK ( _Rate ) && NOT ISBLANK ( _UK ), 100 * ( _Rate - _UK ) )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: 12 Monthly detail
+		lineageTag: 76aacef3-a800-5828-926d-9bfc2634c596
+
+		annotation CatalogueID = D04
+
+	/// Month Coverage for one Explorer month. Keep the month fixed when applying the selected types.
+	measure 'Month Coverage' =
+			SWITCH ( TRUE (),
+			    ISBLANK ( [Month Price] ) && ISBLANK ( [Area Monthly Sales] ), BLANK (),
+			    ISBLANK ( [Month Price] ), "Price unavailable",
+			    ISBLANK ( [Month Rate] ), "No prior year",
+			    ISBLANK ( [Area Monthly Sales] ), "Sales unavailable",
+			    [Segment Context] = "Type", "All-type sales",
+			    "Available"
+			)
+		displayFolder: 12 Monthly detail
+		lineageTag: 39b67aeb-417a-5d65-8810-a53a4fb13bcc
+
+		annotation CatalogueID = D05
+
+	/// Month Colour for one Explorer month. Keep the month fixed when applying the selected types.
+	measure 'Month Colour' =
+			IF ( NOT ISBLANK ( [Month Coverage] ), IF ( [Month Coverage] = "Available", "#006E69", "#A34E24" ) )
+		displayFolder: 12 Monthly detail
+		lineageTag: b43d73f5-b3e1-5410-abfb-159f31fa3c00
+
+		annotation CatalogueID = D06
+
+	/// Month Gap Ink for one Explorer month. Keep the month fixed when applying the selected types.
+	measure 'Month Gap Ink' =
+			VAR _Value = [Month Gap]
+			RETURN SWITCH ( TRUE (), ISBLANK ( _Value ), BLANK (), _Value > 0, "#006E69", _Value < 0, "#A34E24", "#123F39" )
+		displayFolder: 12 Monthly detail
+		lineageTag: a9fd906d-684d-500b-82e0-0536c7ceba42
+
+		annotation CatalogueID = D07
 
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder

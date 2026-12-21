@@ -1,0 +1,56 @@
+-- Snapshot checks for December 2024. Inputs below are separate CSV observations.
+-- Mask 0 is reset. Masks 1 to 15 cover all nonempty subsets.
+EVALUATE
+VAR _Source =
+    DATATABLE (
+        "Kind", STRING, "Bit", INTEGER, "Price", INTEGER, "Last", INTEGER,
+        "LocalNow", DOUBLE, "LocalPast", DOUBLE, "UKNow", DOUBLE, "UKPast", DOUBLE,
+        {
+            { "Detached", 1, 439674, 422041, 103.9, 99.7, 100.7, 97.2 },
+            { "Flat", 2, 152420, 147904, 102.9, 99.8, 99.5, 98.5 },
+            { "SemiDetached", 4, 257914, 246944, 104.3, 99.8, 101.5, 98.2 },
+            { "Terraced", 8, 196770, 187026, 104.6, 99.4, 102.5, 98.7 }
+        }
+    )
+VAR _Leeds = TREATAS ( { "Leeds" }, DimGeography[Area] )
+VAR _Date = TREATAS ( { DATE ( 2024, 12, 1 ) }, DimDate[Month start] )
+VAR _Volume = CALCULATE ( [Sales 12M], _Leeds, _Date )
+RETURN
+    GENERATE (
+        GENERATESERIES ( 0, 15 ),
+        VAR _Mask = [Value]
+        VAR _Types = FILTER ( _Source, _Mask = 0 || MOD ( INT ( _Mask / [Bit] ), 2 ) = 1 )
+        VAR _Full = _Mask IN { 0, 15 }
+        VAR _Names = SELECTCOLUMNS ( _Types, "Pick", [Kind] )
+        VAR _Pick = FILTER ( ALL ( DimPropertyType ), DimPropertyType[Property type code] IN _Names )
+        VAR _P = IF ( _Full, 238383, AVERAGEX ( _Types, [Price] ) )
+        VAR _Change = _P - IF ( _Full, 228265, AVERAGEX ( _Types, [Last] ) )
+        VAR _Growth = IF ( _Full, 104.1 / 99.7, SUMX ( _Types, [LocalNow] ) / SUMX ( _Types, [LocalPast] ) ) - 1
+        VAR _UK = IF ( _Full, 101.2 / 98.2, SUMX ( _Types, [UKNow] ) / SUMX ( _Types, [UKPast] ) ) - 1
+        RETURN CALCULATETABLE (
+            ROW (
+                "Selection", [Type Label],
+                "Price", [Average Price GBP],
+                "Local", [Overview Growth %],
+                "Benchmark", [Overview UK %],
+                "Pass",
+                    COUNTROWS ( DimPropertyType ) = COUNTROWS ( _Types ) &&
+                    ABS ( [Average Price GBP] - _P ) < 0.001 &&
+                    ABS ( [Overview Price Move] - _Change ) < 0.001 &&
+                    ABS ( [Overview Growth %] - _Growth ) < 1E-9 &&
+                    ABS ( [Overview UK %] - _UK ) < 1E-9 &&
+                    ABS ( [UK Performance Gap pp] - 100 * ( _Growth - _UK ) ) < 1E-8 &&
+                    [Price Card] = FORMAT ( _P, "£#,0" ) &&
+                    [Sales Card] = FORMAT ( _Volume, "#,0" ) &&
+                    [Activity Value] = IF ( _Full, [Sales Card], FORMAT ( _Change, "+£#,0;-£#,0;£0" ) ) &&
+                    [Observation Frequency] = "Monthly" &&
+                    [Month Price] = [Average Price GBP] &&
+                    ABS ( [Month Rate] - _Growth ) < 1E-9 &&
+                    ABS ( [Month Benchmark] - _UK ) < 1E-9 &&
+                    ABS ( [Month Gap] - [UK Performance Gap pp] ) < 1E-8 &&
+                    [Month Coverage] = [Coverage Status] && NOT ISBLANK ( [Month Coverage] ) &&
+                    NOT ISBLANK ( [Overview Growth Detail] )
+            ), _Pick, _Leeds, _Date
+        )
+    )
+ORDER BY [Value]

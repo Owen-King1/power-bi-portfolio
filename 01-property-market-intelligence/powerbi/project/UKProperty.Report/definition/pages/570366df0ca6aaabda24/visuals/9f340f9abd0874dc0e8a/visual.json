@@ -23,10 +23,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Screening Price GBP"
+                  "Property": "Overview Screen Price"
                 }
               },
-              "queryRef": "Report Measures.Screening Price GBP",
+              "queryRef": "Report Measures.Overview Screen Price",
               "nativeQueryRef": "Screening price",
               "displayName": "Screening price"
             }

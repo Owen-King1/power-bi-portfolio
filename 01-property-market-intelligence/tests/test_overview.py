@@ -28,7 +28,9 @@ def test_overview_selection_scope():
         note = cards.pop("Overview Screening Note")
         assert (table, note) not in blocked
         assert (table, chart["name"]) in blocked
-        for source in [chart["name"], *(i["name"] for i in filters)]:
+        types, = [i for i in filters if "DimPropertyType" in str(i["visual"]["query"])]
+        assert not any(source == types["name"] for source, _ in blocked)
+        for source in [chart["name"], *(i["name"] for i in filters if i != types)]:
             assert (source, note) in blocked and (source, table) in blocked
         for target in cards.values():
             assert (table, target) in blocked and (chart["name"], target) in blocked
@@ -56,5 +58,33 @@ def test_text_search_and_kpi_spacing():
                 assert card["position"]["y"] - bottom >= 16
                 assert card["position"]["height"] >= 124
             titles = [v["visual"]["visualContainerObjects"]["title"][0]["properties"]
-                      ["text"]["expr"]["Literal"]["Value"] for v in cards]
-            assert sum("All types" in t for t in titles) == 2
+                      ["text"]["expr"].get("Measure", {}).get("Property") for v in cards]
+            assert titles.count("Activity Heading") == 2
+
+
+def test_property_filter_reaches_both_layouts_and_tooltips():
+    order = read(PAGES / "pages.json")["pageOrder"]
+    for page in (order[0], order[7]):
+        items = [read(f) for f in (PAGES / page / "visuals").glob("*/visual.json")]
+        picker, = [i for i in items if i["visual"]["visualType"] == "slicer"
+                   and "DimPropertyType" in str(i["visual"]["query"])]
+        selection = picker["visual"]["objects"]["selection"][0]["properties"]
+        for setting in ("singleSelect", "strictSingleSelect"):
+            assert selection[setting]["expr"]["Literal"]["Value"] == "false"
+        assert not any(i["source"] == picker["name"] and i["type"] == "NoFilter"
+                       for i in read(PAGES / page / "page.json").get("visualInteractions", []))
+        for hidden in (False, True):
+            visuals = [i["visual"] for i in items if bool(i.get("isHidden")) == hidden]
+            fields = {proj["field"]["Measure"]["Property"]
+                      for v in visuals for role in v.get("query", {}).get("queryState", {}).values()
+                      for proj in role["projections"] if "Measure" in proj["field"]}
+            if page == order[0]:
+                assert {"Price Card", "Growth Card", "Gap Card", "Activity Value", "Overview Brief",
+                        "Overview Growth %", "Overview UK %", "Overview Rank", "Listed Score",
+                        "Listed Price", "Overview Screening Note"} <= fields
+            else:
+                assert {"Month Rate", "Month Price", "Month Benchmark",
+                        "Month Gap", "Area Monthly Sales", "Month Coverage", "Coverage Note"} <= fields
+    hover = [read(f)["visual"] for key in order[8:] for f in (PAGES / key / "visuals").glob("*/visual.json")]
+    for measure in ["Overview Screen Price", "Overview Rank", "Overview Driver", "Overview Growth Detail"]:
+        assert any(measure in str(v) for v in hover)

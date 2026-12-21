@@ -1,0 +1,24 @@
+-- Date coverage, clearing, missing observations and period safety.
+EVALUATE
+VAR _Set = TREATAS ( { "Detached", "Flat" }, DimPropertyType[Property type code] )
+VAR _Local = TREATAS ( { "Leeds" }, DimGeography[Area] )
+VAR _NI = TREATAS ( { "N92000002" }, DimGeography[Area code] )
+VAR _City = TREATAS ( { "E09000001" }, DimGeography[Area code] )
+VAR _Jan = TREATAS ( { DATE ( 2000, 1, 1 ) }, DimDate[Month start] )
+VAR _Dec = TREATAS ( { DATE ( 2024, 12, 1 ) }, DimDate[Month start] )
+VAR _Year = TREATAS ( { 2024 }, DimDate[Year] )
+VAR _Line = SUMMARIZECOLUMNS ( DimDate[Month start], _Local, _Set, "Value", [Overview Growth %], "Benchmark", [Overview UK %] )
+VAR _NIChart = SUMMARIZECOLUMNS ( DimDate[Month start], _NI, _Set, _Year, "Value", [Overview Growth %], "Benchmark", [Overview UK %] )
+RETURN UNION (
+    ROW ( "Case", "No type filter", "Pass", CALCULATE ( [Segment Context] = "All" && [Average Price GBP] = 238383 && [Activity Value] = [Sales Card], _Local, _Dec ) ),
+    ROW ( "Case", "Full chart window", "Pass", COUNTROWS ( _Line ) = 60 && COUNTX ( _Line, [Benchmark] ) = 60 ),
+    ROW ( "Case", "NI published dates", "Pass", COUNTROWS ( _NIChart ) = 4 && COUNTX ( _NIChart, [Benchmark] ) = 4 && COUNTROWS ( FILTER ( _NIChart, MOD ( MONTH ( DimDate[Month start] ), 3 ) <> 0 ) ) + 0 = 0 ),
+    ROW ( "Case", "NI average", "Pass", CALCULATE ( [Average Price GBP] = 210395.5 && [Observation Frequency] = "Quarterly", _Set, _NI, _Dec ) ),
+    ROW ( "Case", "UK reset with type subset", "Pass", CALCULATE ( [Average Price GBP] = 313753 && ISBLANK ( [Overview UK %] ), _Set, _Dec ) ),
+    ROW ( "Case", "Missing detached prevents partial average", "Pass", CALCULATE ( ISBLANK ( [Average Price GBP] ) && ISBLANK ( [Index Observation] ), _City, _Set, _Jan ) ),
+    ROW ( "Case", "Available flat alone", "Pass", CALCULATE ( [Average Price GBP] = 171914, _City, _Jan, DimPropertyType[Property type code] = "Flat" ) ),
+    ROW ( "Case", "Do not invent prior history", "Pass", CALCULATE ( ISBLANK ( [Annual Growth %] ) && ISBLANK ( [Overview Price Move] ), _Local, _Jan, _Set ) ),
+    ROW ( "Case", "Explorer sales stay area-wide", "Pass", CALCULATE ( [Area Monthly Sales], _Local, _Set, _Dec ) = CALCULATE ( [Monthly Sales], _Local, _Dec ) ),
+    ROW ( "Case", "Segment axes stay separate", "Pass", CALCULATE ( ISBLANK ( [Segment Context] ) && ISBLANK ( [Price Period] ), _Local, _Set, DimPurchaseMethod[Purchase method code] = "Cash" ) ),
+    ROW ( "Case", "Unique fact keys", "Pass", COUNTROWS ( FactPropertyPrices ) = COUNTROWS ( SUMMARIZE ( FactPropertyPrices, FactPropertyPrices[Area key], FactPropertyPrices[Date], FactPropertyPrices[Property type code] ) ) )
+)

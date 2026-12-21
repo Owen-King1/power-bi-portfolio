@@ -37,7 +37,7 @@ VAR _Checks =
             ISBLANK ( [Area Context] ) && ISBLANK ( [Average Price GBP] ) && ISBLANK ( [Monthly Sales] ),
             DimGeography[Area code] IN { "E06000001", "E06000002" }, Aug2026 ) ),
         ROW ( "Case", "10 Two types", "Pass", CALCULATE (
-            ISBLANK ( [Segment Context] ) && ISBLANK ( [Average Price GBP] ),
+            [Segment Context] == "Type" && [Average Price GBP] == 164144.5 && [House Price Index] == 104.75,
             DimPropertyType[Property type code] IN { "Detached", "Flat" }, Hartlepool, Aug2026 ) ),
         ROW ( "Case", "11 Quarter", "Pass", CALCULATE (
             [Observation Frequency] == "Quarterly" && [Average Price GBP] == 207272 &&

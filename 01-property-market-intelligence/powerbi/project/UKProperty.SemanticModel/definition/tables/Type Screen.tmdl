@@ -1,0 +1,127 @@
+/// Common-month inputs for each complete eligible GB market and property type. Percentiles use within-type midranks. Activity is area-wide.
+table 'Type Screen'
+	isHidden
+	lineageTag: 4285071f-c2d3-5426-b6d9-efa56063f359
+
+	/// Category. Common-month inputs for each complete eligible GB market and property type. Percentiles use within-type midranks. Activity is area-wide.
+	column 'Category'
+		dataType: string
+		lineageTag: 79d42d0e-76b0-5b9d-8b48-a558a513793a
+		summarizeBy: none
+		sourceColumn: [Category]
+
+	/// Code. Common-month inputs for each complete eligible GB market and property type. Percentiles use within-type midranks. Activity is area-wide.
+	column 'Code'
+		dataType: string
+		lineageTag: 06b25afd-276d-54c9-bba1-ccafb1501c72
+		summarizeBy: none
+		sourceColumn: [Code]
+
+	/// Price. Common-month inputs for each complete eligible GB market and property type. Percentiles use within-type midranks. Activity is area-wide.
+	column 'Price'
+		dataType: double
+		lineageTag: cafc032a-5c31-59bf-808e-6a2475332e36
+		summarizeBy: none
+		sourceColumn: [Price]
+
+	/// Growth. Common-month inputs for each complete eligible GB market and property type. Percentiles use within-type midranks. Activity is area-wide.
+	column 'Growth'
+		dataType: double
+		lineageTag: 912e8f77-0725-5eb9-975e-6da9ea77742e
+		summarizeBy: none
+		sourceColumn: [Growth]
+
+	/// Affordability. Common-month inputs for each complete eligible GB market and property type. Percentiles use within-type midranks. Activity is area-wide.
+	column 'Affordability'
+		dataType: double
+		lineageTag: 904c7935-76e6-5f2d-8797-f45be1415846
+		summarizeBy: none
+		sourceColumn: [Affordability]
+
+	/// Activity. Common-month inputs for each complete eligible GB market and property type. Percentiles use within-type midranks. Activity is area-wide.
+	column 'Activity'
+		dataType: double
+		lineageTag: 92703087-e409-5401-a7c5-df7506d9b87c
+		summarizeBy: none
+		sourceColumn: [Activity]
+
+	/// Stability. Common-month inputs for each complete eligible GB market and property type. Percentiles use within-type midranks. Activity is area-wide.
+	column 'Stability'
+		dataType: double
+		lineageTag: 75e68221-284b-5c83-9b3c-bca3a28a8220
+		summarizeBy: none
+		sourceColumn: [Stability]
+
+	/// Momentum. Common-month inputs for each complete eligible GB market and property type. Percentiles use within-type midranks. Activity is area-wide.
+	column 'Momentum'
+		dataType: double
+		lineageTag: b56cedd3-49ff-5d39-a908-97f661fd9422
+		summarizeBy: none
+		sourceColumn: [Momentum]
+
+	partition 'Type Screen' = calculated
+		mode: import
+		source =
+			// Enforce the type grain once at refresh instead of scanning distinct codes for every matrix cell.
+			VAR _Keys = SUMMARIZE ( FactPropertyPrices, FactPropertyPrices[Area key], FactPropertyPrices[Date], FactPropertyPrices[Property type code] )
+			VAR _At = IF ( COUNTROWS ( _Keys ) = COUNTROWS ( FactPropertyPrices ), [Screening Period],
+			    ERROR ( "Duplicate property price for the same area, month and type." ) )
+			VAR _Eligible = VALUES ( 'Peer Inputs'[Code] )
+			VAR _Areas = FILTER ( VALUES ( DimGeography[Area code] ), DimGeography[Area code] IN _Eligible )
+			VAR _Raw =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            CROSSJOIN ( _Areas, VALUES ( DimPropertyType[Property type code] ) ),
+			            "@Price", [Average Price GBP],
+			            "@Growth", [Five Year CAGR %],
+			            "@Momentum", [Annual Growth %],
+			            "@Stability", [Monthly Volatility 36M %],
+			            "@Activity", CALCULATE ( [Sales Change %], REMOVEFILTERS ( DimPropertyType ) ),
+			            "@Affordability",
+			                VAR _Year = [Pay Year]
+			                VAR _Pay = [Median Annual Pay GBP]
+			                VAR _Prices = CALCULATETABLE ( FactPropertyPrices, REMOVEFILTERS ( DimDate ), DimDate[Year] = _Year )
+			                RETURN IF ( _Pay > 0 && COUNTX ( _Prices, FactPropertyPrices[Price GBP] ) = 12,
+			                    DIVIDE ( AVERAGEX ( _Prices, FactPropertyPrices[Price GBP] ), _Pay ) )
+			        ),
+			        DimDate[Date] = _At
+			    )
+			VAR _Complete = FILTER ( _Raw, [@Price] > 0 && [@Affordability] > 0 &&
+			    NOT ISBLANK ( [@Growth] ) && NOT ISBLANK ( [@Momentum] ) &&
+			    NOT ISBLANK ( [@Stability] ) && NOT ISBLANK ( [@Activity] ) )
+			RETURN
+			    GENERATE (
+			        SELECTCOLUMNS ( VALUES ( DimPropertyType[Property type code] ), "Category", DimPropertyType[Property type code] ),
+			        VAR _Type = [Category]
+			        VAR _Peers = FILTER ( _Complete, DimPropertyType[Property type code] = _Type )
+			        VAR _N = COUNTROWS ( _Peers )
+			        RETURN
+			            SELECTCOLUMNS (
+			                _Peers, "Code", DimGeography[Area code], "Price", [@Price],
+			                "Growth",
+			                    VAR _X = [@Growth]
+			                    VAR _Worse = COUNTROWS ( FILTER ( _Peers, [@Growth] < _X ) ) + 0
+			                    VAR _Equal = COUNTROWS ( FILTER ( _Peers, [@Growth] = _X ) )
+			                    RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			                "Affordability",
+			                    VAR _X = [@Affordability]
+			                    VAR _Worse = COUNTROWS ( FILTER ( _Peers, [@Affordability] > _X ) ) + 0
+			                    VAR _Equal = COUNTROWS ( FILTER ( _Peers, [@Affordability] = _X ) )
+			                    RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			                "Activity",
+			                    VAR _X = [@Activity]
+			                    VAR _Worse = COUNTROWS ( FILTER ( _Peers, [@Activity] < _X ) ) + 0
+			                    VAR _Equal = COUNTROWS ( FILTER ( _Peers, [@Activity] = _X ) )
+			                    RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			                "Stability",
+			                    VAR _X = [@Stability]
+			                    VAR _Worse = COUNTROWS ( FILTER ( _Peers, [@Stability] > _X ) ) + 0
+			                    VAR _Equal = COUNTROWS ( FILTER ( _Peers, [@Stability] = _X ) )
+			                    RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 ),
+			                "Momentum",
+			                    VAR _X = [@Momentum]
+			                    VAR _Worse = COUNTROWS ( FILTER ( _Peers, [@Momentum] < _X ) ) + 0
+			                    VAR _Equal = COUNTROWS ( FILTER ( _Peers, [@Momentum] = _X ) )
+			                    RETURN DIVIDE ( 100 * ( _Worse + ( _Equal - 1 ) / 2 ), _N - 1 )
+			            )
+			    )

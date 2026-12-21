@@ -23,12 +23,12 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Peer Rank"
+                  "Property": "Overview Rank"
                 }
               },
-              "queryRef": "Report Measures.Peer Rank",
-              "nativeQueryRef": "GB peer rank",
-              "displayName": "GB peer rank"
+              "queryRef": "Report Measures.Overview Rank",
+              "nativeQueryRef": "GB shortlist rank",
+              "displayName": "GB shortlist rank"
             }
           ]
         }
@@ -138,7 +138,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'GB peer rank and the largest contribution to the weighted score.'"
+                  "Value": "'GB shortlist rank and the largest contribution to the weighted score.'"
                 }
               }
             },
@@ -165,7 +165,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'GB peer rank'"
+                  "Value": "'GB shortlist rank'"
                 }
               }
             },

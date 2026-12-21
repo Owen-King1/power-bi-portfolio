@@ -23,10 +23,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Shortlist Position"
+                  "Property": "Overview Rank"
                 }
               },
-              "queryRef": "Report Measures.Shortlist Position",
+              "queryRef": "Report Measures.Overview Rank",
               "nativeQueryRef": "Rank",
               "displayName": "Rank"
             },
@@ -103,7 +103,7 @@
                     "Entity": "Report Measures"
                   }
                 },
-                "Property": "Shortlist Position"
+                "Property": "Overview Rank"
               }
             },
             "direction": "Ascending"
@@ -248,7 +248,7 @@
       "columnWidth": [
         {
           "selector": {
-            "metadata": "Report Measures.Shortlist Position"
+            "metadata": "Report Measures.Overview Rank"
           },
           "properties": {
             "value": {
@@ -369,7 +369,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Five GB markets, ranked independently of local filters. Select a row to see its largest score contribution below. Annual sales below 500 indicate low volume.'"
+                  "Value": "'Five markets for the selected property types. Select a row for its largest contribution. Sales bands cover all property types.'"
                 }
               }
             },

@@ -1,0 +1,45 @@
+-- Each type subset must produce five fully priced, distinct, ordered markets.
+-- The displayed scores must equal the mean of the constituent weighted percentiles.
+EVALUATE
+VAR _Types = DATATABLE ( "KeyName", STRING, "Bit", INTEGER,
+    { { "Detached", 1 }, { "Flat", 2 }, { "SemiDetached", 4 }, { "Terraced", 8 } } )
+RETURN
+    GENERATE (
+        GENERATESERIES ( 0, 15 ),
+        VAR _Mask = [Value]
+        VAR _Full = _Mask IN { 0, 15 }
+        VAR _Names = SELECTCOLUMNS ( FILTER ( _Types, _Mask = 0 || MOD ( INT ( _Mask / [Bit] ), 2 ) = 1 ), "Pick", [KeyName] )
+        VAR _Pick = FILTER ( ALL ( DimPropertyType ), DimPropertyType[Property type code] IN _Names )
+        VAR _Ranked = CALCULATETABLE (
+            FILTER ( ADDCOLUMNS ( VALUES ( DimGeography[Area code] ), "@Position", [Overview Rank] ),
+                NOT ISBLANK ( [@Position] ) ), _Pick )
+        VAR _Details = CALCULATETABLE (
+            ADDCOLUMNS ( _Ranked, "@Displayed", [Listed Score], "@Price", [Listed Price],
+                "@Original", [Shortlist Position], "@Driver", [Overview Driver] ), _Pick )
+        VAR _Inputs = FILTER ( ALL ( 'Type Screen' ), 'Type Screen'[Category] IN _Names )
+        VAR _Expected =
+            FILTER (
+                GROUPBY ( _Inputs, 'Type Screen'[Code],
+                    "@Num", COUNTX ( CURRENTGROUP (), 1 ),
+                    "@Expected", AVERAGEX ( CURRENTGROUP (),
+                        0.30 * 'Type Screen'[Growth] + 0.25 * 'Type Screen'[Affordability] +
+                        0.20 * 'Type Screen'[Activity] + 0.15 * 'Type Screen'[Stability] + 0.10 * 'Type Screen'[Momentum] ),
+                    "@MeanPrice", AVERAGEX ( CURRENTGROUP (), 'Type Screen'[Price] ) ),
+                [@Num] = COUNTROWS ( _Names )
+            )
+        VAR _Check = FILTER ( _Details,
+            VAR _Code = DimGeography[Area code]
+            VAR _Pos = [@Position]
+            VAR _Match = FILTER ( _Expected, 'Type Screen'[Code] = _Code )
+            VAR _Score = MAXX ( _Match, [@Expected] )
+            VAR _Rank = 1 + COUNTROWS ( FILTER ( _Expected, [@Expected] > _Score ||
+                ( [@Expected] = _Score && 'Type Screen'[Code] < _Code ) ) )
+            RETURN [@Price] > 0 && [@Displayed] > 0 && CONTAINSSTRING ( [@Driver], "points" ) &&
+                IF ( _Full, _Pos = [@Original],
+                    ABS ( [@Price] - MAXX ( _Match, [@MeanPrice] ) ) < 0.001 &&
+                    ABS ( [@Displayed] - _Score ) < 1E-7 && _Pos = _Rank ) )
+        RETURN ROW ( "Markets", CONCATENATEX ( _Details, DimGeography[Area code], ", ", [@Position], ASC ),
+            "Pass", COUNTROWS ( _Details ) = 5 && COUNTROWS ( _Check ) = 5 &&
+            COUNTROWS ( DISTINCT ( SELECTCOLUMNS ( _Details, "Rank", [@Position] ) ) ) = 5 )
+    )
+ORDER BY [Value]
