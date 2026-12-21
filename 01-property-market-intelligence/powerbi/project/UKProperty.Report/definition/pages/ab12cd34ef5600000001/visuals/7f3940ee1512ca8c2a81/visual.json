@@ -3,9 +3,9 @@
   "name": "7f3940ee1512ca8c2a81",
   "position": {
     "x": 1004,
-    "y": 140,
+    "y": 168,
     "width": 250,
-    "height": 111,
+    "height": 124,
     "z": 5007,
     "tabOrder": 190
   },
@@ -143,7 +143,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales in the latest complete twelve months. The caption gives the end month and change from the previous twelve months.'"
+                  "Value": "'Sales over twelve months across all property types. Changes with area and year only. The caption shows the end month and annual change.'"
                 }
               }
             },
@@ -170,7 +170,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales over 12 months'"
+                  "Value": "'12-month sales · All types'"
                 }
               }
             },
@@ -260,6 +260,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }

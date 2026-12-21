@@ -1860,7 +1860,7 @@ table 'Report Measures'
 
 	/// Display the rolling sales or an explicit unavailable state.
 	measure 'Sales Card' =
-			VAR _Value = [Sales 12M]
+			VAR _Value = CALCULATE ( [Sales 12M], REMOVEFILTERS ( DimPropertyType ) )
 			RETURN IF ( ISBLANK ( _Value ), "Unavailable", FORMAT ( _Value, "#,0" ) )
 		displayFolder: 09 Visual components
 		lineageTag: e05128b8-a3c6-5601-8959-e6643e566e7a
@@ -1887,7 +1887,7 @@ table 'Report Measures'
 
 	/// Colour by direction with a neutral fallback.
 	measure 'Sales Ink' =
-			VAR _Value = [Sales Change %]
+			VAR _Value = CALCULATE ( [Sales Change %], REMOVEFILTERS ( DimPropertyType ) )
 			RETURN SWITCH ( TRUE (), ISBLANK ( _Value ), "#505958", _Value > 0, "#006E69", _Value < 0, "#A34E24", "#123F39" )
 		displayFolder: 09 Visual components
 		lineageTag: 6a8292f9-b837-5b4c-9747-5f310162d943
@@ -1920,7 +1920,12 @@ table 'Report Measures'
 
 	/// Keep sales lag and history visible.
 	measure 'Sales Caption' =
-			IF ( [Segment Context] <> "All", "Clear property type", IF ( ISBLANK ( [Sales 12M] ), "Incomplete history", "To " & FORMAT ( [Sales Period], "MMM yyyy" ) & IF ( NOT ISBLANK ( [Sales Change %] ), "  ·  " & FORMAT ( [Sales Change %], "+0.0%;-0.0%;0.0%" ) & " YoY" ) ) )
+			VAR _Volume = CALCULATE ( [Sales 12M], REMOVEFILTERS ( DimPropertyType ) )
+			VAR _Period = CALCULATE ( [Sales Period], REMOVEFILTERS ( DimPropertyType ) )
+			VAR _Change = CALCULATE ( [Sales Change %], REMOVEFILTERS ( DimPropertyType ) )
+			RETURN IF ( ISBLANK ( _Volume ), "Incomplete history",
+			    "To " & FORMAT ( _Period, "MMM yyyy" ) &
+			    IF ( NOT ISBLANK ( _Change ), "  ·  " & FORMAT ( _Change, "+0.0%;-0.0%;0.0%" ) & " YoY" ) )
 		displayFolder: 09 Visual components
 		lineageTag: 2f49dc35-65a9-5523-b50d-e752b852f6e8
 
@@ -2142,16 +2147,17 @@ table 'Report Measures'
 
 	/// Summarise relative growth and changes in trading activity without conflating reporting dates.
 	measure 'Overview Brief' =
-			VAR _Sales = [Sales Change %]
+			VAR _Sales = CALCULATE ( [Sales Change %], REMOVEFILTERS ( DimPropertyType ) )
+			VAR _SalesDate = CALCULATE ( [Sales Period], REMOVEFILTERS ( DimPropertyType ) )
 			VAR _Area = SELECTEDVALUE ( DimGeography[Area], "United Kingdom" )
 			VAR _Gap = ROUND ( [UK Performance Gap pp], 1 )
 			VAR _Text = _Area & "   |   Annual growth " &
 			    IF ( _Gap = 0, "in line with UK", FORMAT ( ABS ( _Gap ), "0.0" ) & " pp " & IF ( _Gap > 0, "above", "below" ) & " UK" )
 			RETURN IF ( ISBLANK ( [UK Performance Gap pp] ) || [Area Context] = "K02000001",
 			    [Market Reading],
-			    _Text & IF ( NOT ISBLANK ( _Sales ), "   |   Sales " & FORMAT ( _Sales, "+0.0%;-0.0%;0.0%" ) &
-			        " YoY to " & FORMAT ( [Sales Period], "MMM yyyy" ),
-			        IF ( [Segment Context] = "Type", "   |   Clear property type for sales" ) ) )
+			    _Text & IF ( NOT ISBLANK ( _Sales ),  "   |   Sales (all types) " & FORMAT ( _Sales, "+0.0%;-0.0%;0.0%" ) &
+			        " YoY to " & FORMAT ( _SalesDate, "MMM yyyy" ),
+			        "   |   No annual sales comparison" ) )
 		displayFolder: 10 Executive Overview
 		lineageTag: e910a469-8f3f-5ba7-9a0b-7b637e5d25dc
 

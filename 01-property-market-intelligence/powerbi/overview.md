@@ -6,10 +6,10 @@ The investment committee can use this page to compare one market with the UK and
 
 ## Read the page
 
-1. Start with Leeds. The four cards show the latest price, annual index growth, the growth gap in percentage points and sales over twelve months. Check the dates before comparing price and sales. Positive growth can coincide with lower sales.
+1. Open Area or Property type and type into the search box to narrow the options. Start with Leeds. The four cards show the latest price, annual index growth, the growth gap in percentage points and sales over twelve months. Check the dates before comparing price and sales. Positive growth can coincide with lower sales.
 2. The chart starts with the latest 60 calendar months for the selection. Choose a year to examine an earlier period. The year picker follows the configured reporting window, starting in 2000 in this project. Without prior-year history, the page explains why growth is unavailable.
 3. Select Northern Ireland. Quarterly changes replace monthly changes on the growth card. Each annual comparison uses the UK observation for the same month. The chart connects the published quarterly points.
-4. Select a property type. Prices and the benchmark change together. Clear the type to recover all-property sales. The GB ranking retains its own screening date and all-property universe throughout.
+4. Select a property type. Prices and the benchmark change together. The 12-month sales card always reports all property types in the selected area and year. UK HPI supplies no sales breakdown by property type. The GB ranking retains its own screening date and all-property universe throughout.
 5. Select a shortlist row to see the largest weighted contribution beneath the table. Select it again to return to the strategy and eligible market count. A large contribution can reflect both the weight and the market’s percentile. It is not a projected return.
 6. In Desktop, Ctrl-click Reset filters to return to the UK aggregate. This clears the initial Leeds selection. With no area selected, the chart draws one national series.
 

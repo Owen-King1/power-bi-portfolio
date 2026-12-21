@@ -3,9 +3,9 @@
   "name": "86116792e37888b46081",
   "position": {
     "x": 829,
-    "y": 268,
+    "y": 308,
     "width": 425,
-    "height": 291,
+    "height": 257,
     "z": 5009,
     "tabOrder": 170
   },
@@ -118,7 +118,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "4D"
                 }
               }
             },

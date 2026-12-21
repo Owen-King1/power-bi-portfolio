@@ -6,8 +6,8 @@ Open [UKProperty.pbip](project/UKProperty.pbip) and refresh if prompted. The two
 
 ## Review in Desktop
 
-1. On **Executive Overview**, compare Leeds with the UK. The four cards show price, annual growth, the gap in percentage points and rolling sales. Price and sales can end in different months. The sales colour follows the year-on-year change in volume.
-2. Choose a year and a property type. Sales should say **Unavailable** with a prompt to clear the type. Check that the GB shortlist keeps its own date and population. Hover over the line and a shortlist row for the detail pages.
+1. On **Executive Overview**, search for Leeds in the Area dropdown and compare it with the UK. The four cards show price, annual growth, the gap in percentage points and rolling sales. Price and sales can end in different months. The sales colour follows the year-on-year change in volume.
+2. Choose a year and a property type. The sales card, comparison and commentary retain all-property volumes for the selected area and year. Prices and growth follow the property type. Check that the GB shortlist keeps its own date and population. Hover over the line and a shortlist row for the detail pages.
 3. Ctrl-click the double chevron. The same slicers should retain their values. Open Methods & sources and return. Ctrl-click Reset filters to clear the page, including the initial Leeds selection. With no area selected the chart shows the UK series and the commentary explains the overlap.
 4. Open **Market Explorer**. Compare monthly price, growth, benchmark, gap and sales. Change property type to see the coverage explanation. These filters belong to this page independently.
 5. The shortlist uses the model’s five-market screening rule. A sales band of **<500** and a copper score flag low volume. Colour on the cards describes direction, not investment suitability.

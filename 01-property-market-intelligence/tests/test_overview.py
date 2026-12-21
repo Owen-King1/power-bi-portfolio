@@ -32,3 +32,29 @@ def test_overview_selection_scope():
             assert (source, note) in blocked and (source, table) in blocked
         for target in cards.values():
             assert (table, target) in blocked and (chart["name"], target) in blocked
+
+
+def test_text_search_and_kpi_spacing():
+    for idx in (0, 7):
+        page = PAGES / read(PAGES / "pages.json")["pageOrder"][idx]
+        visuals = [read(f) for f in (page / "visuals").glob("*/visual.json")]
+        slicers = [v for v in visuals if v["visual"]["visualType"] == "slicer"]
+        assert len(slicers) == 3
+        for item in slicers:
+            visual = item["visual"]
+            column = visual["query"]["queryState"]["Values"]["projections"][0]["field"]["Column"]
+            if column["Property"] in {"Area", "Property type"}:
+                enabled = visual["objects"]["general"][0]["properties"]["selfFilterEnabled"]
+                assert enabled["expr"]["Literal"]["Value"] == "true"
+            assert item["position"]["height"] >= 76
+        bottom = max(s["position"]["y"] + s["position"]["height"] for s in slicers)
+        if idx == 0:
+            cards = [v for v in visuals if v["visual"]["visualType"] == "card"
+                     and "title" in v["visual"]["visualContainerObjects"]]
+            assert len(cards) == 8
+            for card in cards:
+                assert card["position"]["y"] - bottom >= 16
+                assert card["position"]["height"] >= 124
+            titles = [v["visual"]["visualContainerObjects"]["title"][0]["properties"]
+                      ["text"]["expr"]["Literal"]["Value"] for v in cards]
+            assert sum("All types" in t for t in titles) == 2

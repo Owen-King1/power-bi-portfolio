@@ -31,7 +31,14 @@ RETURN
         ROW ( "Check", "NI comparison label", "Pass", CONTAINSSTRING ( CALCULATE ( [Overview Growth Caption], _NI, _Year ), "QoQ" ) ),
         ROW ( "Check", "National reset", "Pass", COUNTROWS ( _National ) = 60 && ISBLANK ( MAXX ( _National, [UK] ) ) ),
         ROW ( "Check", "No prior year", "Pass", ISBLANK ( CALCULATE ( [Overview Growth %], _Early, _Leeds, DimDate[Month start] = DATE ( 2000, 12, 1 ) ) ) && CONTAINSSTRING ( CALCULATE ( [Overview Trend Label], _Early, _Leeds ), "prior-year" ) ),
-        ROW ( "Check", "Property type sales suppression", "Pass", CALCULATE ( [Sales Card], _Flat, _Leeds ) = "Unavailable" && CONTAINSSTRING ( CALCULATE ( [Overview Brief], _Flat, _Leeds ), "Clear property type" ) ),
+        ROW ( "Check", "All types retain area sales", "Pass", COUNTROWS ( FILTER ( ALL ( DimPropertyType[Property type] ),
+            CALCULATE ( [Sales Card], _Leeds ) = FORMAT ( CALCULATE ( [Sales 12M], _Leeds, REMOVEFILTERS ( DimPropertyType ) ), "#,0" )
+            && ISBLANK ( CALCULATE ( [Sales 12M], _Leeds ) )
+            && CALCULATE ( [Sales Caption], _Leeds ) = CALCULATE ( [Sales Caption], _Leeds, REMOVEFILTERS ( DimPropertyType ) )
+            && CALCULATE ( [Sales Ink], _Leeds ) = CALCULATE ( [Sales Ink], _Leeds, REMOVEFILTERS ( DimPropertyType ) )
+        ) ) = 4 ),
+        ROW ( "Check", "Area and year retained", "Pass", CALCULATE ( [Sales Card], _Flat, _Leeds, _Year ) = FORMAT ( CALCULATE ( [Sales 12M], _Leeds, _Year ), "#,0" ) && CALCULATE ( [Sales Card], _Flat, _Leeds, _Year ) <> "Unavailable" ),
+        ROW ( "Check", "Price still segmented", "Pass", CALCULATE ( [Price Card], _Flat, _Leeds ) <> CALCULATE ( [Price Card], _Leeds ) && CONTAINSSTRING ( CALCULATE ( [Overview Brief], _Flat, _Leeds ), "Sales (all types)" ) ),
         ROW ( "Check", "All four nations", "Pass", COUNTROWS ( FILTER ( _Nations, [Price] > 0 && NOT ISBLANK ( [Annual] ) && NOT ISBLANK ( [Gap] ) ) ) = 4 ),
         ROW ( "Check", "Selection explains score", "Pass", COUNTROWS ( FILTER ( _Ranks, CONTAINSSTRING ( [Overview Screening Note], "points" ) ) ) = 5 ),
         ROW ( "Check", "Five ranked markets", "Pass", COUNTROWS ( _Ranks ) = 5 && MAXX ( _Ranks, [Pos] ) = 5 ),
