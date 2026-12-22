@@ -10,7 +10,7 @@ VAR _Year = TREATAS ( { 2024 }, DimDate[Year] )
 VAR _Line = SUMMARIZECOLUMNS ( DimDate[Month start], _Local, _Set, "Value", [Overview Growth %], "Benchmark", [Overview UK %] )
 VAR _NIChart = SUMMARIZECOLUMNS ( DimDate[Month start], _NI, _Set, _Year, "Value", [Overview Growth %], "Benchmark", [Overview UK %] )
 RETURN UNION (
-    ROW ( "Case", "No type filter", "Pass", CALCULATE ( [Segment Context] = "All" && [Average Price GBP] = 238383 && [Activity Value] = [Sales Card], _Local, _Dec ) ),
+    ROW ( "Case", "No type filter", "Pass", CALCULATE ( [Segment Context] = "All" && [Average Price GBP] = 238383 && [Sales Card] = FORMAT ( [Sales 12M], "#,0" ), _Local, _Dec ) ),
     ROW ( "Case", "Full chart window", "Pass", COUNTROWS ( _Line ) = 60 && COUNTX ( _Line, [Benchmark] ) = 60 ),
     ROW ( "Case", "NI published dates", "Pass", COUNTROWS ( _NIChart ) = 4 && COUNTX ( _NIChart, [Benchmark] ) = 4 && COUNTROWS ( FILTER ( _NIChart, MOD ( MONTH ( DimDate[Month start] ), 3 ) <> 0 ) ) + 0 = 0 ),
     ROW ( "Case", "NI average", "Pass", CALCULATE ( [Average Price GBP] = 210395.5 && [Observation Frequency] = "Quarterly", _Set, _NI, _Dec ) ),

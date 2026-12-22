@@ -58,8 +58,8 @@ def test_text_search_and_kpi_spacing():
                 assert card["position"]["y"] - bottom >= 16
                 assert card["position"]["height"] >= 124
             titles = [v["visual"]["visualContainerObjects"]["title"][0]["properties"]
-                      ["text"]["expr"].get("Measure", {}).get("Property") for v in cards]
-            assert titles.count("Activity Heading") == 2
+                      ["text"]["expr"]["Literal"]["Value"] for v in cards]
+            assert titles.count("'12-month sales · All types'") == 2
 
 
 def test_property_filter_reaches_both_layouts_and_tooltips():
@@ -79,7 +79,7 @@ def test_property_filter_reaches_both_layouts_and_tooltips():
                       for v in visuals for role in v.get("query", {}).get("queryState", {}).values()
                       for proj in role["projections"] if "Measure" in proj["field"]}
             if page == order[0]:
-                assert {"Price Card", "Growth Card", "Gap Card", "Activity Value", "Overview Brief",
+                assert {"Price Card", "Growth Card", "Gap Card", "Sales Card", "Overview Brief",
                         "Overview Growth %", "Overview UK %", "Overview Rank", "Listed Score",
                         "Listed Price", "Overview Screening Note"} <= fields
             else:
@@ -88,3 +88,28 @@ def test_property_filter_reaches_both_layouts_and_tooltips():
     hover = [read(f)["visual"] for key in order[8:] for f in (PAGES / key / "visuals").glob("*/visual.json")]
     for measure in ["Overview Screen Price", "Overview Rank", "Overview Driver", "Overview Growth Detail"]:
         assert any(measure in str(v) for v in hover)
+
+
+def test_multi_area_slicer_and_fixed_sales_card():
+    order = read(PAGES / "pages.json")["pageOrder"]
+    for page in (order[0], order[7]):
+        items = [read(f) for f in (PAGES / page / "visuals").glob("*/visual.json")]
+        area, = [i for i in items if i["visual"]["visualType"] == "slicer"
+                 and "DimGeography.Area" in str(i["visual"]["query"])]
+        selection = area["visual"]["objects"]["selection"][0]["properties"]
+        for setting in ("singleSelect", "strictSingleSelect"):
+            assert selection[setting]["expr"]["Literal"]["Value"] == "false"
+        blocked = {link["target"] for link in read(PAGES / page / "page.json")["visualInteractions"]
+                   if link["source"] == area["name"] and link["type"] == "NoFilter"}
+        for item in items:
+            visual = item["visual"]
+            if visual["visualType"] in ("lineChart", "pivotTable", "card"):
+                if "Overview Screening Note" not in str(visual["query"]):
+                    assert item["name"] not in blocked
+        if page == order[0]:
+            cards = [i["visual"] for i in items if "Report Measures.Sales Card" in str(i)]
+            assert len(cards) == 2
+            for card in cards:
+                header = card["visualContainerObjects"]
+                assert "Sales Caption" in str(header["subTitle"])
+                assert "Sales Ink" in str(card["objects"])

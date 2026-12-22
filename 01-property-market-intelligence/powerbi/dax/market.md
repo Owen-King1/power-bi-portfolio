@@ -27,7 +27,7 @@ Use DimDate Month year or Month start on trend axes. A monthly cell containing n
 | Purchase method | FactPurchaseMethods | FactPurchaseMethods |
 | Build status | FactPropertyConditions | FactPropertyConditions |
 
-Use the dimensions for filters. Area Context defaults to the official UK code when geography is unrestricted. A filtered context needs one area. Segment Context accepts a single category from one dimension. Multiple categories or a combination such as cash and detached give blanks because the published files do not provide the intersection. Price Observation GBP, Index Observation and Sales Observation require a single reference month and exactly one matching row.
+Use the dimensions for filters. Area Context defaults to the official UK code when geography is unrestricted. Explicit selections on DimGeography[Area] support multiple areas. Code filters still require one code. Prices and index levels give equal weight to the selected areas and to types within a subset. The sales card ignores property type and checks for overlapping areas. Cross-segment combinations such as cash and detached lack a published intersection. Price Observation GBP, Index Observation and Sales Observation require a single reference month and exactly one matching row.
 
 ## Verification
 

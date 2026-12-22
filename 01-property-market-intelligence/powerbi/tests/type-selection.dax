@@ -42,7 +42,7 @@ RETURN
                     ABS ( [UK Performance Gap pp] - 100 * ( _Growth - _UK ) ) < 1E-8 &&
                     [Price Card] = FORMAT ( _P, "£#,0" ) &&
                     [Sales Card] = FORMAT ( _Volume, "#,0" ) &&
-                    [Activity Value] = IF ( _Full, [Sales Card], FORMAT ( _Change, "+£#,0;-£#,0;£0" ) ) &&
+                    [Sales Caption] = CALCULATE ( [Sales Caption], REMOVEFILTERS ( DimPropertyType ) ) &&
                     [Observation Frequency] = "Monthly" &&
                     [Month Price] = [Average Price GBP] &&
                     ABS ( [Month Rate] - _Growth ) < 1E-9 &&

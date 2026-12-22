@@ -2,14 +2,14 @@
 
 **Phase 8 approved · Phase 9.1 ready for review**
 
-The investment committee can use this page to compare one market with the UK and identify five GB markets for further research. Open [UKProperty.pbip](project/UKProperty.pbip), refresh the model and select Executive Overview.
+The investment committee can use this page to compare one or more markets with the UK and identify five GB markets for further research. Open [UKProperty.pbip](project/UKProperty.pbip), refresh the model and select Executive Overview.
 
 ## Read the page
 
 1. Open Area or Property type and type into the search box to narrow the options. Start with Leeds. The four cards show the latest price, annual index growth, the growth gap in percentage points and sales over twelve months. Check the dates before comparing price and sales. Positive growth can coincide with lower sales.
 2. The chart starts with the latest 60 calendar months for the selection. Choose a year to examine an earlier period. The year picker follows the configured reporting window, starting in 2000 in this project. Without prior-year history, the page explains why growth is unavailable.
 3. Select Northern Ireland. Quarterly changes replace monthly changes on the growth card. Each annual comparison uses the UK observation for the same month. The chart connects the published quarterly points.
-4. Choose one or more property types. Prices, both trend lines, the gap and the GB ranking follow the same set. With a subset and a full year of price history the fourth card shows the change in pounds, with all-property sales in its caption. Without a prior comparison it keeps the labelled area sales figure.
+4. Choose one or more property types. Prices, both trend lines, the gap and the GB ranking follow the same set. The fourth card always shows rolling 12-month sales across all property types. The source does not break sales down by type.
 5. Select a shortlist row to see the largest weighted contribution beneath the table. Select it again to return to the strategy and eligible market count. A large contribution can reflect both the weight and the market’s percentile. It is not a projected return.
 6. In Desktop, Ctrl-click Reset filters to return to the UK aggregate. This clears the initial Leeds selection. With no area selected, the chart draws one national series.
 
@@ -18,6 +18,12 @@ The investment committee can use this page to compare one market with the UK and
 The screening date is the common eligible period. The summary uses the latest available price and rolling sales windows, which can differ. Recent prices may be revised. The footer uses verified release and successful model completion records when available. The current evidence tables are empty, so the page marks both dates unverified. Pipeline execution and file retrieval times are separate events.
 
 The two report tooltips provide benchmark and scoring detail. The main page also exposes both comparisons without hover. The [presentation measures](project/UKProperty.SemanticModel/definition/tables/Report%20Measures.tmdl) in **10 Executive Overview** cover the chart window and comparison series (O01–O04), provenance and screening scope (O05–O06), tooltip detail (O07–O08), dated captions and commentary (O09–O11).
+
+## Selecting multiple areas
+
+Search for areas and select each without holding Ctrl. Executive Overview and Market Explorer have independent filters. Each selected area has equal weight in the price and index averages. Growth compares the average index with its value a year earlier. The latest common observation needs coverage for every selected area and type.
+
+Sales add transactions for the same 12 months across areas. If coverage is incomplete or areas may overlap, the card withholds the total. For example, select Leeds and Manchester to see 15,015 sales for the year ending December 2024. Selecting Leeds with West Yorkshire risks counting Leeds twice. County and district combinations can trigger this warning even when separate because the model lacks a complete boundary lookup. Prices still give each selected area equal weight.
 
 ## How property selection works
 
@@ -37,9 +43,10 @@ The [type screen](project/UKProperty.SemanticModel/definition/tables/Type%20Scre
 
 Refresh first, then run these queries in DAX query view. All Pass values should be True.
 
+- [Area selection](tests/areas.dax) checks combined prices, sales, benchmarks, coverage and overlap.
 - [Type selection](tests/type-selection.dax) checks the four individual types, six pairs, four triples, all types and the reset equivalent against stored December 2024 source values for Leeds and the UK.
 - [Shortlist](tests/type-shortlist.dax) checks the same combinations against a separate reconstruction of the balanced scores, order and prices. It checks each row’s driver.
 - [Coverage](tests/type-coverage.dax) checks a true reset, a missing component, national and quarterly data, area sales, the five-year window and uniqueness.
 - [Overview](tests/overview.dax) checks the default page, historical and national selections. Review fixed snapshot expectations if the publisher revises history.
 
-In Desktop, select Detached, then add Flats and maisonettes. Check the chart label, price change card, ranking and explanation under the shortlist. Repeat on Explorer with the same area and year. The latest common monthly values should match. Clear the selections and confirm that the official aggregate returns.
+In Desktop, select Detached, then add Flats and maisonettes. Check the chart label, unchanged all-type sales card, ranking and explanation under the shortlist. Repeat on Explorer with the same area and year. The latest common monthly values should match. Clear the selections and confirm that the official aggregate returns.
