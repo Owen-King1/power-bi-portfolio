@@ -1,0 +1,27 @@
+-- Run in DAX query view. Source values are from the HPI and Bank Rate extracts.
+EVALUATE
+VAR _Leeds = TREATAS ( { "Leeds" }, DimGeography[Area] )
+VAR _NI = TREATAS ( { "Northern Ireland" }, DimGeography[Area] )
+VAR _Year = TREATAS ( { 2024 }, DimDate[Year] )
+VAR _Dec = TREATAS ( { DATE ( 2024, 12, 1 ) }, 'Trend Axis'[Month] )
+VAR _Start = TREATAS ( { DATE ( 2019, 12, 1 ) }, 'Trend Axis'[Month] )
+VAR _Two = TREATAS ( { "Detached", "Flat" }, DimPropertyType[Property type code] )
+VAR _Chart = SUMMARIZECOLUMNS ( 'Trend Axis'[Month], _Leeds, _Year, "Local", [Trend Local], "National", [Trend UK], "Rate", [Trend Rate], "Events", [Trend Events] )
+VAR _Quarter = SUMMARIZECOLUMNS ( 'Trend Axis'[Month], _NI, _Year, "Local", [Trend Local], "National", [Trend UK] )
+RETURN UNION (
+    ROW ( "Case", "Five elapsed years", "Pass", COUNTROWS ( _Chart ) = 61 && MINX ( _Chart, 'Trend Axis'[Month] ) = DATE ( 2019, 12, 1 ) && MAXX ( _Chart, 'Trend Axis'[Month] ) = DATE ( 2024, 12, 1 ) ),
+    ROW ( "Case", "Shared base", "Pass", CALCULATE ( [Trend Local] = 100 && [Trend UK] = 100, _Leeds, _Year, _Start ) ),
+    ROW ( "Case", "Published endpoints", "Pass", CALCULATE ( ABS ( [Trend Local] - 100 * 104.1 / 80.8 ) < 0.00001 && ABS ( [Trend UK] - 100 * 101.2 / 81.8 ) < 0.00001, _Leeds, _Year, _Dec ) ),
+    ROW ( "Case", "Detached", "Pass", CALCULATE ( ABS ( [Trend Local] - 100 * 103.9 / 81.1 ) < 0.00001 && ABS ( [Trend UK] - 100 * 100.7 / 80.7 ) < 0.00001, _Leeds, _Year, _Dec, DimPropertyType[Property type code] = "Detached" ) ),
+    ROW ( "Case", "Two types", "Pass", CALCULATE ( ABS ( [Trend Local] - 100 * 206.8 / 165.4 ) < 0.00001 && ABS ( [Trend UK] - 100 * 200.2 / 168.4 ) < 0.00001, _Leeds, _Year, _Dec, _Two ) ),
+    ROW ( "Case", "National reset", "Pass", CALCULATE ( ISBLANK ( [Trend UK] ) && [Trend Local] > 100 && CONTAINSSTRING ( [Trend Caption], "UK only" ), _Year, _Dec ) ),
+    ROW ( "Case", "Quarterly comparison", "Pass", COUNTROWS ( _Quarter ) = 21 && COUNTX ( _Quarter, [National] ) = 21 && ISEMPTY ( FILTER ( _Quarter, MOD ( MONTH ( 'Trend Axis'[Month] ), 3 ) <> 0 ) ) ),
+    ROW ( "Case", "Early years use available history", "Pass", CALCULATE ( [Trend Start] = DATE ( 2000, 1, 1 ) && [Trend End] = DATE ( 2000, 12, 1 ), _Leeds, DimDate[Year] = 2000 ) ),
+    ROW ( "Case", "National rate in tooltip", "Pass", CALCULATE ( [Trend Rate] = 0.05, _Leeds, _Year, 'Trend Axis'[Month] = DATE ( 2024, 8, 1 ) ) ),
+    ROW ( "Case", "Both March events", "Pass", CALCULATE ( CONTAINSSTRING ( [Trend Events], "0.10%" ) && CONTAINSSTRING ( [Trend Events], "stay-at-home" ), _Leeds, _Year, 'Trend Axis'[Month] = DATE ( 2020, 3, 1 ) ) ),
+    ROW ( "Case", "Chronological latest events", "Pass", CALCULATE ( CONTAINSSTRING ( [Milestone 1], "16 Dec 2021" ) && CONTAINSSTRING ( [Milestone 2], "03 Aug 2023" ) && CONTAINSSTRING ( [Milestone 3], "01 Aug 2024" ), _Leeds, _Year ) ),
+    ROW ( "Case", "No events uses Bank Rate", "Pass", CALCULATE ( CONTAINSSTRING ( [Milestone 1], "Jan 2000" ) && CONTAINSSTRING ( [Milestone 3], "Dec 2000" ), _Leeds, DimDate[Year] = 2000 ) ),
+    ROW ( "Case", "Summary", "Pass", CALCULATE ( CONTAINSSTRING ( [Trend Brief], "5.1 pp ahead" ) && CONTAINSSTRING ( [Trend Brief], "+28.8%" ), _Leeds, _Year ) ),
+    ROW ( "Case", "Outside window", "Pass", CALCULATE ( ISBLANK ( [Trend Local] ) && ISBLANK ( [Trend UK] ) && ISBLANK ( [Trend Rate] ) && ISBLANK ( [Trend Events] ), _Leeds, _Year, 'Trend Axis'[Month] = DATE ( 2019, 11, 1 ) ) ),
+    ROW ( "Case", "Default latest finish", "Pass", CALCULATE ( [Trend End] = [Price Period] && DATEDIFF ( [Trend Start], [Trend End], MONTH ) = 60, _Leeds ) )
+)

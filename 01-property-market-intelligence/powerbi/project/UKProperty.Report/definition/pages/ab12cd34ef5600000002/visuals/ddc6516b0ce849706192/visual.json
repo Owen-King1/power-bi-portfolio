@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "UK House Price Index   /   Bank of England",
+                    "value": "UK HPI  /  Bank of England  /  GOV.UK  /  Electoral Commission     ·     Events provide context only.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -84,7 +84,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'UK House Price Index   /   Bank of England'"
+                  "Value": "'UK HPI  /  Bank of England  /  GOV.UK  /  Electoral Commission     ·     Events provide context only.'"
                 }
               }
             },

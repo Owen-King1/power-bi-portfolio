@@ -2363,6 +2363,185 @@ table 'Report Measures'
 
 		annotation CatalogueID = D07
 
+	/// Last published month for the selected year, area and types.
+	measure 'Trend End' =
+			[Price Period]
+		formatString: MMM yyyy
+		displayFolder: 13 Market Trends
+		lineageTag: adc80a4d-01b8-5c99-8063-2f435d63dd37
+
+		annotation CatalogueID = MT01
+
+	/// Earliest joint positive observation within five years of the endpoint.
+	measure 'Trend Start' =
+			VAR _End = [Trend End]
+			VAR _From = EDATE ( _End, -60 )
+			RETURN IF ( NOT ISBLANK ( _End ),
+			    MINX (
+			        FILTER ( ALL ( 'Trend Axis'[Month] ),
+			            VAR _At = 'Trend Axis'[Month]
+			            RETURN _At >= _From && _At <= _End &&
+			                CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) > 0 &&
+			                CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At,
+			                    REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001" ) > 0
+			        ), 'Trend Axis'[Month]
+			    )
+			)
+		formatString: MMM yyyy
+		displayFolder: 13 Market Trends
+		lineageTag: 91292735-468f-54e4-9ca6-11fb01df5d6a
+
+		annotation CatalogueID = MT02
+
+	/// Rebase the Local index to 100 on the first shared date. Preserve missing periods.
+	measure 'Trend Local' =
+			VAR _At = SELECTEDVALUE ( 'Trend Axis'[Month] )
+			VAR _End = [Trend End]
+			RETURN IF ( NOT ISBLANK ( _At ) && _At <= _End && _At >= EDATE ( _End, -60 ) && NOT ISBLANK ( _End ),
+			    VAR _Base = [Trend Start]
+			    VAR _First = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _Base )
+			    VAR _Value = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At )
+			    RETURN IF ( _At >= _Base && _First > 0 && _Value > 0, 100 * DIVIDE ( _Value, _First ) )
+			)
+		formatString: 0.00
+		displayFolder: 13 Market Trends
+		lineageTag: 6595e47a-8c8d-5488-afb6-92aa69b38bd7
+
+		annotation CatalogueID = MT03
+
+	/// Rebase the UK index to 100 on the first shared date. Preserve missing periods.
+	measure 'Trend UK' =
+			VAR _At = SELECTEDVALUE ( 'Trend Axis'[Month] )
+			VAR _End = [Trend End]
+			RETURN IF ( NOT ISBLANK ( _At ) && _At <= _End && _At >= EDATE ( _End, -60 ) && [Area Context] <> "K02000001" && NOT ISBLANK ( [Trend Local] ) && NOT ISBLANK ( _End ),
+			    VAR _Base = [Trend Start]
+			    VAR _First = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _Base, REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001" )
+			    VAR _Value = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At, REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001" )
+			    RETURN IF ( _At >= _Base && _First > 0 && _Value > 0, 100 * DIVIDE ( _Value, _First ) )
+			)
+		formatString: 0.00
+		displayFolder: 13 Market Trends
+		lineageTag: 4992b5b8-8194-5fec-9ad5-eee36e292d3c
+
+		annotation CatalogueID = MT04
+
+	/// Identify the shared interval and line styles.
+	measure 'Trend Caption' =
+			VAR _Base = [Trend Start]
+			VAR _End = [Trend End]
+			RETURN IF ( ISBLANK ( _Base ), "No common history. Choose another area, year or property type.",
+			    FORMAT ( _Base, "MMM yyyy" ) & " = 100    /    To " & FORMAT ( _End, "MMM yyyy" ) & "    /    " &
+			    [Type Label] & IF ( [Area Context] = "K02000001", "    /    UK only", "    /    Solid local, dashed UK" ) &
+			    IF ( [Observation Frequency] = "Quarterly", "    /    Quarterly", "" ) )
+		displayFolder: 13 Market Trends
+		lineageTag: f946fb03-79a5-503a-ac75-79112e13f23d
+
+		annotation CatalogueID = MT05
+
+	/// Compare cumulative changes over identical dates in percentage points.
+	measure 'Trend Brief' =
+			VAR _End = [Trend End]
+			VAR _Base = [Trend Start]
+			VAR _Local = CALCULATE ( [Trend Local], 'Trend Axis'[Month] = _End )
+			VAR _UK = CALCULATE ( [Trend UK], 'Trend Axis'[Month] = _End )
+			VAR _Gap = ROUND ( _Local - _UK, 1 )
+			VAR _Name = SELECTEDVALUE ( DimGeography[Area], "United Kingdom" )
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( _Base ) || ISBLANK ( _Local ), "No comparable price history for this selection.",
+			    _End = _Base, "Only one shared observation. Choose a later end year.",
+			    _Name & "  " & FORMAT ( _Local - 100, "+0.0;-0.0;0.0" ) & "% since " & FORMAT ( _Base, "MMM yyyy" ) &
+			    IF ( [Area Context] = "K02000001", "    /    Choose an area for a UK comparison.",
+			        IF ( ISBLANK ( _UK ), "    /    UK endpoint unavailable",
+			            "    /    UK  " & FORMAT ( _UK - 100, "+0.0;-0.0;0.0" ) & "%    /    " &
+			            IF ( _Gap = 0, "In line with UK", FORMAT ( ABS ( _Gap ), "0.0" ) & " pp " & IF ( _Gap > 0, "ahead of UK", "behind UK" ) ) ) )
+			)
+		displayFolder: 13 Market Trends
+		lineageTag: 39201ec9-6cbd-5b91-908f-dda08090f251
+
+		annotation CatalogueID = MT06
+
+	/// Month-specific context for plotted observations.
+	measure 'Trend Rate' =
+			VAR _At = SELECTEDVALUE ( 'Trend Axis'[Month] )
+			RETURN IF ( NOT ISBLANK ( [Trend Local] ), CALCULATE ( [Bank Rate %], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		formatString: 0.00%
+		displayFolder: 13 Market Trends
+		lineageTag: 56846d73-c064-577c-b01c-c04a2b263eda
+
+		annotation CatalogueID = MT07
+
+	/// Month-specific context for plotted observations.
+	measure 'Trend Events' =
+			VAR _At = SELECTEDVALUE ( 'Trend Axis'[Month] )
+			RETURN IF ( NOT ISBLANK ( [Trend Local] ), CALCULATE ( [Timeline Events], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		displayFolder: 13 Market Trends
+		lineageTag: 623c7cb8-d057-5d40-ab8b-042047e08c09
+
+		annotation CatalogueID = MT08
+
+	/// Chronological event or month-end Bank Rate snapshot within the visible window.
+	measure 'Milestone 1' =
+			VAR _Start = [Trend Start]
+			VAR _End = [Trend End]
+			VAR _Events = TOPN ( 3, FILTER ( ALL ( FactEvents ), FactEvents[Date] >= _Start && FactEvents[Date] <= EOMONTH ( _End, 0 ) ), FactEvents[Date], DESC, FactEvents[Event], ASC )
+			VAR _Count = COUNTROWS ( _Events ) + 0
+			VAR _Slot = 1
+			VAR _Offset = IF ( _Count = 1, 1, IF ( _Count = 2, 1, 0 ) )
+			VAR _Pick = _Slot - _Offset
+			VAR _Event = TOPN ( 1, TOPN ( MAX ( 0, _Pick ), _Events, FactEvents[Date], ASC, FactEvents[Event], DESC ), FactEvents[Date], DESC, FactEvents[Event], ASC )
+			VAR _At = SWITCH ( _Slot, 1, _Start, 2, EDATE ( _Start, INT ( DATEDIFF ( _Start, _End, MONTH ) / 2 ) ), _End )
+			VAR _Rate = CALCULATE ( [Bank Rate %], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At )
+			RETURN IF ( ISBLANK ( _Start ), "No shared period",
+			    IF ( _Pick > 0 && _Pick <= _Count,
+			        CONCATENATEX ( _Event, FORMAT ( FactEvents[Date], "dd MMM yyyy" ) & "  ·  " & FactEvents[Event] ),
+			        FORMAT ( _At, "MMM yyyy" ) & "  ·  Bank Rate " & IF ( ISBLANK ( _Rate ), "unavailable", FORMAT ( _Rate, "0.00%" ) ) ) )
+		displayFolder: 13 Market Trends
+		lineageTag: 5bab242e-5a50-55b7-95a2-48f32c62e07b
+
+		annotation CatalogueID = MT09
+
+	/// Chronological event or month-end Bank Rate snapshot within the visible window.
+	measure 'Milestone 2' =
+			VAR _Start = [Trend Start]
+			VAR _End = [Trend End]
+			VAR _Events = TOPN ( 3, FILTER ( ALL ( FactEvents ), FactEvents[Date] >= _Start && FactEvents[Date] <= EOMONTH ( _End, 0 ) ), FactEvents[Date], DESC, FactEvents[Event], ASC )
+			VAR _Count = COUNTROWS ( _Events ) + 0
+			VAR _Slot = 2
+			VAR _Offset = IF ( _Count = 1, 1, IF ( _Count = 2, 1, 0 ) )
+			VAR _Pick = _Slot - _Offset
+			VAR _Event = TOPN ( 1, TOPN ( MAX ( 0, _Pick ), _Events, FactEvents[Date], ASC, FactEvents[Event], DESC ), FactEvents[Date], DESC, FactEvents[Event], ASC )
+			VAR _At = SWITCH ( _Slot, 1, _Start, 2, EDATE ( _Start, INT ( DATEDIFF ( _Start, _End, MONTH ) / 2 ) ), _End )
+			VAR _Rate = CALCULATE ( [Bank Rate %], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At )
+			RETURN IF ( ISBLANK ( _Start ), "No shared period",
+			    IF ( _Pick > 0 && _Pick <= _Count,
+			        CONCATENATEX ( _Event, FORMAT ( FactEvents[Date], "dd MMM yyyy" ) & "  ·  " & FactEvents[Event] ),
+			        FORMAT ( _At, "MMM yyyy" ) & "  ·  Bank Rate " & IF ( ISBLANK ( _Rate ), "unavailable", FORMAT ( _Rate, "0.00%" ) ) ) )
+		displayFolder: 13 Market Trends
+		lineageTag: 436137c4-37ab-53c7-b95c-039d3351e028
+
+		annotation CatalogueID = MT10
+
+	/// Chronological event or month-end Bank Rate snapshot within the visible window.
+	measure 'Milestone 3' =
+			VAR _Start = [Trend Start]
+			VAR _End = [Trend End]
+			VAR _Events = TOPN ( 3, FILTER ( ALL ( FactEvents ), FactEvents[Date] >= _Start && FactEvents[Date] <= EOMONTH ( _End, 0 ) ), FactEvents[Date], DESC, FactEvents[Event], ASC )
+			VAR _Count = COUNTROWS ( _Events ) + 0
+			VAR _Slot = 3
+			VAR _Offset = IF ( _Count = 1, 1, IF ( _Count = 2, 1, 0 ) )
+			VAR _Pick = _Slot - _Offset
+			VAR _Event = TOPN ( 1, TOPN ( MAX ( 0, _Pick ), _Events, FactEvents[Date], ASC, FactEvents[Event], DESC ), FactEvents[Date], DESC, FactEvents[Event], ASC )
+			VAR _At = SWITCH ( _Slot, 1, _Start, 2, EDATE ( _Start, INT ( DATEDIFF ( _Start, _End, MONTH ) / 2 ) ), _End )
+			VAR _Rate = CALCULATE ( [Bank Rate %], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At )
+			RETURN IF ( ISBLANK ( _Start ), "No shared period",
+			    IF ( _Pick > 0 && _Pick <= _Count,
+			        CONCATENATEX ( _Event, FORMAT ( FactEvents[Date], "dd MMM yyyy" ) & "  ·  " & FactEvents[Event] ),
+			        FORMAT ( _At, "MMM yyyy" ) & "  ·  Bank Rate " & IF ( ISBLANK ( _Rate ), "unavailable", FORMAT ( _Rate, "0.00%" ) ) ) )
+		displayFolder: 13 Market Trends
+		lineageTag: 6894ff91-cb14-5a14-bfcd-580b1c5e2316
+
+		annotation CatalogueID = MT11
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

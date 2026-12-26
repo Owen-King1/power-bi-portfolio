@@ -55,7 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Market data",
+                    "value": "Comparing house prices",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -67,7 +67,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "UK House Price Index · Compare official price indices for the same geography, segment and month.",
+                    "value": "Choose one area, an ending year and one or more property types. Reset for the latest UK series.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -79,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Northern Ireland uses quarter-end observations. Volume and price releases can cover different months.",
+                    "value": "Both indices start at 100 on the first shared date in the five-year window. An index of 115 means 15% growth.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -103,7 +103,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Affordability and economics",
+                    "value": "Coverage and property types",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -115,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "ONS · Annual earnings, consumer prices, private rents and district boundaries. Bank of England · Bank Rate.",
+                    "value": "The UK uses the same dates and property types. Northern Ireland appears quarterly. Earlier windows can be shorter.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -127,7 +127,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The price-to-earnings proxy compares twelve monthly prices with median pay for the same calendar year.",
+                    "value": "A subset uses the mean of published index levels. Selecting all types restores the official all-property index.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -151,7 +151,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Investment screening",
+                    "value": "Bank Rate and events",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -163,7 +163,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Five factors compare eligible GB markets. Low sales volume is a warning unless explicitly excluded.",
+                    "value": "The timeline shows up to three recent events. Month-end Bank Rate readings fill unused spaces.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -175,7 +175,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Budget and location narrow the shortlist after ranking. Scores are relative and do not forecast returns.",
+                    "value": "Hover over the chart for monthly context. An event near a price change does not establish its cause.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -199,7 +199,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Simulator",
+                    "value": "Sources",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -211,7 +211,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Illustrative fixed-rate scenarios assume constant rent and expenses. Taxes, fees and overpayments are excluded.",
+                    "value": "UK House Price Index, Bank of England, GOV.UK and the Electoral Commission. Recent index values may change.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -276,7 +276,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Methods and sources. House prices, publication periods, affordability, screening rules and simulator assumptions. Use Back to report to return.'"
+                  "Value": "'Market Trends methods. Shared starting dates, type weighting, quarterly data, event selection and sources.'"
                 }
               }
             },

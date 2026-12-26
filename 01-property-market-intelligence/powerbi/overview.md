@@ -1,6 +1,6 @@
 # Executive Overview
 
-**Phase 8 approved · Phase 9.1 ready for review**
+**Phase 8 approved · Phase 9.1 approved**
 
 The investment committee can use this page to compare one market with the UK and identify five GB markets for further research. Open [UKProperty.pbip](project/UKProperty.pbip), refresh the model and select Executive Overview.
 

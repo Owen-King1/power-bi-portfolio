@@ -3,32 +3,86 @@
   "name": "34e51817fd970908f6f7",
   "position": {
     "x": 210,
-    "y": 617,
+    "y": 615,
     "width": 1044,
-    "height": 54,
-    "z": 1017,
-    "tabOrder": 160
+    "height": 56,
+    "z": 6163,
+    "tabOrder": 163
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Trend Brief"
+                }
+              },
+              "queryRef": "Report Measures.Trend Brief",
+              "nativeQueryRef": "Trend Brief",
+              "displayName": "Trend Brief"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
-      "general": [
+      "labels": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "Compare both series from a common starting point. Dated events provide context, not evidence of cause.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
-                      "color": "#123F39"
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#123F39'"
                     }
                   }
-                ]
+                }
               }
-            ]
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]
@@ -49,7 +103,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4F1ED'"
+                      "Value": "'#E5F1ED'"
                     }
                   }
                 }
@@ -84,7 +138,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Compare both series from a common starting point. Dated events provide context, not evidence of cause.'"
+                  "Value": "'Cumulative growth in the selected market and the UK, with the difference in percentage points.'"
                 }
               }
             },
@@ -98,7 +152,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

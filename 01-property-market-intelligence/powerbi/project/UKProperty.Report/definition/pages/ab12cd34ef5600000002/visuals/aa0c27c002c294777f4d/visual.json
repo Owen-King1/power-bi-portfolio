@@ -3,32 +3,86 @@
   "name": "aa0c27c002c294777f4d",
   "position": {
     "x": 90,
-    "y": 491,
-    "width": 1164,
-    "height": 111,
-    "z": 1036,
-    "tabOrder": 169
+    "y": 525,
+    "width": 380,
+    "height": 76,
+    "z": 6174,
+    "tabOrder": 174
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Milestone 1"
+                }
+              },
+              "queryRef": "Report Measures.Milestone 1",
+              "nativeQueryRef": "Milestone 1",
+              "displayName": "Milestone 1"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
-      "general": [
+      "labels": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "Bank Rate timeline",
-                    "textStyle": {
-                      "fontFamily": "Georgia",
-                      "fontSize": "16pt",
-                      "color": "#123F39"
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#123F39'"
                     }
                   }
-                ]
+                }
               }
-            ]
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]
@@ -84,7 +138,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bank Rate timeline'"
+                  "Value": "'Timeline item 1. Historical event or month-end Bank Rate for the displayed period.'"
                 }
               }
             },
@@ -98,8 +152,7 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   },
   "isHidden": true
 }

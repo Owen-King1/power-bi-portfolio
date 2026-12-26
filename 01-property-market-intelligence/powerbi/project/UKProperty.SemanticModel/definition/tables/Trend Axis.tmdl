@@ -1,0 +1,16 @@
+/// Disconnected months let the year picker set the endpoint without cutting off earlier observations.
+table 'Trend Axis'
+	lineageTag: 844fdb01-e125-5d29-b75b-e1fcf52b895c
+
+	/// Calendar month on the five-year comparison chart.
+	column 'Month'
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 9f615336-7a46-5501-a5cb-5fbae96eb1da
+		summarizeBy: none
+		sourceColumn: [Month]
+
+	partition 'Trend Axis' = calculated
+		mode: import
+		source =
+			SELECTCOLUMNS ( CALCULATETABLE ( VALUES ( DimDate[Month start] ), DimDate[In reporting window] = TRUE () ), "Month", DimDate[Month start] )

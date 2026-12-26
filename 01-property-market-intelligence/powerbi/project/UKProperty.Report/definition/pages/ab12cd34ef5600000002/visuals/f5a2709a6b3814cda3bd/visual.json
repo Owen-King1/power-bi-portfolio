@@ -3,11 +3,11 @@
   "name": "f5a2709a6b3814cda3bd",
   "position": {
     "x": 210,
-    "y": 83,
-    "width": 905,
+    "y": 483,
+    "width": 1044,
     "height": 40,
-    "z": 1013,
-    "tabOrder": 270
+    "z": 6178,
+    "tabOrder": 178
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Has this market consistently outperformed the UK?",
+                    "value": "Bank Rate and historical events",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#505958"
+                      "fontFamily": "Georgia",
+                      "fontSize": "14pt",
+                      "color": "#123F39"
                     }
                   }
                 ]
@@ -84,7 +84,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Has this market consistently outperformed the UK?'"
+                  "Value": "'Selected events in date order. Bank Rate snapshots fill open positions.'"
                 }
               }
             },
