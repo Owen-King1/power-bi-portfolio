@@ -99,14 +99,14 @@
             "singleSelect": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "strictSingleSelect": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -250,7 +250,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Area. Select one or more places. Prices and indices use equal area weights. Clear to show the UK.'"
+                  "Value": "'Area. Search and choose one market. Reset filters for the UK.'"
                 }
               }
             },

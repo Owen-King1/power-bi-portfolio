@@ -1,36 +1,12 @@
--- Slicer-shaped filters. Expected prices and volumes come from the Dec 2024 source snapshot.
+-- Explicit area selections replace one another. Multi-area filters cannot create a synthetic total.
 EVALUATE
-VAR _Pair = TREATAS ( { "Leeds", "Manchester" }, DimGeography[Area] )
-VAR _Three = TREATAS ( { "Leeds", "Manchester", "Hartlepool" }, DimGeography[Area] )
-VAR _Mixed = TREATAS ( { "England", "Northern Ireland" }, DimGeography[Area] )
-VAR _Types = TREATAS ( { "Detached", "Flat" }, DimPropertyType[Property type code] )
 VAR _Year = TREATAS ( { 2024 }, DimDate[Year] )
-VAR _Dec = TREATAS ( { DATE ( 2024, 12, 1 ) }, DimDate[Month start] )
-VAR _Total = "15,015"
-VAR _Line = SUMMARIZECOLUMNS ( DimDate[Month start], _Pair, _Types, _Year, "Local", [Overview Growth %], "UK", [Overview UK %] )
-VAR _Quarter = SUMMARIZECOLUMNS ( DimDate[Month start], _Mixed, _Year, "Local", [Overview Growth %], "UK", [Overview UK %] )
-VAR _Matrix = SUMMARIZECOLUMNS ( DimDate[Month year], _Pair, _Types, _Year, "Sales", [Area Monthly Sales], "Price", [Month Price] )
+VAR _Types = TREATAS ( { "Detached", "Flat" }, DimPropertyType[Property type code] )
 RETURN UNION (
-    ROW ( "Case", "One area", "Pass", CALCULATE ( [Sales Card] = "10,063" && [Average Price GBP] = 238383, DimGeography[Area] = "Leeds", _Year ) ),
-    ROW ( "Case", "Two areas annual volume", "Pass", CALCULATE ( [Sales Card] = _Total && [Sales 12M] = 15015, _Pair, _Year ) ),
-    ROW ( "Case", "All types regardless of property selection", "Pass",
-        CALCULATE ( [Sales Card], _Pair, _Year, _Types ) = _Total &&
-        CALCULATE ( [Sales Caption], _Pair, _Year, _Types ) = CALCULATE ( [Sales Caption], _Pair, _Year ) &&
-        CALCULATE ( [Sales Ink], _Pair, _Year, _Types ) = CALCULATE ( [Sales Ink], _Pair, _Year ) ),
-    ROW ( "Case", "Two area price and index", "Pass", CALCULATE ( [Average Price GBP] = 241020.5 && ABS ( [House Price Index] - 104.75 ) < 1E-8, _Pair, _Dec ) ),
-    ROW ( "Case", "Two areas and two types", "Pass", CALCULATE (
-        [Average Price GBP] = ( 439674 + 152420 + 460855 + 195034 ) / 4 &&
-        [Month Price] = [Average Price GBP] && [Month Rate] = [Annual Growth %] &&
-        [Month Gap] = [UK Performance Gap pp] && NOT ISBLANK ( [Annual Growth %] ), _Pair, _Types, _Dec ) ),
-    ROW ( "Case", "Three area volume", "Pass", CALCULATE ( [Sales 12M] = 16503, _Three, _Year ) ),
-    ROW ( "Case", "Chart local and UK", "Pass", COUNTX ( _Line, [Local] ) = 12 && COUNTX ( _Line, [UK] ) = 12 ),
-    ROW ( "Case", "Common quarters only", "Pass", COUNTROWS ( _Quarter ) = 4 && COUNTX ( _Quarter, [UK] ) = 4 ),
-    ROW ( "Case", "Explorer reconciles", "Pass", COUNTX ( _Matrix, [Price] ) = 12 && SUMX ( _Matrix, [Sales] ) = 15015 ),
-    ROW ( "Case", "City and region", "Pass", CALCULATE ( [Selected Area Count] = 1 && [Area Context] = "E12000003" && [Sales 12M] > 0, DimGeography[Area] IN { "Leeds", "Yorkshire and The Humber" }, _Year ) ),
-    ROW ( "Case", "City and county", "Pass", CALCULATE ( [Area Context] = "E11000006" && [Area Monthly Sales] = 2940, DimGeography[Area] IN { "Leeds", "West Yorkshire" }, _Dec ) ),
-    ROW ( "Case", "Country and district", "Pass", CALCULATE ( [Area Context] = "E92000001", DimGeography[Area] IN { "England", "Manchester" } ) ),
-    ROW ( "Case", "National overlap", "Pass", CALCULATE ( [Area Context] = "K02000001", DimGeography[Area] IN { "United Kingdom", "England" } ) ),
-    ROW ( "Case", "Separate nations", "Pass", CALCULATE ( [Selected Area Count] = 2 && [Sales 12M] > 0, DimGeography[Area] IN { "England", "Wales" }, _Year ) ),
-    ROW ( "Case", "Partial price coverage", "Pass", CALCULATE ( ISBLANK ( [Month Price] ), DimGeography[Area] IN { "City of London", "Leeds" }, _Types, DimDate[Month start] = DATE ( 2000, 1, 1 ) ) ),
-    ROW ( "Case", "Reset", "Pass", CALCULATE ( [Area Context] = "K02000001" && [Average Price GBP] = 263991, _Dec ) )
+    ROW ( "Case", "Leeds", "Pass", CALCULATE ( [Sales Card] = "10,063" && [Average Price GBP] = 238383, DimGeography[Area] = "Leeds", _Year ) ),
+    ROW ( "Case", "Manchester", "Pass", CALCULATE ( [Sales Card] = "4,952", DimGeography[Area] = "Manchester", _Year ) ),
+    ROW ( "Case", "County alone", "Pass", CALCULATE ( [Sales Card] = "29,502" && [Average Price GBP] = 201225, DimGeography[Area] = "West Yorkshire", _Year ) ),
+    ROW ( "Case", "Two types in one area", "Pass", CALCULATE ( [Sales Card] = "10,063" && [Average Price GBP] = 296047, DimGeography[Area] = "Leeds", _Year, _Types ) ),
+    ROW ( "Case", "Reject a combined market", "Pass", CALCULATE ( ISBLANK ( [Area Context] ) && ISBLANK ( [Sales 12M] ) && ISBLANK ( [Average Price GBP] ), DimGeography[Area] IN { "Leeds", "Manchester" }, _Year ) ),
+    ROW ( "Case", "UK default", "Pass", CALCULATE ( [Area Context] = "K02000001" && [Average Price GBP] = 263991, _Year ) )
 )

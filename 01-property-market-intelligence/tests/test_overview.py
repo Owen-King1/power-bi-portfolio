@@ -90,7 +90,7 @@ def test_property_filter_reaches_both_layouts_and_tooltips():
         assert any(measure in str(v) for v in hover)
 
 
-def test_multi_area_slicer_and_fixed_sales_card():
+def test_single_area_slicer_and_fixed_sales_card():
     order = read(PAGES / "pages.json")["pageOrder"]
     for page in (order[0], order[7]):
         items = [read(f) for f in (PAGES / page / "visuals").glob("*/visual.json")]
@@ -98,7 +98,8 @@ def test_multi_area_slicer_and_fixed_sales_card():
                  and "DimGeography.Area" in str(i["visual"]["query"])]
         selection = area["visual"]["objects"]["selection"][0]["properties"]
         for setting in ("singleSelect", "strictSingleSelect"):
-            assert selection[setting]["expr"]["Literal"]["Value"] == "false"
+            assert selection[setting]["expr"]["Literal"]["Value"] == "true"
+        assert selection["selectAllCheckboxEnabled"]["expr"]["Literal"]["Value"] == "false"
         blocked = {link["target"] for link in read(PAGES / page / "page.json")["visualInteractions"]
                    if link["source"] == area["name"] and link["type"] == "NoFilter"}
         for item in items:

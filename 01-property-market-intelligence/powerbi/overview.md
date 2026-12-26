@@ -2,7 +2,7 @@
 
 **Phase 8 approved · Phase 9.1 ready for review**
 
-The investment committee can use this page to compare one or more markets with the UK and identify five GB markets for further research. Open [UKProperty.pbip](project/UKProperty.pbip), refresh the model and select Executive Overview.
+The investment committee can use this page to compare one market with the UK and identify five GB markets for further research. Open [UKProperty.pbip](project/UKProperty.pbip), refresh the model and select Executive Overview.
 
 ## Read the page
 
@@ -19,17 +19,9 @@ The screening date is the common eligible period. The summary uses the latest av
 
 The two report tooltips provide benchmark and scoring detail. The main page also exposes both comparisons without hover. The [presentation measures](project/UKProperty.SemanticModel/definition/tables/Report%20Measures.tmdl) in **10 Executive Overview** cover the chart window and comparison series (O01–O04), provenance and screening scope (O05–O06), tooltip detail (O07–O08), dated captions and commentary (O09–O11).
 
-## Selecting multiple areas
+## Selecting an area
 
-Search and select without Ctrl. Executive Overview and Market Explorer have independent slicers. If a selected area contains another selection, both stay ticked. The calculations keep only the largest selected geography in each branch. Remove that geography to restore its selected descendants. The overview and monthly coverage notes explain exclusions. The GB shortlist remains independent of local filters.
-
-For the year ending December 2024, Leeds and West Yorkshire together use the official West Yorkshire price of GBP 201,225 and 29,502 sales. Adding Manchester gives GBP 222,441.50 and 34,454 sales. Each remaining area carries equal weight in price and index levels. Growth compares the mean index with its value a year earlier. Sales use the same 12 complete months and cover all property types. Missing observations still follow the coverage rules.
-
-### Hierarchy maintenance
-
-The hidden Excluded Area Codes measure uses UK, Great Britain, England and Wales, individual nations and the English region codes in the geography lookup. Its inline table links all 233 two-tier, metropolitan and London districts to 29 groups, then those groups to regions. Unitary authorities belong directly to their region. The county links use the [ONS April 2025 lookup](https://www.arcgis.com/home/item.html?id=3a815d3b4fa746a98390f52b1196d37d). The metropolitan and London groups follow HPI sales coverage. No extra credentials or refresh dependencies are required.
-
-This is the published geography snapshot, applied consistently across the time series. Review the inline links when geography codes change. Run [hierarchy checks](../tests/test_area_hierarchy.py) for complete membership, regional consistency and historical sales reconciliation. Published parent totals can differ slightly from district sums, so the report uses the official parent observation.
+Search for one area on Executive Overview or Market Explorer. Choosing another area replaces the current selection. The two pages have independent filters. Reset filters for the UK series. The GB shortlist stays independent of the local area.
 
 ## How property selection works
 
@@ -49,8 +41,7 @@ The [type screen](project/UKProperty.SemanticModel/definition/tables/Type%20Scre
 
 Refresh first, then run these queries in DAX query view. All Pass values should be True.
 
-- [Containment](tests/containment.dax) compares the cards, captions, colours, growth tooltip, both trend lines and Explorer values against manually reduced selections.
-- [Area selection](tests/areas.dax) checks combined prices, sales, benchmarks, coverage and overlap.
+- [Area selection](tests/areas.dax) checks single markets, the UK default, multiple property types and invalid multi-area filters.
 - [Type selection](tests/type-selection.dax) checks the four individual types, six pairs, four triples, all types and the reset equivalent against stored December 2024 source values for Leeds and the UK.
 - [Shortlist](tests/type-shortlist.dax) checks the same combinations against a separate reconstruction of the balanced scores, order and prices. It checks each row’s driver.
 - [Coverage](tests/type-coverage.dax) checks a true reset, a missing component, national and quarterly data, area sales, the five-year window and uniqueness.
