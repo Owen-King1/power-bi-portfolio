@@ -143,7 +143,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rolling twelve-month sales across all property types for the selected areas. Overlapping areas are not added.'"
+                  "Value": "'Rolling twelve-month sales across all property types for the selected areas. Areas included in a larger selection count only once.'"
                 }
               }
             },

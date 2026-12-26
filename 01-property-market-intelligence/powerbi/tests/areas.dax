@@ -26,11 +26,11 @@ RETURN UNION (
     ROW ( "Case", "Chart local and UK", "Pass", COUNTX ( _Line, [Local] ) = 12 && COUNTX ( _Line, [UK] ) = 12 ),
     ROW ( "Case", "Common quarters only", "Pass", COUNTROWS ( _Quarter ) = 4 && COUNTX ( _Quarter, [UK] ) = 4 ),
     ROW ( "Case", "Explorer reconciles", "Pass", COUNTX ( _Matrix, [Price] ) = 12 && SUMX ( _Matrix, [Sales] ) = 15015 ),
-    ROW ( "Case", "City and region", "Pass", CALCULATE ( [Sales Overlap] && ISBLANK ( [Sales 12M] ) && NOT ISBLANK ( [Average Price GBP] ), DimGeography[Area] IN { "Leeds", "Yorkshire and The Humber" }, _Year ) ),
-    ROW ( "Case", "City and county", "Pass", CALCULATE ( [Sales Overlap] && ISBLANK ( [Area Monthly Sales] ), DimGeography[Area] IN { "Leeds", "West Yorkshire" }, _Dec ) ),
-    ROW ( "Case", "Country and district", "Pass", CALCULATE ( [Sales Overlap], DimGeography[Area] IN { "England", "Manchester" } ) ),
-    ROW ( "Case", "National overlap", "Pass", CALCULATE ( [Sales Overlap], DimGeography[Area] IN { "United Kingdom", "England" } ) ),
-    ROW ( "Case", "Separate nations", "Pass", CALCULATE ( NOT [Sales Overlap] && [Sales 12M] > 0, DimGeography[Area] IN { "England", "Wales" }, _Year ) ),
+    ROW ( "Case", "City and region", "Pass", CALCULATE ( [Selected Area Count] = 1 && [Area Context] = "E12000003" && [Sales 12M] > 0, DimGeography[Area] IN { "Leeds", "Yorkshire and The Humber" }, _Year ) ),
+    ROW ( "Case", "City and county", "Pass", CALCULATE ( [Area Context] = "E11000006" && [Area Monthly Sales] = 2940, DimGeography[Area] IN { "Leeds", "West Yorkshire" }, _Dec ) ),
+    ROW ( "Case", "Country and district", "Pass", CALCULATE ( [Area Context] = "E92000001", DimGeography[Area] IN { "England", "Manchester" } ) ),
+    ROW ( "Case", "National overlap", "Pass", CALCULATE ( [Area Context] = "K02000001", DimGeography[Area] IN { "United Kingdom", "England" } ) ),
+    ROW ( "Case", "Separate nations", "Pass", CALCULATE ( [Selected Area Count] = 2 && [Sales 12M] > 0, DimGeography[Area] IN { "England", "Wales" }, _Year ) ),
     ROW ( "Case", "Partial price coverage", "Pass", CALCULATE ( ISBLANK ( [Month Price] ), DimGeography[Area] IN { "City of London", "Leeds" }, _Types, DimDate[Month start] = DATE ( 2000, 1, 1 ) ) ),
     ROW ( "Case", "Reset", "Pass", CALCULATE ( [Area Context] = "K02000001" && [Average Price GBP] = 263991, _Dec ) )
 )

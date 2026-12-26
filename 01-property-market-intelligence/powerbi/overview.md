@@ -21,9 +21,15 @@ The two report tooltips provide benchmark and scoring detail. The main page also
 
 ## Selecting multiple areas
 
-Search for areas and select each without holding Ctrl. Executive Overview and Market Explorer have independent filters. Each selected area has equal weight in the price and index averages. Growth compares the average index with its value a year earlier. The latest common observation needs coverage for every selected area and type.
+Search and select without Ctrl. Executive Overview and Market Explorer have independent slicers. If a selected area contains another selection, both stay ticked. The calculations keep only the largest selected geography in each branch. Remove that geography to restore its selected descendants. The overview and monthly coverage notes explain exclusions. The GB shortlist remains independent of local filters.
 
-Sales add transactions for the same 12 months across areas. If coverage is incomplete or areas may overlap, the card withholds the total. For example, select Leeds and Manchester to see 15,015 sales for the year ending December 2024. Selecting Leeds with West Yorkshire risks counting Leeds twice. County and district combinations can trigger this warning even when separate because the model lacks a complete boundary lookup. Prices still give each selected area equal weight.
+For the year ending December 2024, Leeds and West Yorkshire together use the official West Yorkshire price of GBP 201,225 and 29,502 sales. Adding Manchester gives GBP 222,441.50 and 34,454 sales. Each remaining area carries equal weight in price and index levels. Growth compares the mean index with its value a year earlier. Sales use the same 12 complete months and cover all property types. Missing observations still follow the coverage rules.
+
+### Hierarchy maintenance
+
+The hidden Excluded Area Codes measure uses UK, Great Britain, England and Wales, individual nations and the English region codes in the geography lookup. Its inline table links all 233 two-tier, metropolitan and London districts to 29 groups, then those groups to regions. Unitary authorities belong directly to their region. The county links use the [ONS April 2025 lookup](https://www.arcgis.com/home/item.html?id=3a815d3b4fa746a98390f52b1196d37d). The metropolitan and London groups follow HPI sales coverage. No extra credentials or refresh dependencies are required.
+
+This is the published geography snapshot, applied consistently across the time series. Review the inline links when geography codes change. Run [hierarchy checks](../tests/test_area_hierarchy.py) for complete membership, regional consistency and historical sales reconciliation. Published parent totals can differ slightly from district sums, so the report uses the official parent observation.
 
 ## How property selection works
 
@@ -43,6 +49,7 @@ The [type screen](project/UKProperty.SemanticModel/definition/tables/Type%20Scre
 
 Refresh first, then run these queries in DAX query view. All Pass values should be True.
 
+- [Containment](tests/containment.dax) compares the cards, captions, colours, growth tooltip, both trend lines and Explorer values against manually reduced selections.
 - [Area selection](tests/areas.dax) checks combined prices, sales, benchmarks, coverage and overlap.
 - [Type selection](tests/type-selection.dax) checks the four individual types, six pairs, four triples, all types and the reset equivalent against stored December 2024 source values for Leeds and the UK.
 - [Shortlist](tests/type-shortlist.dax) checks the same combinations against a separate reconstruction of the balanced scores, order and prices. It checks each row’s driver.

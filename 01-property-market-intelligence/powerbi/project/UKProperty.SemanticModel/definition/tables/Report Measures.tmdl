@@ -7,6 +7,9 @@ table 'Report Measures'
 			SWITCH (
 			    TRUE (),
 			    HASONEVALUE ( DimGeography[Area code] ), SELECTEDVALUE ( DimGeography[Area code] ),
+			    ISFILTERED ( DimGeography[Area] ) && [Selected Area Count] = 1,
+			    VAR _Drop = [Excluded Area Codes]
+			    RETURN MAXX ( FILTER ( DimGeography, NOT PATHCONTAINS ( _Drop, DimGeography[Area code] ) ), DimGeography[Area code] ),
 			    NOT ISCROSSFILTERED ( DimGeography ),
 			        CALCULATE (
 			            SELECTEDVALUE ( DimGeography[Area code] ),
@@ -45,8 +48,10 @@ table 'Report Measures'
 
 	/// For a subset, average the published prices only with one nonblank row per selected type.
 	measure 'Price Observation GBP' =
+			VAR _Drop = [Excluded Area Codes]
 			VAR _Areas = [Selected Area Count]
 			RETURN IF ( _Areas > 1,
+			    CALCULATE (
 			    VAR _Cells = _Areas * COUNTROWS ( DimPropertyType )
 			    RETURN IF ( MIN ( DimDate[Month start] ) = MAX ( DimDate[Month start] ),
 			        SWITCH ( [Segment Context],
@@ -55,6 +60,8 @@ table 'Report Measures'
 			            "Type", IF ( COUNTROWS ( FactPropertyPrices ) = _Cells && COUNTA ( FactPropertyPrices[Price GBP] ) = _Cells,
 			                AVERAGE ( FactPropertyPrices[Price GBP] ) )
 			        )
+			    ),
+			        KEEPFILTERS ( FILTER ( VALUES ( DimGeography[Area code] ), NOT PATHCONTAINS ( _Drop, DimGeography[Area code] ) ) )
 			    ),
 			    VAR AreaCode = [Area Context]
 			    VAR Segment = [Segment Context]
@@ -86,8 +93,10 @@ table 'Report Measures'
 
 	/// Average complete sets of unadjusted type indices before computing changes.
 	measure 'Index Observation' =
+			VAR _Drop = [Excluded Area Codes]
 			VAR _Areas = [Selected Area Count]
 			RETURN IF ( _Areas > 1,
+			    CALCULATE (
 			    VAR _Cells = _Areas * COUNTROWS ( DimPropertyType )
 			    RETURN IF ( MIN ( DimDate[Month start] ) = MAX ( DimDate[Month start] ),
 			        SWITCH ( [Segment Context],
@@ -96,6 +105,8 @@ table 'Report Measures'
 			            "Type", IF ( COUNTROWS ( FactPropertyPrices ) = _Cells && COUNTA ( FactPropertyPrices[House price index] ) = _Cells,
 			                AVERAGE ( FactPropertyPrices[House price index] ) )
 			        )
+			    ),
+			        KEEPFILTERS ( FILTER ( VALUES ( DimGeography[Area code] ), NOT PATHCONTAINS ( _Drop, DimGeography[Area code] ) ) )
 			    ),
 			    VAR AreaCode = [Area Context]
 			    VAR Segment = [Segment Context]
@@ -134,7 +145,29 @@ table 'Report Measures'
 			        VALUES ( DimDate[Month start] ),
 			        KEEPFILTERS ( DimDate[In reporting window] = TRUE () )
 			    )
-			RETURN
+			// Resolve the geography set once before scanning months for complete coverage.
+			RETURN IF ( ISFILTERED ( DimGeography[Area] ) && COUNTROWS ( DimGeography ) > 1 && Segment IN { "All", "Type" },
+			    VAR _Drop = [Excluded Area Codes]
+			    VAR _Keep = FILTER ( VALUES ( DimGeography[Area code] ), NOT PATHCONTAINS ( _Drop, DimGeography[Area code] ) )
+			    VAR _N = COUNTROWS ( _Keep )
+			    VAR _Cells = _N * COUNTROWS ( DimPropertyType )
+			    RETURN CALCULATE (
+			        SWITCH ( Segment,
+			                "All", MAXX (
+			                FILTER ( Months,
+			                    CALCULATE ( COUNTROWS ( FactHousePrices ) ) = _N &&
+			                    CALCULATE ( COUNT ( FactHousePrices[Average price GBP] ) ) = _N
+			                ), DimDate[Month start]
+			            ),
+			                "Type", MAXX (
+			                FILTER ( Months,
+			                    CALCULATE ( COUNTROWS ( FactPropertyPrices ) ) = _Cells &&
+			                    CALCULATE ( COUNT ( FactPropertyPrices[Price GBP] ) ) = _Cells
+			                ), DimDate[Month start]
+			            )
+			        ),
+			        KEEPFILTERS ( _Keep )
+			    ),
 			    IF (
 			        ValidSeries && ( NOT ISBLANK ( [Area Context] ) || [Selected Area Count] > 1 ),
 			        MAXX (
@@ -142,13 +175,14 @@ table 'Report Measures'
 			            DimDate[Month start]
 			        )
 			    )
+			)
 		formatString: MMM yyyy
 		displayFolder: 01 Market
 		lineageTag: 80f9e4e5-0dbe-54bb-b39d-f3f2745b5b70
 
 		annotation CatalogueID = M05
 
-	/// Evaluate the observation at Price Period without averaging areas.
+	/// Evaluate the observation at the latest common price period.
 	measure 'Average Price GBP' =
 			VAR AnchorDate = [Price Period]
 			RETURN
@@ -178,10 +212,14 @@ table 'Report Measures'
 
 	/// Show the frequency for the routed series.
 	measure 'Observation Frequency' =
+			VAR _Drop = [Excluded Area Codes]
 			VAR _Areas = [Selected Area Count]
 			RETURN IF ( _Areas > 1,
+			    CALCULATE (
 			    IF ( NOT ISBLANK ( [Price Period] ),
 			        IF ( "Northern Ireland" IN VALUES ( DimGeography[Country] ), "Quarterly", "Monthly" ) ),
+			        KEEPFILTERS ( FILTER ( VALUES ( DimGeography[Area code] ), NOT PATHCONTAINS ( _Drop, DimGeography[Area code] ) ) )
+			    ),
 			    VAR AreaCode = [Area Context]
 			    VAR Segment = [Segment Context]
 			    VAR AnchorDate = [Price Period]
@@ -212,12 +250,16 @@ table 'Report Measures'
 
 	/// Use official volume or the supported purchase or build breakdown at one month.
 	measure 'Sales Observation' =
+			VAR _Drop = [Excluded Area Codes]
 			VAR _Areas = [Selected Area Count]
 			RETURN IF ( _Areas > 1,
+			    CALCULATE (
 			    IF ( [Segment Context] = "All" && MIN ( DimDate[Month start] ) = MAX ( DimDate[Month start] ) &&
-			        NOT [Sales Overlap] && COUNTROWS ( FactSalesVolumes ) = _Areas &&
+			        COUNTROWS ( FactSalesVolumes ) = _Areas &&
 			        COUNT ( FactSalesVolumes[Sales volume] ) = _Areas,
 			        SUM ( FactSalesVolumes[Sales volume] ) ),
+			        KEEPFILTERS ( FILTER ( VALUES ( DimGeography[Area code] ), NOT PATHCONTAINS ( _Drop, DimGeography[Area code] ) ) )
+			    ),
 			    VAR AreaCode = [Area Context]
 			    VAR Segment = [Segment Context]
 			    RETURN
@@ -250,7 +292,22 @@ table 'Report Measures'
 			        VALUES ( DimDate[Month start] ),
 			        KEEPFILTERS ( DimDate[In reporting window] = TRUE () )
 			    )
-			RETURN
+			// Resolve the geography set once before scanning months for complete coverage.
+			RETURN IF ( ISFILTERED ( DimGeography[Area] ) && COUNTROWS ( DimGeography ) > 1 && Segment IN { "All", "Type" },
+			    VAR _Drop = [Excluded Area Codes]
+			    VAR _Keep = FILTER ( VALUES ( DimGeography[Area code] ), NOT PATHCONTAINS ( _Drop, DimGeography[Area code] ) )
+			    VAR _N = COUNTROWS ( _Keep )
+			    RETURN CALCULATE (
+			        SWITCH ( Segment,
+			                "All", MAXX (
+			                FILTER ( Months,
+			                    CALCULATE ( COUNTROWS ( FactSalesVolumes ) ) = _N &&
+			                    CALCULATE ( COUNT ( FactSalesVolumes[Sales volume] ) ) = _N
+			                ), DimDate[Month start]
+			            )
+			        ),
+			        KEEPFILTERS ( _Keep )
+			    ),
 			    IF (
 			        ValidSeries && ( NOT ISBLANK ( [Area Context] ) || [Selected Area Count] > 1 ),
 			        MAXX (
@@ -258,6 +315,7 @@ table 'Report Measures'
 			            DimDate[Month start]
 			        )
 			    )
+			)
 		formatString: MMM yyyy
 		displayFolder: 01 Market
 		lineageTag: 2a92e1c6-8231-5172-8744-ed5fa83f0f88
@@ -1969,9 +2027,9 @@ table 'Report Measures'
 			VAR _Volume = CALCULATE ( [Sales 12M], REMOVEFILTERS ( DimPropertyType ) )
 			VAR _Period = CALCULATE ( [Sales Period], REMOVEFILTERS ( DimPropertyType ) )
 			VAR _Change = CALCULATE ( [Sales Change %], REMOVEFILTERS ( DimPropertyType ) )
-			RETURN IF ( [Sales Overlap], "Check area overlap", IF ( ISBLANK ( _Volume ), "Incomplete history",
+			RETURN IF ( ISBLANK ( _Volume ), "Incomplete history",
 			    "To " & FORMAT ( _Period, "MMM yyyy" ) &
-			    IF ( NOT ISBLANK ( _Change ), "  ·  " & FORMAT ( _Change, "+0.0%;-0.0%;0.0%" ) & " YoY" ) ) )
+			    IF ( NOT ISBLANK ( _Change ), "  ·  " & FORMAT ( _Change, "+0.0%;-0.0%;0.0%" ) & " YoY" ) )
 		displayFolder: 09 Visual components
 		lineageTag: 2f49dc35-65a9-5523-b50d-e752b852f6e8
 
@@ -2055,7 +2113,7 @@ table 'Report Measures'
 	/// Explain scope or missing observations.
 	measure 'Coverage Note' =
 			SWITCH ( TRUE (),
-			    [Sales Overlap], "Sales withheld for possible overlap. Select separate areas at the same level.",
+			    LEN ( [Area Exclusion Note] ) > 0, [Area Exclusion Note],
 			    [Selected Area Count] > 1, [Selected Area Label] & "   /   " & [Type Label] & "   /   Common periods only. Sales cover all types.",
 			    ISBLANK ( [Price Period] ), "No prices for this selection. Try a different area, year or property type.",
 			    [Segment Context] <> "All", [Type Label] & "   /   Sales are area totals across all types. Growth uses the selected indices.",
@@ -2201,7 +2259,7 @@ table 'Report Measures'
 			VAR _Gap = ROUND ( [UK Performance Gap pp], 1 )
 			VAR _Text = _Area & "   |   Annual growth " &
 			    IF ( _Gap = 0, "in line with UK", FORMAT ( ABS ( _Gap ), "0.0" ) & " pp " & IF ( _Gap > 0, "above", "below" ) & " UK" )
-			RETURN IF ( [Sales Overlap], "Sales withheld. Choose non-overlapping areas at the same level. Prices use equal area weights.", IF ( ISBLANK ( [UK Performance Gap pp] ) || [Area Context] = "K02000001",
+			RETURN IF ( LEN ( [Area Exclusion Note] ) > 0, [Area Exclusion Note], IF ( ISBLANK ( [UK Performance Gap pp] ) || [Area Context] = "K02000001",
 			    [Market Reading],
 			    _Text & IF ( NOT ISBLANK ( _Sales ),  "   |   Sales (all types) " & FORMAT ( _Sales, "+0.0%;-0.0%;0.0%" ) &
 			        " YoY to " & FORMAT ( _SalesDate, "MMM yyyy" ),
@@ -2375,7 +2433,6 @@ table 'Report Measures'
 			    ISBLANK ( [Month Price] ) && ISBLANK ( [Area Monthly Sales] ), BLANK (),
 			    ISBLANK ( [Month Price] ), "Price unavailable",
 			    ISBLANK ( [Month Rate] ), "No prior year",
-			    [Sales Overlap], "Check area overlap",
 			    ISBLANK ( [Area Monthly Sales] ), "Sales unavailable",
 			    [Segment Context] = "Type", "All-type sales",
 			    "Available"
@@ -2404,7 +2461,8 @@ table 'Report Measures'
 
 	/// Recognise an explicit Area slicer set. Keep other geographic totals subject to the original single-code rules.
 	measure 'Selected Area Count' =
-			IF ( ISFILTERED ( DimGeography[Area] ), COUNTROWS ( DimGeography ), 1 )
+			VAR _Drop = [Excluded Area Codes]
+			RETURN IF ( ISFILTERED ( DimGeography[Area] ), COUNTROWS ( DimGeography ) - IF ( LEN ( _Drop ) > 0, PATHLENGTH ( _Drop ), 0 ), 1 )
 		isHidden
 		displayFolder: 13 Area selections
 		lineageTag: d177d31c-c8c8-5415-9be8-7d94c48c3dfb
@@ -2414,33 +2472,320 @@ table 'Report Measures'
 	/// Label the aggregate so the UK default is never mistaken for a selected group.
 	measure 'Selected Area Label' =
 			VAR _N = [Selected Area Count]
-			RETURN IF ( _N > 1, FORMAT ( _N, "0" ) & " areas · equal weight", SELECTEDVALUE ( DimGeography[Area], "United Kingdom" ) )
+			RETURN IF ( _N > 1, FORMAT ( _N, "0" ) & " areas · equal weight", LOOKUPVALUE ( DimGeography[Area], DimGeography[Area code], [Area Context] ) )
 		isHidden
 		displayFolder: 13 Area selections
 		lineageTag: d39014d9-f539-54af-ad25-bb350b6524f5
 
 		annotation CatalogueID = A02
 
-	/// Block parent and child totals. County membership is not supplied so mixed English county and lower levels are withheld.
-	measure 'Sales Overlap' =
-			IF ( [Selected Area Count] <= 1, FALSE (),
+	/// Explicit Area selections only. Exclude each descendant once, even across multiple levels.
+	measure 'Excluded Area Codes' =
+			IF ( ISFILTERED ( DimGeography[Area] ) && COUNTROWS ( DimGeography ) > 1,
 			    VAR _Codes = VALUES ( DimGeography[Area code] )
+			    VAR _Links = DATATABLE ( "ParentCode", STRING, "ChildCode", STRING,
+			        {
+			            { "E12000006", "E10000003" },
+			            { "E10000003", "E07000008" },
+			            { "E10000003", "E07000009" },
+			            { "E10000003", "E07000010" },
+			            { "E10000003", "E07000011" },
+			            { "E10000003", "E07000012" },
+			            { "E12000004", "E10000007" },
+			            { "E10000007", "E07000032" },
+			            { "E10000007", "E07000033" },
+			            { "E10000007", "E07000034" },
+			            { "E10000007", "E07000035" },
+			            { "E10000007", "E07000036" },
+			            { "E10000007", "E07000037" },
+			            { "E10000007", "E07000038" },
+			            { "E10000007", "E07000039" },
+			            { "E12000009", "E10000008" },
+			            { "E10000008", "E07000040" },
+			            { "E10000008", "E07000041" },
+			            { "E10000008", "E07000042" },
+			            { "E10000008", "E07000043" },
+			            { "E10000008", "E07000044" },
+			            { "E10000008", "E07000045" },
+			            { "E10000008", "E07000046" },
+			            { "E10000008", "E07000047" },
+			            { "E12000008", "E10000011" },
+			            { "E10000011", "E07000061" },
+			            { "E10000011", "E07000062" },
+			            { "E10000011", "E07000063" },
+			            { "E10000011", "E07000064" },
+			            { "E10000011", "E07000065" },
+			            { "E12000006", "E10000012" },
+			            { "E10000012", "E07000066" },
+			            { "E10000012", "E07000067" },
+			            { "E10000012", "E07000068" },
+			            { "E10000012", "E07000069" },
+			            { "E10000012", "E07000070" },
+			            { "E10000012", "E07000071" },
+			            { "E10000012", "E07000072" },
+			            { "E10000012", "E07000073" },
+			            { "E10000012", "E07000074" },
+			            { "E10000012", "E07000075" },
+			            { "E10000012", "E07000076" },
+			            { "E10000012", "E07000077" },
+			            { "E12000009", "E10000013" },
+			            { "E10000013", "E07000078" },
+			            { "E10000013", "E07000079" },
+			            { "E10000013", "E07000080" },
+			            { "E10000013", "E07000081" },
+			            { "E10000013", "E07000082" },
+			            { "E10000013", "E07000083" },
+			            { "E12000008", "E10000014" },
+			            { "E10000014", "E07000084" },
+			            { "E10000014", "E07000085" },
+			            { "E10000014", "E07000086" },
+			            { "E10000014", "E07000087" },
+			            { "E10000014", "E07000088" },
+			            { "E10000014", "E07000089" },
+			            { "E10000014", "E07000090" },
+			            { "E10000014", "E07000091" },
+			            { "E10000014", "E07000092" },
+			            { "E10000014", "E07000093" },
+			            { "E10000014", "E07000094" },
+			            { "E12000006", "E10000015" },
+			            { "E10000015", "E07000095" },
+			            { "E10000015", "E07000096" },
+			            { "E10000015", "E07000098" },
+			            { "E10000015", "E07000099" },
+			            { "E10000015", "E07000102" },
+			            { "E10000015", "E07000103" },
+			            { "E10000015", "E07000240" },
+			            { "E10000015", "E07000241" },
+			            { "E10000015", "E07000242" },
+			            { "E10000015", "E07000243" },
+			            { "E12000008", "E10000016" },
+			            { "E10000016", "E07000105" },
+			            { "E10000016", "E07000106" },
+			            { "E10000016", "E07000107" },
+			            { "E10000016", "E07000108" },
+			            { "E10000016", "E07000109" },
+			            { "E10000016", "E07000110" },
+			            { "E10000016", "E07000111" },
+			            { "E10000016", "E07000112" },
+			            { "E10000016", "E07000113" },
+			            { "E10000016", "E07000114" },
+			            { "E10000016", "E07000115" },
+			            { "E10000016", "E07000116" },
+			            { "E12000002", "E10000017" },
+			            { "E10000017", "E07000117" },
+			            { "E10000017", "E07000118" },
+			            { "E10000017", "E07000119" },
+			            { "E10000017", "E07000120" },
+			            { "E10000017", "E07000121" },
+			            { "E10000017", "E07000122" },
+			            { "E10000017", "E07000123" },
+			            { "E10000017", "E07000124" },
+			            { "E10000017", "E07000125" },
+			            { "E10000017", "E07000126" },
+			            { "E10000017", "E07000127" },
+			            { "E10000017", "E07000128" },
+			            { "E12000004", "E10000018" },
+			            { "E10000018", "E07000129" },
+			            { "E10000018", "E07000130" },
+			            { "E10000018", "E07000131" },
+			            { "E10000018", "E07000132" },
+			            { "E10000018", "E07000133" },
+			            { "E10000018", "E07000134" },
+			            { "E10000018", "E07000135" },
+			            { "E12000004", "E10000019" },
+			            { "E10000019", "E07000136" },
+			            { "E10000019", "E07000137" },
+			            { "E10000019", "E07000138" },
+			            { "E10000019", "E07000139" },
+			            { "E10000019", "E07000140" },
+			            { "E10000019", "E07000141" },
+			            { "E10000019", "E07000142" },
+			            { "E12000006", "E10000020" },
+			            { "E10000020", "E07000143" },
+			            { "E10000020", "E07000144" },
+			            { "E10000020", "E07000145" },
+			            { "E10000020", "E07000146" },
+			            { "E10000020", "E07000147" },
+			            { "E10000020", "E07000148" },
+			            { "E10000020", "E07000149" },
+			            { "E12000004", "E10000024" },
+			            { "E10000024", "E07000170" },
+			            { "E10000024", "E07000171" },
+			            { "E10000024", "E07000172" },
+			            { "E10000024", "E07000173" },
+			            { "E10000024", "E07000174" },
+			            { "E10000024", "E07000175" },
+			            { "E10000024", "E07000176" },
+			            { "E12000008", "E10000025" },
+			            { "E10000025", "E07000177" },
+			            { "E10000025", "E07000178" },
+			            { "E10000025", "E07000179" },
+			            { "E10000025", "E07000180" },
+			            { "E10000025", "E07000181" },
+			            { "E12000005", "E10000028" },
+			            { "E10000028", "E07000192" },
+			            { "E10000028", "E07000193" },
+			            { "E10000028", "E07000194" },
+			            { "E10000028", "E07000195" },
+			            { "E10000028", "E07000196" },
+			            { "E10000028", "E07000197" },
+			            { "E10000028", "E07000198" },
+			            { "E10000028", "E07000199" },
+			            { "E12000006", "E10000029" },
+			            { "E10000029", "E07000200" },
+			            { "E10000029", "E07000202" },
+			            { "E10000029", "E07000203" },
+			            { "E10000029", "E07000244" },
+			            { "E10000029", "E07000245" },
+			            { "E12000008", "E10000030" },
+			            { "E10000030", "E07000207" },
+			            { "E10000030", "E07000208" },
+			            { "E10000030", "E07000209" },
+			            { "E10000030", "E07000210" },
+			            { "E10000030", "E07000211" },
+			            { "E10000030", "E07000212" },
+			            { "E10000030", "E07000213" },
+			            { "E10000030", "E07000214" },
+			            { "E10000030", "E07000215" },
+			            { "E10000030", "E07000216" },
+			            { "E10000030", "E07000217" },
+			            { "E12000005", "E10000031" },
+			            { "E10000031", "E07000218" },
+			            { "E10000031", "E07000219" },
+			            { "E10000031", "E07000220" },
+			            { "E10000031", "E07000221" },
+			            { "E10000031", "E07000222" },
+			            { "E12000008", "E10000032" },
+			            { "E10000032", "E07000223" },
+			            { "E10000032", "E07000224" },
+			            { "E10000032", "E07000225" },
+			            { "E10000032", "E07000226" },
+			            { "E10000032", "E07000227" },
+			            { "E10000032", "E07000228" },
+			            { "E10000032", "E07000229" },
+			            { "E12000005", "E10000034" },
+			            { "E10000034", "E07000234" },
+			            { "E10000034", "E07000235" },
+			            { "E10000034", "E07000236" },
+			            { "E10000034", "E07000237" },
+			            { "E10000034", "E07000238" },
+			            { "E10000034", "E07000239" },
+			            { "E12000002", "E11000001" },
+			            { "E11000001", "E08000001" },
+			            { "E11000001", "E08000002" },
+			            { "E11000001", "E08000003" },
+			            { "E11000001", "E08000004" },
+			            { "E11000001", "E08000005" },
+			            { "E11000001", "E08000006" },
+			            { "E11000001", "E08000007" },
+			            { "E11000001", "E08000008" },
+			            { "E11000001", "E08000009" },
+			            { "E11000001", "E08000010" },
+			            { "E12000002", "E11000002" },
+			            { "E11000002", "E08000011" },
+			            { "E11000002", "E08000012" },
+			            { "E11000002", "E08000013" },
+			            { "E11000002", "E08000014" },
+			            { "E11000002", "E08000015" },
+			            { "E12000003", "E11000003" },
+			            { "E11000003", "E08000017" },
+			            { "E11000003", "E08000018" },
+			            { "E11000003", "E08000038" },
+			            { "E11000003", "E08000039" },
+			            { "E12000005", "E11000005" },
+			            { "E11000005", "E08000025" },
+			            { "E11000005", "E08000026" },
+			            { "E11000005", "E08000027" },
+			            { "E11000005", "E08000028" },
+			            { "E11000005", "E08000029" },
+			            { "E11000005", "E08000030" },
+			            { "E11000005", "E08000031" },
+			            { "E12000003", "E11000006" },
+			            { "E11000006", "E08000032" },
+			            { "E11000006", "E08000033" },
+			            { "E11000006", "E08000034" },
+			            { "E11000006", "E08000035" },
+			            { "E11000006", "E08000036" },
+			            { "E12000001", "E11000007" },
+			            { "E11000007", "E08000021" },
+			            { "E11000007", "E08000022" },
+			            { "E11000007", "E08000023" },
+			            { "E11000007", "E08000024" },
+			            { "E11000007", "E08000037" },
+			            { "E12000007", "E13000001" },
+			            { "E13000001", "E09000001" },
+			            { "E13000001", "E09000007" },
+			            { "E13000001", "E09000012" },
+			            { "E13000001", "E09000013" },
+			            { "E13000001", "E09000014" },
+			            { "E13000001", "E09000019" },
+			            { "E13000001", "E09000020" },
+			            { "E13000001", "E09000022" },
+			            { "E13000001", "E09000023" },
+			            { "E13000001", "E09000025" },
+			            { "E13000001", "E09000028" },
+			            { "E13000001", "E09000030" },
+			            { "E13000001", "E09000032" },
+			            { "E13000001", "E09000033" },
+			            { "E12000007", "E13000002" },
+			            { "E13000002", "E09000002" },
+			            { "E13000002", "E09000003" },
+			            { "E13000002", "E09000004" },
+			            { "E13000002", "E09000005" },
+			            { "E13000002", "E09000006" },
+			            { "E13000002", "E09000008" },
+			            { "E13000002", "E09000009" },
+			            { "E13000002", "E09000010" },
+			            { "E13000002", "E09000011" },
+			            { "E13000002", "E09000015" },
+			            { "E13000002", "E09000016" },
+			            { "E13000002", "E09000017" },
+			            { "E13000002", "E09000018" },
+			            { "E13000002", "E09000021" },
+			            { "E13000002", "E09000024" },
+			            { "E13000002", "E09000026" },
+			            { "E13000002", "E09000027" },
+			            { "E13000002", "E09000029" },
+			            { "E13000002", "E09000031" }
+			        }
+			    )
+			    VAR _Children = SELECTCOLUMNS ( FILTER ( _Links, [ParentCode] IN _Codes ), "Child", [ChildCode] )
 			    VAR _Nations = SELECTCOLUMNS ( FILTER ( DimGeography, DimGeography[Geography level] = "Nation" ), "Nation", DimGeography[Country] )
-			    VAR _Regions = SELECTCOLUMNS ( FILTER ( DimGeography, DimGeography[Geography level] = "Region" ), "Region", DimGeography[Area code] )
-			    VAR _Counties = FILTER ( DimGeography, DimGeography[Geography level] = "Other aggregate" && DimGeography[Country] = "England" )
-			    VAR _Children = FILTER ( DimGeography,
-			        ( DimGeography[Geography level] <> "Nation" && DimGeography[Country] IN _Nations ) ||
-			        ( DimGeography[Geography level] = "District" && DimGeography[English region code] IN _Regions ) )
-			    RETURN "K02000001" IN _Codes || COUNTROWS ( _Children ) > 0 ||
-			        ( "K03000001" IN _Codes && COUNTROWS ( FILTER ( DimGeography, DimGeography[Area code] <> "K03000001" && DimGeography[Country] <> "Northern Ireland" ) ) > 0 ) ||
-			        ( "K04000001" IN _Codes && COUNTROWS ( FILTER ( DimGeography, DimGeography[Country] IN { "England", "Wales" } ) ) > 0 ) ||
-			        ( COUNTROWS ( _Counties ) > 0 && COUNTROWS ( FILTER ( DimGeography, DimGeography[Country] = "England" && DimGeography[Geography level] IN { "District", "Region" } ) ) > 0 )
+			    VAR _Excluded = FILTER ( DimGeography,
+			        VAR _Code = DimGeography[Area code]
+			        VAR _Prefix = LEFT ( _Code, 1 )
+			        RETURN
+			            ( "K02000001" IN _Codes && _Code <> "K02000001" ) ||
+			            ( "K03000001" IN _Codes && ( _Prefix IN { "E", "S", "W" } || _Code = "K04000001" ) ) ||
+			            ( "K04000001" IN _Codes && _Prefix IN { "E", "W" } ) ||
+			            ( DimGeography[Geography level] <> "Nation" && DimGeography[Country] IN _Nations ) ||
+			            _Code IN _Children ||
+			            ( DimGeography[Geography level] = "District" && DimGeography[English region code] IN _Codes )
+			    )
+			    RETURN CONCATENATEX ( _Excluded, DimGeography[Area code], "|" )
 			)
 		isHidden
 		displayFolder: 13 Area selections
 		lineageTag: 6d7cd33c-4c4c-547c-82c2-3080e576a506
 
 		annotation CatalogueID = A03
+
+	/// Name the excluded areas on both pages. Limit long lists to the space available.
+	measure 'Area Exclusion Note' =
+			VAR _Drop = [Excluded Area Codes]
+			RETURN IF ( LEN ( _Drop ) > 0,
+			    VAR _Skipped = FILTER ( DimGeography, PATHCONTAINS ( _Drop, DimGeography[Area code] ) )
+			    VAR _Names = CONCATENATEX ( _Skipped, DimGeography[Area], ", ", DimGeography[Area], ASC )
+			    VAR _Parents = FILTER ( DimGeography, NOT PATHCONTAINS ( _Drop, DimGeography[Area code] ) )
+			    VAR _Source = IF ( COUNTROWS ( _Parents ) = 1, MAXX ( _Parents, DimGeography[Area] ), "larger selections" )
+			    RETURN IF ( LEN ( _Names ) <= 44, _Names, FORMAT ( COUNTROWS ( _Skipped ), "0" ) & " areas" ) &
+			        " already included in " & _Source & ". Counted once."
+			)
+		isHidden
+		displayFolder: 13 Area selections
+		lineageTag: 6d7cd33c-4c4c-547c-82c2-3080e576a507
+
+		annotation CatalogueID = A04
 
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
