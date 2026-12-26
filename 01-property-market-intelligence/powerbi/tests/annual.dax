@@ -1,0 +1,24 @@
+-- Period matching, alternative markets and short histories.
+EVALUATE
+VAR _Leeds = TREATAS ( { "Leeds" }, DimGeography[Area] )
+VAR _Year = TREATAS ( { 2024 }, DimDate[Year] )
+VAR _Dec = TREATAS ( { DATE ( 2024, 12, 1 ) }, 'Trend Axis'[Month] )
+VAR _Chart = SUMMARIZECOLUMNS ( 'Trend Axis'[Month], _Leeds, _Year, "Ahead", [Annual Lead], "Behind", [Annual Lag], "UK", [Annual National], "LocalValue", [Annual Local], "UKValue", [Annual UK] )
+VAR _National = SUMMARIZECOLUMNS ( 'Trend Axis'[Month], _Year, "Ahead", [Annual Lead], "Behind", [Annual Lag], "UK", [Annual National] )
+VAR _Early = SUMMARIZECOLUMNS ( 'Trend Axis'[Month], _Leeds, TREATAS ( { 2002 }, DimDate[Year] ), "Gap", [Annual Spread] )
+VAR _Live = SUMMARIZECOLUMNS ( 'Trend Axis'[Month], _Leeds, "Gap", [Annual Spread] )
+VAR _Anchor = CALCULATE ( [Trend End], _Leeds )
+RETURN UNION (
+    ROW ( "Case", "Chart and tooltips", "Pass", COUNTROWS ( _Chart ) = 5 && COUNTX ( _Chart, [Ahead] ) = 4 && COUNTX ( _Chart, [Behind] ) = 1 &&
+        ISEMPTY ( FILTER ( _Chart, ABS ( [Ahead] + [Behind] - 100 * ( [LocalValue] - [UKValue] ) ) > 0.000001 ) ) ),
+    ROW ( "Case", "Match Leeds source", "Pass", CALCULATE ( ABS ( [Annual Lag] + 4.564882998 ) < 0.000001, _Leeds, _Year, 'Trend Axis'[Month] = DATE ( 2021, 12, 1 ) ) ),
+    ROW ( "Case", "Another city", "Pass", CALCULATE ( ABS ( [Annual Spread] + 1.415645554 ) < 0.000001 && CONTAINSSTRING ( [Trend Insight], "Manchester beat the UK in 3 of 5" ), DimGeography[Area] = "Manchester", _Year, _Dec ) ),
+    ROW ( "Case", "No wins", "Pass", CALCULATE ( CONTAINSSTRING ( [Trend Insight], "did not beat" ) && CONTAINSSTRING ( [Trend Insight], "Closest" ), DimGeography[Area] = "Brentwood", _Year ) ),
+    ROW ( "Case", "Quarter-end matched", "Pass", CALCULATE ( ABS ( [Annual Spread] - 5.350807285 ) < 0.000001, DimGeography[Area] = "Northern Ireland", _Year, _Dec ) ),
+    ROW ( "Case", "UK alone", "Pass", COUNTROWS ( _National ) = 5 && COUNTX ( _National, [UK] ) = 5 && ISEMPTY ( FILTER ( _National, NOT ISBLANK ( [Ahead] ) || NOT ISBLANK ( [Behind] ) ) ) && CALCULATE ( [Annual Title] = "UK annual growth (%)" && CONTAINSSTRING ( [Trend Insight], "Choose an area" ), _Year ) ),
+    ROW ( "Case", "No previous year", "Pass", CALCULATE ( ISBLANK ( [Annual Spread] ) && CONTAINSSTRING ( [Trend Insight], "No complete" ), _Leeds, DimDate[Year] = 2000, 'Trend Axis'[Month] = DATE ( 2000, 12, 1 ) ) ),
+    ROW ( "Case", "Two available years", "Pass", COUNTROWS ( _Early ) = 2 && MINX ( _Early, 'Trend Axis'[Month] ) = DATE ( 2001, 12, 1 ) ),
+    ROW ( "Case", "Earlier year", "Pass", CALCULATE ( ABS ( [Annual Spread] - 3.260579404 ) < 0.000001, _Leeds, DimDate[Year] = 2023, 'Trend Axis'[Month] = DATE ( 2019, 12, 1 ) ) ),
+    ROW ( "Case", "Latest month matched", "Pass", COUNTROWS ( _Live ) = 5 && MAXX ( _Live, 'Trend Axis'[Month] ) = _Anchor && MINX ( _Live, 'Trend Axis'[Month] ) = EDATE ( _Anchor, -48 ) && ISEMPTY ( FILTER ( _Live, MONTH ( 'Trend Axis'[Month] ) <> MONTH ( _Anchor ) ) ) ),
+    ROW ( "Case", "Non-anniversary suppressed", "Pass", CALCULATE ( ISBLANK ( [Annual Spread] ) && ISBLANK ( [Annual UK] ) && ISBLANK ( [Annual Local] ), _Leeds, _Year, 'Trend Axis'[Month] = DATE ( 2024, 11, 1 ) ) )
+)

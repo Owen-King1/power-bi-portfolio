@@ -23,12 +23,12 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Trend Brief"
+                  "Property": "Trend Insight"
                 }
               },
-              "queryRef": "Report Measures.Trend Brief",
-              "nativeQueryRef": "Trend Brief",
-              "displayName": "Trend Brief"
+              "queryRef": "Report Measures.Trend Insight",
+              "nativeQueryRef": "Annual comparison",
+              "displayName": "Annual comparison"
             }
           ]
         }
@@ -138,7 +138,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cumulative growth in the selected market and the UK, with the difference in percentage points.'"
+                  "Value": "'Number of annual periods ahead of the UK, strongest relative year and cumulative growth for the chosen market and types.'"
                 }
               }
             },

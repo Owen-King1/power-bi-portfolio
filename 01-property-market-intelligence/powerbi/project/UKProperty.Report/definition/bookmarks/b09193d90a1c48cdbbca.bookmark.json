@@ -47,7 +47,9 @@
       "5c8a98669423928d01fb",
       "91d3ec87286e4d28941b",
       "ec86fbbf73a017a31a27",
-      "0e0e9ed53d197c6964b6"
+      "0e0e9ed53d197c6964b6",
+      "311281e1a1ab8a553e33",
+      "b1383f90c888b0f1546c"
     ]
   },
   "explorationState": {
@@ -319,6 +321,19 @@
           "0e0e9ed53d197c6964b6": {
             "singleVisual": {
               "visualType": "slicer"
+            }
+          },
+          "311281e1a1ab8a553e33": {
+            "singleVisual": {
+              "visualType": "columnChart",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b1383f90c888b0f1546c": {
+            "singleVisual": {
+              "visualType": "columnChart"
             }
           }
         }

@@ -2454,6 +2454,134 @@ table 'Report Measures'
 
 		annotation CatalogueID = MT07
 
+	/// Retain only complete annual anniversaries within the shared chart window.
+	measure 'Annual Point' =
+			VAR _At = SELECTEDVALUE ( 'Trend Axis'[Month] )
+			VAR _End = [Trend End]
+			RETURN IF ( NOT ISBLANK ( _At ) && NOT ISBLANK ( _End ) &&
+			    _At <= _End && _At > EDATE ( _End, -60 ) && MONTH ( _At ) = MONTH ( _End ),
+			    VAR _Base = [Trend Start]
+			    RETURN IF ( NOT ISBLANK ( _Base ) && EDATE ( _At, -12 ) >= _Base, _At )
+			)
+		formatString: MMM yyyy
+		displayFolder: 13 Market Trends
+		lineageTag: 7014c86e-cc3b-5843-9372-b89f28e8cb27
+
+		annotation CatalogueID = MT08
+
+	/// Annual growth for the selected types at a complete anniversary.
+	measure 'Annual Local' =
+			VAR _At = [Annual Point]
+			RETURN IF ( NOT ISBLANK ( _At ), CALCULATE ( [Month Rate], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		formatString: 0.0%
+		displayFolder: 13 Market Trends
+		lineageTag: 062deacc-4831-536c-97cb-423a30485ae2
+
+		annotation CatalogueID = MT09
+
+	/// Annual growth for the selected types at a complete anniversary.
+	measure 'Annual UK' =
+			VAR _At = [Annual Point]
+			RETURN IF ( NOT ISBLANK ( _At ), CALCULATE ( [Month Benchmark], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		formatString: 0.0%
+		displayFolder: 13 Market Trends
+		lineageTag: 2178c915-c234-5323-a769-d52a64dff0d9
+
+		annotation CatalogueID = MT10
+
+	/// Subtract the matching UK annual change before rounding. UK-only views cannot outperform themselves.
+	measure 'Annual Spread' =
+			VAR _Local = [Annual Local]
+			VAR _UK = [Annual UK]
+			RETURN IF ( [Area Context] <> "K02000001" && NOT ISBLANK ( _Local ) && NOT ISBLANK ( _UK ),
+			    ROUND ( 100 * ( _Local - _UK ), 9 ) )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: 13 Market Trends
+		lineageTag: 8319eee8-fe2e-5a28-86f9-d779d3a3cc16
+
+		annotation CatalogueID = MT11
+
+	/// Nonnegative differences shown in pine. A tie does not count as a win.
+	measure 'Annual Lead' =
+			VAR _Gap = [Annual Spread]
+			RETURN IF ( NOT ISBLANK ( _Gap ) && _Gap >= 0, _Gap )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 13 Market Trends
+		lineageTag: 09dd95b5-6a94-54f1-8247-88aa8183ffff
+
+		annotation CatalogueID = MT12
+
+	/// Negative differences shown in copper.
+	measure 'Annual Lag' =
+			VAR _Gap = [Annual Spread]
+			RETURN IF ( _Gap < 0, _Gap )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 13 Market Trends
+		lineageTag: bc832906-24b0-5348-bb78-7695aa809c47
+
+		annotation CatalogueID = MT13
+
+	/// Display national growth instead of a self-comparison when the UK is selected.
+	measure 'Annual National' =
+			IF ( [Area Context] = "K02000001", [Annual Local] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 13 Market Trends
+		lineageTag: 1ff46fb8-2b8f-58d2-bb68-1c960226349c
+
+		annotation CatalogueID = MT14
+
+	/// Switch the metric and unit explicitly for the national view.
+	measure 'Annual Title' =
+			IF ( [Area Context] = "K02000001", "UK annual growth (%)", "Annual outperformance vs UK (pp)" )
+		displayFolder: 13 Market Trends
+		lineageTag: e07707b5-ec14-50f6-a420-b2ca63c0a043
+
+		annotation CatalogueID = MT15
+
+	/// Explain the matched periods, sign and short history.
+	measure 'Annual Caption' =
+			VAR _End = [Trend End]
+			VAR _Start = [Trend Start]
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( _Start ) || EDATE ( _End, -12 ) < _Start, "Choose a later year for a full 12-month comparison.",
+			    "12 months to " & FORMAT ( _End, "MMMM" ) &
+			        IF ( [Area Context] = "K02000001", "   /   UK only", "   /   Above zero means ahead of the UK" )
+			)
+		displayFolder: 13 Market Trends
+		lineageTag: 722b6cf9-dcd3-5e7a-98e9-d9dcfe6aed3b
+
+		annotation CatalogueID = MT16
+
+	/// Count wins over matched years and identify the largest gap. Break ties with the most recent year.
+	measure 'Trend Insight' =
+			VAR _End = [Trend End]
+			VAR _Start = [Trend Start]
+			VAR _Name = SELECTEDVALUE ( DimGeography[Area], "United Kingdom" )
+			VAR _Periods = FILTER ( ALL ( 'Trend Axis'[Month] ), 'Trend Axis'[Month] <= _End &&
+			    'Trend Axis'[Month] > EDATE ( _End, -60 ) && MONTH ( 'Trend Axis'[Month] ) = MONTH ( _End ) )
+			VAR _Results = FILTER ( ADDCOLUMNS ( _Periods, "@Gap", [Annual Spread] ), NOT ISBLANK ( [@Gap] ) )
+			VAR _N = COUNTROWS ( _Results ) + 0
+			VAR _Wins = COUNTROWS ( FILTER ( _Results, [@Gap] > 0 ) ) + 0
+			VAR _Best = TOPN ( 1, _Results, [@Gap], DESC, 'Trend Axis'[Month], DESC )
+			VAR _Peak = MAXX ( _Best, [@Gap] )
+			VAR _When = MAXX ( _Best, 'Trend Axis'[Month] )
+			VAR _Local = CALCULATE ( [Trend Local], 'Trend Axis'[Month] = _End )
+			VAR _UK = CALCULATE ( [Trend UK], 'Trend Axis'[Month] = _End )
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( _Start ) || [Area Context] = "K02000001", [Trend Brief],
+			    _N = 0, "No complete annual comparison. Choose a later year or another market.",
+			    _Name & IF ( _Wins = 0, " did not beat the UK in ", " beat the UK in " & FORMAT ( _Wins, "0" ) & " of " ) &
+			    FORMAT ( _N, "0" ) & IF ( _N = 1, " period", " years" ) &
+			    "    /    " & IF ( _Peak < 0, "Closest", "Best" ) & "  " & FORMAT ( _When, "MMM yyyy" ) & "  " &
+			    FORMAT ( _Peak, "+0.0;-0.0;0.0" ) & " pp" &
+			    IF ( NOT ISBLANK ( _Local ) && NOT ISBLANK ( _UK ),
+			        "    /    Total  " & FORMAT ( _Local - 100, "+0.0;-0.0;0.0" ) & "% vs UK " & FORMAT ( _UK - 100, "+0.0;-0.0;0.0" ) & "%" )
+			)
+		displayFolder: 13 Market Trends
+		lineageTag: 7a76e4f7-2868-51e4-adc3-b06acd9fc2cb
+
+		annotation CatalogueID = MT17
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

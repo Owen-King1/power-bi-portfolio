@@ -1,0 +1,67 @@
+-- Independent December HPI extracts for Leeds and the UK. Bit 0 is the official aggregate.
+-- Mask 0 is a cleared filter. Masks 1 through 15 cover every nonempty property type selection.
+EVALUATE
+VAR _Levels = DATATABLE ( "Yr", INTEGER, "Bit", INTEGER, "AreaHPI", DOUBLE, "NationalHPI", DOUBLE, {
+        { 2019, 0, 80.8, 81.8 },
+        { 2019, 1, 81.1, 80.7 },
+        { 2019, 2, 84.3, 87.7 },
+        { 2019, 4, 80.6, 80.4 },
+        { 2019, 8, 79.5, 80.8 },
+        { 2020, 0, 87.3, 87.5 },
+        { 2020, 1, 88.2, 87.2 },
+        { 2020, 2, 89.5, 91.1 },
+        { 2020, 4, 87, 86.2 },
+        { 2020, 8, 86.4, 87.2 },
+        { 2021, 0, 89.8, 94 },
+        { 2021, 1, 90.6, 93.3 },
+        { 2021, 2, 91.8, 97 },
+        { 2021, 4, 89.5, 92.7 },
+        { 2021, 8, 89.1, 94.1 },
+        { 2022, 0, 102.1, 100.9 },
+        { 2022, 1, 102, 100.1 },
+        { 2022, 2, 102.2, 101.3 },
+        { 2022, 4, 102.1, 100.5 },
+        { 2022, 8, 102.3, 101.7 },
+        { 2023, 0, 99.7, 98.2 },
+        { 2023, 1, 99.7, 97.2 },
+        { 2023, 2, 99.8, 98.5 },
+        { 2023, 4, 99.8, 98.2 },
+        { 2023, 8, 99.4, 98.7 },
+        { 2024, 0, 104.1, 101.2 },
+        { 2024, 1, 103.9, 100.7 },
+        { 2024, 2, 102.9, 99.5 },
+        { 2024, 4, 104.3, 101.5 },
+        { 2024, 8, 104.6, 102.5 }
+} )
+VAR _Kinds = DATATABLE ( "Kind", STRING, "Flag", INTEGER, {
+    { "Detached", 1 }, { "Flat", 2 }, { "SemiDetached", 4 }, { "Terraced", 8 }
+} )
+VAR _Leeds = TREATAS ( { "Leeds" }, DimGeography[Area] )
+VAR _Year = TREATAS ( { 2024 }, DimDate[Year] )
+RETURN GENERATE (
+    GENERATESERIES ( 0, 15 ),
+    VAR _Mask = [Value]
+    VAR _Full = _Mask IN { 0, 15 }
+    VAR _Names = SELECTCOLUMNS ( FILTER ( _Kinds, _Mask = 0 || MOD ( INT ( _Mask / [Flag] ), 2 ) = 1 ), "Pick", [Kind] )
+    VAR _Pick = TREATAS ( _Names, DimPropertyType[Property type code] )
+    VAR _Rows = FILTER ( _Levels, IF ( _Full, [Bit] = 0, [Bit] > 0 && MOD ( INT ( DIVIDE ( _Mask, [Bit] ) ), 2 ) = 1 ) )
+    VAR _Expected = ADDCOLUMNS ( GENERATESERIES ( 2020, 2024 ), "@Gap",
+        VAR _Y = [Value]
+        VAR _Now = FILTER ( _Rows, [Yr] = _Y )
+        VAR _Prev = FILTER ( _Rows, [Yr] = _Y - 1 )
+        RETURN 100 * ( DIVIDE ( SUMX ( _Now, [AreaHPI] ), SUMX ( _Prev, [AreaHPI] ) ) -
+            DIVIDE ( SUMX ( _Now, [NationalHPI] ), SUMX ( _Prev, [NationalHPI] ) ) ) )
+    VAR _Correct = FILTER ( _Expected,
+        VAR _Month = DATE ( [Value], 12, 1 )
+        VAR _Target = [@Gap]
+        RETURN CALCULATE ( NOT ISBLANK ( [Annual Spread] ) && ABS ( [Annual Spread] - _Target ) < 0.000001 &&
+            IF ( _Target > 0, NOT ISBLANK ( [Annual Lead] ) && ISBLANK ( [Annual Lag] ),
+                ISBLANK ( [Annual Lead] ) && NOT ISBLANK ( [Annual Lag] ) ),
+            _Leeds, _Year, _Pick, 'Trend Axis'[Month] = _Month ) )
+    VAR _Text = CALCULATE ( [Trend Insight], _Leeds, _Year, _Pick )
+    VAR _Wins = COUNTROWS ( FILTER ( _Expected, [@Gap] > 0 ) ) + 0
+    VAR _Best = MAXX ( TOPN ( 1, _Expected, [@Gap], DESC, [Value], DESC ), [Value] )
+    RETURN ROW ( "Bars", COUNTROWS ( _Correct ), "Pass", COUNTROWS ( _Correct ) = 5 &&
+        CONTAINSSTRING ( _Text, FORMAT ( _Wins, "0" ) & " of 5 years" ) &&
+        CONTAINSSTRING ( _Text, "Dec " & FORMAT ( _Best, "0" ) ) )
+)

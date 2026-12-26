@@ -4,5 +4,47 @@
   "displayName": "Market Trends",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "311281e1a1ab8a553e33",
+      "target": "3b09e72eddf2790adbcb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3b09e72eddf2790adbcb",
+      "target": "311281e1a1ab8a553e33",
+      "type": "NoFilter"
+    },
+    {
+      "source": "311281e1a1ab8a553e33",
+      "target": "34e51817fd970908f6f7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3b09e72eddf2790adbcb",
+      "target": "34e51817fd970908f6f7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b1383f90c888b0f1546c",
+      "target": "832b5b2d7c5602461564",
+      "type": "NoFilter"
+    },
+    {
+      "source": "832b5b2d7c5602461564",
+      "target": "b1383f90c888b0f1546c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b1383f90c888b0f1546c",
+      "target": "db9a911931dbd15ee5e5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "832b5b2d7c5602461564",
+      "target": "db9a911931dbd15ee5e5",
+      "type": "NoFilter"
+    }
+  ]
 }

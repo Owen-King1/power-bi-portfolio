@@ -4,7 +4,7 @@
   "position": {
     "x": 210,
     "y": 165,
-    "width": 1044,
+    "width": 606,
     "height": 436,
     "z": 6190,
     "tabOrder": 190
@@ -319,7 +319,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'House price growth relative to the UK'"
+                  "Value": "'Cumulative house price growth'"
                 }
               }
             },

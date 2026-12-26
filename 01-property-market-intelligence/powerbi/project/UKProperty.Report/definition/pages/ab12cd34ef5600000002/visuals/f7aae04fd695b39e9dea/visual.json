@@ -151,7 +151,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Reading the chart",
+                    "value": "Annual outperformance",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -163,7 +163,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The solid line follows your selection. The dashed UK benchmark uses the same property types.",
+                    "value": "Each bar compares 12 months ending in the same month. Positive gaps beat the UK. UK alone shows annual growth.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -175,7 +175,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hover for both index levels and the month-end Bank Rate. The summary compares total growth over the period.",
+                    "value": "Wins use unrounded gaps. Only complete comparisons count. The most recent year wins a tie for best performance.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
