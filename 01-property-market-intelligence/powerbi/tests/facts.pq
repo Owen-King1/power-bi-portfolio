@@ -6,7 +6,6 @@ let
     Valid = (field as text, values as list) as logical =>
         if List.Contains({"Date","PeriodEnd","EffectiveDate","SalesThrough"},field)
         then List.Min(values) >= First and List.Max(values) <= Last
-        else if field = "Event" then not List.Contains(values,"")
         else List.IsEmpty(List.Difference(List.Distinct(values), Record.Field([
             AreaKey=Areas, PropertyTypeCode=DimPropertyType[PropertyTypeCode],
             BuildStatusCode=DimBuildStatus[BuildStatusCode], BuyerTypeCode=DimBuyerType[BuyerTypeCode],

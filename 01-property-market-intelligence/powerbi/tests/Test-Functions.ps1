@@ -49,7 +49,7 @@ if ($Dimensions -or $Facts) {
 if ($Facts) {
     $suite = 'facts'
     $expected = 12
-    $derived = @($db.Model.Tables | Where-Object { $_.Name -like 'Fact*' })
+    $derived = @($db.Model.Tables | Where-Object { $_.Name -cmatch '^Fact[A-Z]' })
     foreach ($table in $derived) {
         $partition = $table.Partitions[0]
         $cols = ($table.Columns | ForEach-Object { '"' + $_.SourceColumn + '"' }) -join ', '
