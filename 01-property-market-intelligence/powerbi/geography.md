@@ -1,6 +1,6 @@
 # Geographic Intelligence
 
-**Phase 9.3 ready for review**
+**Phase 9.3 approved**
 
 Open [UKProperty.pbip](project/UKProperty.pbip) in Power BI Desktop and refresh if prompted. Open Geographic Intelligence or Ctrl-click Geography in the left menu.
 
