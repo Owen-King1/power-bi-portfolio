@@ -1,0 +1,25 @@
+-- Run in DAX query view. Validate December 2024 against published UK HPI inputs.
+EVALUATE
+VAR _Year = TREATAS ( { 2024 }, DimDate[Year] )
+VAR _District = TREATAS ( { "District" }, DimGeography[Geography level] )
+VAR _Leeds = TREATAS ( { "Leeds" }, DimGeography[Area] )
+VAR _NI = TREATAS ( { "Belfast" }, DimGeography[Area] )
+VAR _Pair = TREATAS ( { "Detached", "Flat" }, DimPropertyType[Property type code] )
+VAR _Rows = SUMMARIZECOLUMNS ( DimGeography[Area], DimGeography[Country], _Year, _District, "Growth", [District Growth], "Gap", [District Gap] )
+VAR _History = SUMMARIZECOLUMNS ( 'Trend Axis'[Month], _Leeds, _Year, _Pair, "Local", [Profile Local], "UK", [Profile UK] )
+RETURN UNION (
+    ROW ( "Case", "Missing type guidance", "Pass", CALCULATE ( CONTAINSSTRING ( [District Reading], "Clear the property filter" ), _District, DimGeography[Country] = "Northern Ireland", _Pair, _Year ) ),
+    ROW ( "Case", "No earlier year", "Pass", CALCULATE ( CONTAINSSTRING ( [District Reading], "full year" ), _District, DimDate[Year] = 2000 ) ),
+    ROW ( "Case", "Before Scottish coverage", "Pass", CALCULATE ( CONTAINSSTRING ( [District Reading], "later year" ), _District, DimGeography[Country] = "Scotland", DimDate[Year] = 2002 ) ),
+    ROW ( "Case", "All district comparisons", "Pass", COUNTROWS ( _Rows ) = 360 && COUNTROWS ( FILTER ( _Rows, ISBLANK ( [Gap] ) ) ) = 0 ),
+    ROW ( "Case", "Country split", "Pass", COUNTROWS ( FILTER ( _Rows, DimGeography[Country] = "England" ) ) = 295 && COUNTROWS ( FILTER ( _Rows, DimGeography[Country] = "Wales" ) ) = 22 && COUNTROWS ( FILTER ( _Rows, DimGeography[Country] = "Scotland" ) ) = 32 && COUNTROWS ( FILTER ( _Rows, DimGeography[Country] = "Northern Ireland" ) ) = 11 ),
+    ROW ( "Case", "Leeds match", "Pass", CALCULATE ( [District Price] = 238383 && ABS ( [District Gap] - 100 * ( 104.1 / 99.7 - 101.2 / 98.2 ) ) < 0.00001 && CONTAINSSTRING ( [District Reading], "1.4 percentage points above" ), _Leeds, _Year, _District, DimGeography[Country] = "England" ) ),
+    ROW ( "Case", "Belfast quarter", "Pass", CALCULATE ( [District Price] = 169319 && ABS ( [District Growth] - ( 113.3 / 102.6 - 1 ) ) < 0.00001, _NI, _Year ) ),
+    ROW ( "Case", "Detached", "Pass", CALCULATE ( [District Price] = 439674 && ABS ( [District Growth] - ( 103.9 / 99.7 - 1 ) ) < 0.00001, _Leeds, _Year, DimPropertyType[Property type code] = "Detached" ) ),
+    ROW ( "Case", "Detached and flats", "Pass", CALCULATE ( [District Price] = 296047 && ABS ( [District Gap] - 100 * ( 206.8 / 199.5 - 200.2 / 195.7 ) ) < 0.00001, _Leeds, _Year, _Pair ) ),
+    ROW ( "Case", "No NI type substitution", "Pass", CALCULATE ( ISBLANK ( [District Growth] ) && ISBLANK ( [District Price] ) && ISBLANK ( [District Gap] ), _NI, _Year, _Pair ) ),
+    ROW ( "Case", "Earliest year", "Pass", CALCULATE ( [District Price] = 61170 && ISBLANK ( [District Growth] ), _Leeds, DimDate[Year] = 2000 ) ),
+    ROW ( "Case", "No district aggregation", "Pass", CALCULATE ( ISBLANK ( [District Price] ) && ISBLANK ( [District Growth] ), _District, _Year ) ),
+    ROW ( "Case", "Quarter alignment", "Pass", CALCULATE ( MOD ( MONTH ( [District Period] ), 3 ) = 0 && CONTAINSSTRING ( [Profile Caption], "To " & FORMAT ( [District Period], "mmm yyyy" ) ), _Leeds ) ),
+    ROW ( "Case", "Profile comparison", "Pass", COUNTROWS ( _History ) = 61 && ABS ( MAXX ( FILTER ( _History, 'Trend Axis'[Month] = DATE ( 2024, 12, 1 ) ), [Local] ) - 100 * 206.8 / 165.4 ) < 0.00001 && ABS ( MAXX ( FILTER ( _History, 'Trend Axis'[Month] = DATE ( 2024, 12, 1 ) ), [UK] ) - 100 * 200.2 / 168.4 ) < 0.00001 )
+)

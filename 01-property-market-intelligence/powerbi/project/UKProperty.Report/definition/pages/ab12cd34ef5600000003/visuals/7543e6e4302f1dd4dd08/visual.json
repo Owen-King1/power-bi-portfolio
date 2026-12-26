@@ -6,29 +6,83 @@
     "y": 617,
     "width": 1164,
     "height": 54,
-    "z": 1037,
+    "z": 6159,
     "tabOrder": 159
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "District Reading"
+                }
+              },
+              "queryRef": "Report Measures.District Reading",
+              "nativeQueryRef": "Reading",
+              "displayName": "Reading"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
-      "general": [
+      "labels": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "Select a district to compare its local price growth with its position in the GB screening group.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
-                      "color": "#123F39"
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#123F39'"
                     }
                   }
-                ]
+                }
               }
-            ]
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]
@@ -49,7 +103,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4F1ED'"
+                      "Value": "'#E5F1ED'"
                     }
                   }
                 }
@@ -84,7 +138,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a district to compare its local price growth with its position in the GB screening group.'"
+                  "Value": "'Selected district growth compared with the UK for the same quarter-end and property types.'"
                 }
               }
             },
@@ -98,8 +152,7 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   },
   "isHidden": true
 }

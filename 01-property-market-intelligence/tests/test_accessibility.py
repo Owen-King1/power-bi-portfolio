@@ -42,13 +42,14 @@ def test_navigation_artwork_and_data_colours():
     for bg in ["#28594F", "#466F68"]:
         check_text("#FFFFFF", bg)
     assert ratio("#E6AB81", "#28594F") >= 3
-    theme = read(next((REPORT / "StaticResources/RegisteredResources").glob("*.json")))
+    theme_name = read(REPORT / "definition/report.json")["themeCollection"]["customTheme"]["name"]
+    theme = read(REPORT / "StaticResources/RegisteredResources" / theme_name)
     for fg in theme["dataColors"][:8]:
         for bg in ["#FFFFFF", "#F6F5F0"]:
             check_text(fg, bg)
 
 
-def check_content(item):
+def check_content(item, page):
     visual = item["visual"]
     container = visual["visualContainerObjects"]
     name = literal(container["general"][0]["properties"]["altText"])
@@ -87,7 +88,11 @@ def check_content(item):
         check_text(colour(headers["fontColor"]), colour(headers["backColor"]))
     if kind == "tableEx":
         columns = visual["query"]["queryState"]["Values"]["projections"]
-        assert "Report Measures.Listed Volume" in {v["queryRef"] for v in columns}
+        refs = {v["queryRef"] for v in columns}
+        if page == ORDER[2]:
+            assert {"DimGeography.Area", "Report Measures.District Growth", "Report Measures.District Gap"} <= refs
+        else:
+            assert "Report Measures.Listed Volume" in refs
     if kind == "lineChart":
         assert any(literal(line["properties"]["lineStyle"]) == "dashed"
                    for line in objects["lineStyles"] if "lineStyle" in line["properties"])
@@ -98,7 +103,7 @@ def check_content(item):
 def test_accessible_views(page):
     items = {f.parent.name: read(f) for f in (PAGES / page / "visuals").glob("*/visual.json")}
     for item in items.values():
-        check_content(item)
+        check_content(item, page)
     views = []
     for f in BOOKS.glob("*.bookmark.json"):
         state = read(f)["explorationState"]

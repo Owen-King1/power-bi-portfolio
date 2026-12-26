@@ -55,7 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Market data",
+                    "value": "Compare districts",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -67,7 +67,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "UK House Price Index · Compare official price indices for the same geography, segment and month.",
+                    "value": "Choose a country, year and one or more property types. Reset for the UK and the latest quarter-end.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -79,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Northern Ireland uses quarter-end observations. Volume and price releases can cover different months.",
+                    "value": "Select one district to see its gap to the UK. Right-click its name and choose Drill through for a profile.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -103,7 +103,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Affordability and economics",
+                    "value": "Common dates",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -115,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "ONS · Annual earnings, consumer prices, private rents and district boundaries. Bank of England · Bank Rate.",
+                    "value": "Every district uses the same quarter-end because Northern Ireland reports quarterly. Prices are in pounds.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -127,7 +127,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The price-to-earnings proxy compares twelve monthly prices with median pay for the same calendar year.",
+                    "value": "Growth compares the index with the same month a year earlier. The UK uses the same property types.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -151,7 +151,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Investment screening",
+                    "value": "Reading the map",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -163,7 +163,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Five factors compare eligible GB markets. Low sales volume is a warning unless explicitly excluded.",
+                    "value": "Copper shows declines and pine shows gains. Colour intensity stops at ±8%. Grey areas are outside coverage.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -175,7 +175,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Budget and location narrow the shortlist after ranking. Scores are relative and do not forecast returns.",
+                    "value": "Missing comparisons stay blank. A subset of types uses equal weights. All types restores the official series.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -199,7 +199,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Simulator",
+                    "value": "Sources",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -211,7 +211,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Illustrative fixed-rate scenarios assume constant rent and expenses. Taxes, fees and overpayments are excluded.",
+                    "value": "UK House Price Index and ONS district boundaries matched by area code. Recent prices may be revised.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -276,7 +276,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Methods and sources. House prices, publication periods, affordability, screening rules and simulator assumptions. Use Back to report to return.'"
+                  "Value": "'District methods, dates, colour scale, property weighting and drillthrough guidance.'"
                 }
               }
             },

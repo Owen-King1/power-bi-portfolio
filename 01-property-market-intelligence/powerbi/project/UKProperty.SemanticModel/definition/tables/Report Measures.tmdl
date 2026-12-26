@@ -2765,6 +2765,116 @@ table 'Report Measures'
 
 		annotation CatalogueID = MT28
 
+	/// Latest UK quarter-end in the year selection, including when NI is filtered out.
+	measure 'District Period' =
+			VAR _Last = CALCULATE ( MAX ( FactHousePrices[Date] ), REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001" )
+			RETURN IF ( NOT ISBLANK ( _Last ) && MONTH ( _Last ) >= 3, EDATE ( _Last, -MOD ( MONTH ( _Last ), 3 ) ) )
+		formatString: MMM yyyy
+		displayFolder: 14 Geographic Intelligence
+		lineageTag: 91c6ab1f-9002-51a2-bc41-61ca39ef05a9
+
+		annotation CatalogueID = GI01
+
+	/// Month Price for one district at the common observation date.
+	measure 'District Price' =
+			VAR _At = [District Period]
+			RETURN IF ( HASONEVALUE ( DimGeography[Area code] ) && SELECTEDVALUE ( DimGeography[Geography level] ) = "District" && NOT ISBLANK ( _At ),
+			    CALCULATE ( [Month Price], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		formatString: £#,0
+		displayFolder: 14 Geographic Intelligence
+		lineageTag: 77940408-192b-502e-ae1b-97ee40a1e07c
+
+		annotation CatalogueID = GI02
+
+	/// Month Rate for one district at the common observation date.
+	measure 'District Growth' =
+			VAR _At = [District Period]
+			RETURN IF ( HASONEVALUE ( DimGeography[Area code] ) && SELECTEDVALUE ( DimGeography[Geography level] ) = "District" && NOT ISBLANK ( _At ),
+			    CALCULATE ( [Month Rate], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 14 Geographic Intelligence
+		lineageTag: 8471dfcb-4755-5a1c-bc70-594ad8785b7b
+
+		annotation CatalogueID = GI03
+
+	/// Month Gap for one district at the common observation date.
+	measure 'District Gap' =
+			VAR _At = [District Period]
+			RETURN IF ( HASONEVALUE ( DimGeography[Area code] ) && SELECTEDVALUE ( DimGeography[Geography level] ) = "District" && NOT ISBLANK ( _At ),
+			    CALCULATE ( [Month Gap], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: 14 Geographic Intelligence
+		lineageTag: 5e293f2c-1dae-5bfe-9a8e-168f850c42ba
+
+		annotation CatalogueID = GI04
+
+	/// Observation date and weighting for the map and district detail.
+	measure 'District Caption' =
+			IF ( ISBLANK ( [District Period] ), "No completed quarter", FORMAT ( [District Period], "mmm yyyy" ) & "   /   " & [Type Label] )
+		displayFolder: 14 Geographic Intelligence
+		lineageTag: 278572b9-ca2c-536d-bb77-9d1824db0846
+
+		annotation CatalogueID = GI05
+
+	/// Selection, coverage and annual comparison in percentage points.
+	measure 'District Reading' =
+			VAR _Area = SELECTEDVALUE ( DimGeography[Area] )
+			VAR _Gap = [District Gap]
+			VAR _First = CALCULATE ( MIN ( FactHousePrices[Date] ), REMOVEFILTERS ( DimDate ) )
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( [District Period] ), "No completed quarter for this year. Choose another year.",
+			    SELECTEDVALUE ( DimGeography[Country] ) = "Northern Ireland" && [Segment Context] = "Type", "Northern Ireland has no district data by property type. Clear the property filter to see all homes.",
+			    ISBLANK ( _First ) || [District Period] < _First, "No district prices for this year. Choose a later year or reset the filters.",
+			    [District Period] < EDATE ( _First, 12 ), "Prices are available. Annual growth needs a full year of earlier data. Choose a later year to see the map.",
+			    ISBLANK ( _Area ) && [Segment Context] = "Type", "Type breakdowns cover Great Britain only. Right-click a district and choose Drill through for its profile.",
+			    ISBLANK ( _Area ), "Select a district to compare it with the UK. Right-click a district and choose Drill through for its profile.",
+			    ISBLANK ( [District Price] ), _Area & "   /   No price for this selection. Try another year or property type.",
+			    ISBLANK ( _Gap ), _Area & "   /   Annual comparison unavailable for this selection.",
+			    _Area & "   /   " & FORMAT ( [District Growth], "0.0%" ) & " annual growth   /   " &
+			    IF ( ABS ( _Gap ) < 0.05, "In line with the UK", FORMAT ( ABS ( _Gap ), "0.0" ) & " percentage points " & IF ( _Gap > 0, "above", "below" ) & " the UK" )
+			)
+		displayFolder: 14 Geographic Intelligence
+		lineageTag: 7a53cd56-f7b3-533f-b5d5-4316d61968e6
+
+		annotation CatalogueID = GI06
+
+	/// Name for the drillthrough page.
+	measure 'District Heading' =
+			SELECTEDVALUE ( DimGeography[Area], "Choose a district on Geographic Intelligence" )
+		displayFolder: 14 Geographic Intelligence
+		lineageTag: d4a1042c-d5e9-5ab7-bf6a-9ee357d15c79
+
+		annotation CatalogueID = GI07
+
+	/// Trend Local restricted to the common district quarter-end.
+	measure 'Profile Local' =
+			VAR _At = [District Period]
+			RETURN IF ( NOT ISBLANK ( [District Price] ), CALCULATE ( [Trend Local], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		formatString: 0.00
+		displayFolder: 14 Geographic Intelligence
+		lineageTag: 1ab89d13-4de1-5f7f-9b6c-53af0a649fef
+
+		annotation CatalogueID = GI08
+
+	/// Trend UK restricted to the common district quarter-end.
+	measure 'Profile UK' =
+			VAR _At = [District Period]
+			RETURN IF ( NOT ISBLANK ( [District Price] ), CALCULATE ( [Trend UK], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		formatString: 0.00
+		displayFolder: 14 Geographic Intelligence
+		lineageTag: c262d68b-1eeb-5792-971d-3bd65c06eccd
+
+		annotation CatalogueID = GI09
+
+	/// Trend Caption restricted to the common district quarter-end.
+	measure 'Profile Caption' =
+			VAR _At = [District Period]
+			RETURN IF ( NOT ISBLANK ( [District Price] ), CALCULATE ( [Trend Caption], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		displayFolder: 14 Geographic Intelligence
+		lineageTag: 057f3bdc-def5-593b-b071-f8343e2361ce
+
+		annotation CatalogueID = GI10
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

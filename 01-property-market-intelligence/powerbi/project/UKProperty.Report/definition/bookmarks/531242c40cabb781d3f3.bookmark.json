@@ -48,7 +48,10 @@
       "351739a02738de202bb4",
       "f16d160d3d4c7a9a8e59",
       "8c119f621a4a631c0341",
-      "13de82bed9ccdd52eec8"
+      "13de82bed9ccdd52eec8",
+      "7563ce636e8cc1651b0f",
+      "c91ef708f1700953d669",
+      "9abcae69ba7dc99ac87a"
     ]
   },
   "explorationState": {
@@ -134,17 +137,17 @@
           },
           "5e644f2ee0735149a0c7": {
             "singleVisual": {
-              "visualType": "textbox"
+              "visualType": "shapeMap"
             }
           },
           "85d4d66df81c0148d4aa": {
             "singleVisual": {
-              "visualType": "textbox"
+              "visualType": "tableEx"
             }
           },
           "fc2850e7da0efa043e35": {
             "singleVisual": {
-              "visualType": "textbox"
+              "visualType": "card"
             }
           },
           "cdc0736be01855c751d7": {
@@ -279,7 +282,7 @@
           },
           "c3716413c57ff520a9e0": {
             "singleVisual": {
-              "visualType": "textbox",
+              "visualType": "shapeMap",
               "display": {
                 "mode": "hidden"
               }
@@ -287,7 +290,7 @@
           },
           "8b1a09cea326ca986625": {
             "singleVisual": {
-              "visualType": "textbox",
+              "visualType": "tableEx",
               "display": {
                 "mode": "hidden"
               }
@@ -295,7 +298,7 @@
           },
           "7543e6e4302f1dd4dd08": {
             "singleVisual": {
-              "visualType": "textbox",
+              "visualType": "card",
               "display": {
                 "mode": "hidden"
               }
@@ -331,6 +334,21 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "7563ce636e8cc1651b0f": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "c91ef708f1700953d669": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "9abcae69ba7dc99ac87a": {
+            "singleVisual": {
+              "visualType": "slicer"
             }
           }
         }

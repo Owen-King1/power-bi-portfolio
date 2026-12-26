@@ -1,6 +1,6 @@
 # Market Trends
 
-**Phase 9.2 ready for review**
+**Phase 9.2 approved**
 
 Open [UKProperty.pbip](project/UKProperty.pbip) in Power BI Desktop. Refresh if prompted, then select **Market Trends**. In Desktop edit mode, Ctrl-click **Trends** on the rail to follow the page link.
 

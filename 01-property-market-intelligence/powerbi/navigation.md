@@ -1,6 +1,6 @@
 # Navigation and page templates
 
-**Phase 8 approved** · [Executive Overview approved](overview.md) · [Market Trends ready for review](trends.md) · [Reusable components](components.md) · [Accessibility and design standards](accessibility.md)
+**Phase 8 approved** · [Executive Overview approved](overview.md) · [Market Trends approved](trends.md) · [Geographic Intelligence ready for review](geography.md) · [Reusable components](components.md) · [Accessibility and design standards](accessibility.md)
 
 Open [UKProperty.pbip](project/UKProperty.pbip). In Desktop edit mode, Ctrl-click the left menu buttons to follow their actions. Alternatively select the button and press Ctrl+Enter. The link text and icons are part of the embedded menu artwork. Native Power BI buttons above the artwork provide the destinations and accessible names.
 
@@ -15,7 +15,7 @@ The controls use display bookmarks with data capture disabled. Reset filters and
 
 ## Template structure
 
-Each 1280 × 720 page retains its original identifier. The report uses the [Pine & Copper theme](../../brand/theme.md). The page title, question, KPI spaces, chart headings, commentary and sources are editable text boxes. The approved wireframes below illustrate the intended finished pages. Executive Overview is approved. Market Trends is ready for review. Explorer contains working components. The five other templates contain layout spaces and guidance text. The figures shown in the wireframes are design examples.
+Each 1280 × 720 page retains its original identifier. The report uses the [Pine & Copper theme](../../brand/theme.md). The page title, question, KPI spaces, chart headings, commentary and sources are editable text boxes. The approved wireframes below illustrate the intended finished pages. Executive Overview is approved. Market Trends is approved. Geographic Intelligence is ready for review. Explorer contains working components. The four other templates contain layout spaces and guidance text. The figures shown in the wireframes are design examples.
 
 ![Approved eight-page wireframes](wireframes.png)
 

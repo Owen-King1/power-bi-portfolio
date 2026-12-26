@@ -100,6 +100,11 @@
           "name": "WhitfellNav8slim.png",
           "path": "WhitfellNav8slim.png",
           "type": "Image"
+        },
+        {
+          "name": "Districts.json",
+          "path": "Districts.json",
+          "type": "ShapeMap"
         }
       ]
     }

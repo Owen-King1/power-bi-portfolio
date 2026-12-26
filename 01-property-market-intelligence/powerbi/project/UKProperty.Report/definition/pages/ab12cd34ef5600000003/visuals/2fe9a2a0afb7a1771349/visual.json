@@ -3,11 +3,11 @@
   "name": "2fe9a2a0afb7a1771349",
   "position": {
     "x": 210,
-    "y": 83,
-    "width": 905,
-    "height": 40,
-    "z": 1013,
-    "tabOrder": 270
+    "y": 559,
+    "width": 457,
+    "height": 42,
+    "z": 6185,
+    "tabOrder": 185
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which nearby markets have similar price movements?",
+                    "value": "Copper   −8% or less      /      0%      /      Pine   +8% or more",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#505958"
+                      "fontSize": "11pt",
+                      "color": "#123F39"
                     }
                   }
                 ]
@@ -84,7 +84,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Which nearby markets have similar price movements?'"
+                  "Value": "'Copper   −8% or less      /      0%      /      Pine   +8% or more'"
                 }
               }
             },
