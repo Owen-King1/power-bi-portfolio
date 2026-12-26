@@ -75,13 +75,6 @@ relationship 630053ec-d9db-51be-b7d1-ac4b97cc37d6
 	toCardinality: one
 	crossFilteringBehavior: oneDirection
 
-relationship ee5e8699-a1a1-56f7-8e4f-df75e874cf7f
-	fromColumn: FactEvents.Date
-	toColumn: DimDate.Date
-	fromCardinality: many
-	toCardinality: one
-	crossFilteringBehavior: oneDirection
-
 relationship 450aec3a-327d-53f1-8284-ff3d30820d26
 	fromColumn: FactHousePrices.'Area key'
 	toColumn: DimGeography.'Area key'

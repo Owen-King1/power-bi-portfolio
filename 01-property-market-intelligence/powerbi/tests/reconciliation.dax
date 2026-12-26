@@ -81,12 +81,6 @@ UNION(
         ABS(COALESCE(SUM(FactDataQuality[Pay year]),0) - (706725.000000)) < 0.0001 &&
         COUNTROWS(FILTER(FactDataQuality,FactDataQuality[Thin market])) == 4 &&
         COUNTROWS(FILTER(FactDataQuality,FactDataQuality[Missing pay])) == 1),
-    ROW("Fact", "FactEvents", "Checks", 5, "Passed",
-        COUNTROWS(FactEvents) == 8 &&
-        MIN(FactEvents[Date]) == DATE(2008,11,6) &&
-        MAX(FactEvents[Date]) == DATE(2024,8,1) &&
-        DISTINCTCOUNT(FactEvents[Event]) == 8 &&
-        COUNTROWS(FILTER(FactEvents,NOT ISBLANK(FactEvents[Source URL]))) == 8),
     ROW("Fact", "FactPropertyPrices", "Checks", 8, "Passed",
         COUNTROWS(FactPropertyPrices) == 498909 &&
         MIN(FactPropertyPrices[Date]) == DATE(2000,1,1) &&

@@ -22,7 +22,7 @@ Each 1280 × 720 page retains its original identifier. The report uses the [Pine
 | Page | Main layout |
 | --- | --- |
 | Executive Overview | Four KPI positions, annual growth and GB shortlist |
-| Market Trends | Five-year comparison with a separate Bank Rate timeline |
+| Market Trends | Five-year indexed comparison and cumulative growth gap |
 | Geographic Intelligence | District map beside a comparison table |
 | Property Type Analysis | Three KPI positions, budget chart and price gaps |
 | Affordability & Economics | Four KPI positions, real growth and household measures |

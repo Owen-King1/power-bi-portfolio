@@ -24,7 +24,7 @@ def test_reconciliation_matches_imported_facts():
         assert column in column_names(tables[table]), (table, column)
 
 
-@pytest.mark.parametrize("series", sorted(set(METRICS) - {"data_quality", "events", "bank_rate_changes"}))
+@pytest.mark.parametrize("series", sorted(set(METRICS) - {"data_quality", "bank_rate_changes"}))
 def test_published_periods(series):
     frame = pd.read_csv(DATA / "processed" / f"{series}.csv")
     if series == "earnings":

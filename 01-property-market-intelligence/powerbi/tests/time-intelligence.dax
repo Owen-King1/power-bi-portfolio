@@ -58,9 +58,6 @@ VAR _Checks =
             ABS ( [Monthly Volatility 36M %] - 0.00787765614557 ) < 1E-9, _Aug ) ),
         ROW ( "Case", "16 Missing interior index", "Pass", CALCULATE (
             ISBLANK ( [Monthly Volatility 36M %] ), _Aug, FactHousePrices[Date] <> DATE ( 2025, 2, 1 ) ) ),
-        ROW ( "Case", "17 Ordered events", "Pass", CALCULATE (
-            [Timeline Events] == "Bank Rate cut to 0.10%" & UNICHAR ( 10 ) & "UK stay-at-home announcement",
-            DimDate[Date] = DATE ( 2020, 3, 1 ) ) ),
         ROW ( "Case", "18 Four nations", "Pass", CALCULATE (
             [Comparable Quarter] == DATE ( 2026, 9, 1 ), DimDate[Year] = 2026 ) ),
         ROW ( "Case", "19 Mixed chart end", "Pass",

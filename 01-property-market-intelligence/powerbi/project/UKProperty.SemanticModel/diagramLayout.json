@@ -52,20 +52,6 @@
         },
         {
           "location": {
-            "x": 990,
-            "y": 30
-          },
-          "nodeIndex": "FactEvents",
-          "size": {
-            "height": 310,
-            "width": 260
-          },
-          "zIndex": 3,
-          "nodeType": "Table",
-          "expanded": true
-        },
-        {
-          "location": {
             "x": 30,
             "y": 425
           },
@@ -1214,23 +1200,9 @@
           "zIndex": 3,
           "nodeType": "Table",
           "expanded": true
-        },
-        {
-          "location": {
-            "x": 990,
-            "y": 425
-          },
-          "nodeIndex": "FactEvents",
-          "size": {
-            "height": 310,
-            "width": 260
-          },
-          "zIndex": 4,
-          "nodeType": "Table",
-          "expanded": true
         }
       ],
-      "name": "Rates and events",
+      "name": "Rates and inflation",
       "zoomValue": 85,
       "pinKeyFieldsToTop": true,
       "showExtraHeaderInfo": true,

@@ -40,6 +40,5 @@ in
         Check("FactInterestRates", FactInterestRates, trInterestRates, {"Date"}),
         Check("FactBankRateChanges", FactBankRateChanges, trBankRateChanges, {"EffectiveDate"}),
         Check("FactInflation", FactInflation, trInflation, {"Date"}),
-        Check("FactEvents", FactEvents, trEvents, {"Date","Event"}),
         Check("FactDataQuality", FactDataQuality, trDataQuality, {"AreaKey"})
     })

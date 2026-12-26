@@ -22,7 +22,6 @@ let
         Audit("stgRentalPrices", stgRentalPrices, Counts[rental_prices]),
         Audit("stgGeography", stgGeography, Counts[geography]),
         Audit("stgPropertyTypes", stgPropertyTypes, Counts[property_types]),
-        Audit("stgEvents", stgEvents, Counts[events]),
         Audit("stgDataQuality", stgDataQuality, Counts[data_quality]),
         Audit("stgRefreshHistory", stgRefreshHistory, null),
         Audit("stgCoverage", stgCoverage, 15),
@@ -31,4 +30,4 @@ let
     Checked = Table.Buffer(Results)
 in
     if not Table.IsEmpty(Table.SelectRowsWithErrors(Checked)) then error "Staging audit returned cell errors"
-    else if Table.RowCount(Checked) = 18 then Checked else error "Missing query"
+    else if Table.RowCount(Checked) = 17 then Checked else error "Missing query"

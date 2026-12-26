@@ -18,13 +18,13 @@ $suite = 'functions'
 if ($Staging -or $Transformations -or $Dimensions -or $Facts) {
     $suite = 'staging'
     $stages = @($db.Model.Expressions | Where-Object { $_.QueryGroup.Folder -eq '02 Staging' })
-    if ($stages.Count -ne 18) { throw "Expected 18 staging queries" }
+    if ($stages.Count -ne 17) { throw "Expected 17 staging queries" }
     $names += $stages.Name
 }
-$expected = 18
+$expected = if ($Staging) { 17 } else { 18 }
 if ($Transformations -or $Dimensions -or $Facts) {
     $suite = 'transformations'
-    $expected = 13
+    $expected = 12
     $derived = @($db.Model.Expressions | Where-Object { $_.QueryGroup.Folder -eq '02a Transformations' })
     $names += 'fnUnpivotSegments','fnReportingPeriod','fnAddAreaKey'
     $names += $derived.Name
@@ -48,7 +48,7 @@ if ($Dimensions -or $Facts) {
 }
 if ($Facts) {
     $suite = 'facts'
-    $expected = 13
+    $expected = 12
     $derived = @($db.Model.Tables | Where-Object { $_.Name -like 'Fact*' })
     foreach ($table in $derived) {
         $partition = $table.Partitions[0]

@@ -1,6 +1,6 @@
 # Phase 6.5 · Data transformations and unpivoting
 
-Open **Transform data → 02a Transformations → trPropertyPrices** in Desktop. Filter to one area and date. Each available property type now has its own row, so a single slicer can compare types using the same price and index fields. All 13 queries reference the [staging layer](staging.md) and have loading disabled pending model design.
+Open **Transform data → 02a Transformations → trPropertyPrices** in Desktop. Filter to one area and date. Each available property type now has its own row, so a single slicer can compare types using the same price and index fields. All 12 queries reference the [staging layer](staging.md) and have loading disabled pending model design.
 
 ## Four ways to slice the market
 
@@ -33,7 +33,6 @@ fnReportingPeriod keeps the original date and adds frequency, period end and a r
 | trEarnings | 5,721 | Year end identifies the survey year. Publication timing is separate. Flag provisional estimates and missing pay. |
 | trRentalPrices | 47,331 | Preserve monthly observations and source coverage. |
 | trDataQuality | 349 | Require positive pay, 24 sales months, 61 price months and a trailing sales count for complete inputs. Flag low volume separately. |
-| trEvents | 8 | Keep exact event dates alongside month keys for timeline filtering. |
 
 ## Reproduce the audit
 

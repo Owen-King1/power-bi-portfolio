@@ -21,7 +21,7 @@ Use a stable web base of `https://raw.githubusercontent.com/Owen-King1/power-bi-
 | [Pay](processed/earnings.csv) | Year and AreaCode. ASHE 8.7a median gross annual pay of full-time employees by residence, with median coefficient of variation in percent from 8.7b. Edition identifies revisions. |
 | [Rents](processed/rental_prices.csv) | Date and AreaCode. Monthly private rent in GBP and index. Use matching months and areas for indicative yields. |
 | [Geography](lookups/geography.csv) · [Map](lookups/boundaries.topojson) | One row per HPI code. Match AreaCode to the district geometry. Regions and national totals overlap districts and must be filtered separately. |
-| [Historical events](lookups/events.csv) | Dated context with source links. Link to a daily calendar and group by month. No causal inference is implied. |
+| [Historical events](lookups/events.csv) | Archived reference file. Power BI no longer imports this lookup. |
 
 ## Interpretation
 

@@ -2,7 +2,7 @@
 
 [Model definitions](project/UKProperty.SemanticModel/definition/tables/) · [Dimensions](dimensions.md) · [Source dictionary](../data/) · [Automated audit](tests/facts.pq)
 
-The **04 Facts** group contains 13 Import tables. Each selects fields from one [transformation](transformations.md). The projection keeps the source values and removes redundant labels and calendar attributes. Technical keys are hidden from the field list. All columns default to no summarisation. Relationships and DAX measures are separate development steps.
+The **04 Facts** group contains 12 Import tables. Each selects fields from one [transformation](transformations.md). The projection keeps the source values and removes redundant labels and calendar attributes. Technical keys are hidden from the field list. All columns default to no summarisation. Relationships and DAX measures are separate development steps.
 
 ## What each row represents
 
@@ -22,7 +22,6 @@ The keys below use Power Query field names. Since [phase 6.9](optimisation.md), 
 | FactBankRateChanges | EffectiveDate | 259 | Individual changes including earlier history |
 | FactInflation | Date | 323 | National CPI index |
 | FactDataQuality | AreaKey | 349 | Current screening snapshot with separate pay and sales cutoffs |
-| FactEvents | Date, Event | 8 | Dated historical context with a source URL |
 
 ## Reporting rules
 
@@ -30,7 +29,7 @@ The keys below use Power Query field names. Since [phase 6.9](optimisation.md), 
 - Use official prices at the requested geography. Do not sum prices, rents, median earnings, rates or indices. GBP fields use fixed decimal values. Growth, Bank Rate and coefficients of variation are already ratios. Preserve missing values and zero sales separately.
 - Monthly keys use the first day of the reference month. Northern Ireland HPI uses the first day of the final month of each quarter. Use Frequency and DimDate month end to compare equivalent periods. No monthly observations are generated from quarterly data.
 - Earnings use the survey year end as a reference key. Do not infer the release date from that key. FactDataQuality holds only the latest screening snapshot. Its repeated pay and trailing sales fields support checks and must stay out of historical totals.
-- Use monthly rates for period comparisons and exact change dates for policy history. Events retain their exact dates, including multiple events within the same month.
+- Use monthly rates for period comparisons and exact change dates for policy history.
 
 ## Reproduce verification
 

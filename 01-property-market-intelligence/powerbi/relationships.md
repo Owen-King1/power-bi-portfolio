@@ -2,16 +2,16 @@
 
 [Model layouts](project/UKProperty.SemanticModel/diagramLayout.json) · [Relationship definitions](project/UKProperty.SemanticModel/definition/relationships.tmdl) · [DAX checks](tests/relationships.dax)
 
-The model connects [six dimensions](dimensions.md) to [13 facts](facts.md) through 25 active and two inactive relationships. Filters flow from each unique dimension key to the matching fact rows. Facts never filter each other. This preserves independent observation dates and avoids multiplying rows when market segments overlap.
+The model connects [six dimensions](dimensions.md) to [12 facts](facts.md) through 24 active and two inactive relationships. Filters flow from each unique dimension key to the matching fact rows. Facts never filter each other. This preserves independent observation dates and avoids multiplying rows when market segments overlap.
 
 ## Explore in Model view
 
 | Layout | What to inspect |
 |---|---|
-| All tables | All 19 tables. Follow the arrows from the one side to the many side. |
+| All tables | All model tables. Follow the arrows from the one side to the many side. |
 | Prices and affordability | Prices, sales, rents, annual earnings and the latest screening snapshot share geography. |
 | Market segments | Each category dimension filters just its own fact. Calendar and geography are shared. |
-| Rates and events | National series share the calendar. Local geography leaves them unchanged. |
+| Rates and inflation | National series share the calendar. Local geography leaves them unchanged. |
 
 For example, filter **DimGeography** to Hartlepool and **DimDate** to January 2000. The source shows £40,617 overall and £78,657 for detached homes. The property type selection changes the segment analysis only. Use FactSalesVolumes for headline activity. The source provides no sales breakdown by property type.
 

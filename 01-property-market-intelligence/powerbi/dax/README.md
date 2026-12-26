@@ -25,7 +25,7 @@ Read the CSV from top to bottom. IDs stay stable if a display name changes. Sour
 | Code | Page | Illustrative measures |
 |---|---|---|
 | P1 | Executive Overview | M06 price, T03 growth, T06 gap, T09 activity, R11 shortlist |
-| P2 | Market Trends | T08 rebased index, T13 events, T14 comparable quarter |
+| P2 | Market Trends | MT01 to MT07 for the five-year comparison and rate tooltip |
 | P3 | Geographic Intelligence | M06 price, T06 gap, E13 matched yield, R08 peer rank |
 | P4 | Property Type Analysis | M02 segment, M06 price, E02 budget gap |
 | P5 | Affordability & Economics | E06 proxy, E08 real growth, E09 Bank Rate, Q08 pay reliability |

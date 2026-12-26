@@ -29,7 +29,7 @@ def check_relationships(model, definition, dimensions):
     facts = {f.stem for f in (definition / "tables").glob("Fact*.tmdl") if f.stem[4].isupper()}
     segments = {"FactPropertyPrices": "DimPropertyType", "FactBuyerTypes": "DimBuyerType",
                 "FactPropertyConditions": "DimBuildStatus", "FactPurchaseMethods": "DimPurchaseMethod"}
-    national = {"FactEvents", "FactInterestRates", "FactInflation", "FactBankRateChanges"}
+    national = {"FactInterestRates", "FactInflation", "FactBankRateChanges"}
     expected = set()
     for fact in facts:
         if fact != "FactDataQuality":
@@ -163,7 +163,7 @@ def check(root):
             require(token in block, f"Check {name} metadata: {token}")
     require("queryGroup '02 Staging'" in lines, "Missing staging group")
     queries = [x for x in expressions.split("\nexpression ") if x.startswith("stg")]
-    require(len(queries) == 18, "Expected 18 staging queries")
+    require(len(queries) == 17, "Expected 17 staging queries")
     paths = set()
     for block in queries:
         name = block.split()[0]
@@ -176,12 +176,13 @@ def check(root):
     data = root.parents[1] / "data"
     expected = {file.relative_to(data).as_posix() for file in data.glob("*/*.csv")
                 if file.parent.name in {"processed", "lookups", "metadata"}}
+    expected.discard("lookups/events.csv")  # Archived source outside the report.
     require(paths == expected | {"metadata/source_manifest.json"}, "Unexpected staging files")
-    print("Verified 18 staging queries against the published file list.")
+    print("Verified 17 staging queries against the published file list.")
     group = "02a Transformations"
     require(f"queryGroup '{group}'" in lines, "Missing transformation group")
     derived = [block for block in expressions.split("\nexpression ") if block.startswith("tr")]
-    require(len(derived) == 13, "Expected 13 transformation queries")
+    require(len(derived) == 12, "Expected 12 transformation queries")
     for block in derived:
         name = block.split()[0]
         require(f"queryGroup: '{group}'" in block and "PBI_ResultType = Table" in block,
@@ -223,14 +224,14 @@ def check(root):
         for token in (f"table {name}", f"partition {name} = m", "mode: import",
                       "queryGroup: '04 Facts'", f"Table.SelectColumns({source}, {{{columns}}})"):
             require(token in table, f"Check {name} projection and partition")
-    print("Verified thirteen fact partitions and field mappings.")
+    print("Verified twelve fact partitions and field mappings.")
     require("ref table 'Report Measures'" in lines, "Missing measure table")
     require("ref table 'Purchase Budget'" in lines, "Missing budget selector")
     require("ref table 'Market Sensitivity'" in lines, "Missing sensitivity selector")
     check_relationships(model, definition, dimensions)
     check_metadata(definition)
     print("Verified six dimension tables and their keys.")
-    print("Verified eight shared functions and thirteen transformation references.")
+    print("Verified eight shared functions and twelve transformation references.")
     print("Verified five required Power Query parameters and the path query.")
     print(f"Verified project references, {len(MAIN)} main canvases and model defaults.")
 

@@ -84,7 +84,7 @@ def test_implemented_measures():
             assert key not in actual
             actual[key] = block.split("annotation CatalogueID")[0]
     assert set(actual) == set(rows) == (
-        {f"M{i:02}" for i in range(1, 12)} | {f"{group}{i:02}" for group in "TE" for i in range(1, 15)}
+        {f"M{i:02}" for i in range(1, 12)} | {f"{group}{i:02}" for group in "TE" for i in range(1, 15) if (group, i) != ("T", 13)}
         | {f"S{i:02}" for i in range(1, 7)}
         | {f"{group}{i:02}" for group, n in (("R", 13), ("I", 10), ("F", 11), ("Q", 8))
            for i in range(1, n + 1)}

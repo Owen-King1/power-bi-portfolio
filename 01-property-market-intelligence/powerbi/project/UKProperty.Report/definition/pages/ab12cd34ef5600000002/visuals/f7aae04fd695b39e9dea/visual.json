@@ -151,7 +151,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Bank Rate and events",
+                    "value": "Reading the chart",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -163,7 +163,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The timeline shows up to three recent events. Month-end Bank Rate readings fill unused spaces.",
+                    "value": "The solid line follows your selection. The dashed UK benchmark uses the same property types.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -175,7 +175,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hover over the chart for monthly context. An event near a price change does not establish its cause.",
+                    "value": "Hover for both index levels and the month-end Bank Rate. The summary compares total growth over the period.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -211,7 +211,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "UK House Price Index, Bank of England, GOV.UK and the Electoral Commission. Recent index values may change.",
+                    "value": "UK House Price Index and Bank of England. Recent index values may change.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -276,7 +276,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Market Trends methods. Shared starting dates, type weighting, quarterly data, event selection and sources.'"
+                  "Value": "'Market Trends methods. Shared starting dates, type weighting, quarterly data, benchmark comparisons and sources.'"
                 }
               }
             },

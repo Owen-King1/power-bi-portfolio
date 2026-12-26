@@ -5,7 +5,7 @@
     "x": 90,
     "y": 165,
     "width": 1164,
-    "height": 308,
+    "height": 436,
     "z": 6189,
     "tabOrder": 189
   },
@@ -82,21 +82,6 @@
               "queryRef": "Report Measures.Trend Rate",
               "nativeQueryRef": "Bank Rate",
               "displayName": "Bank Rate"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Report Measures"
-                    }
-                  },
-                  "Property": "Trend Events"
-                }
-              },
-              "queryRef": "Report Measures.Trend Events",
-              "nativeQueryRef": "Events",
-              "displayName": "Events"
             }
           ]
         }
@@ -307,7 +292,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'House price index starting at 100. Solid line for the chosen area, dashed line for the UK. Hover for the Bank Rate and events. The summary gives cumulative growth.'"
+                  "Value": "'House price index starting at 100. Solid line for the chosen area, dashed line for the UK. Hover for the month-end Bank Rate. The summary gives cumulative growth.'"
                 }
               }
             },

@@ -2,7 +2,7 @@
 
 [Power BI project](README.md) · [Data dictionary](../data/) · [Shared functions](functions.md) · [Model expressions](project/UKProperty.SemanticModel/definition/expressions.tmdl)
 
-Phase 6.3 is approved. Open **Transform data → 02 Staging** to inspect the inputs. The 18 queries return tables in the editor. Each is a shared M expression with loading disabled. The report canvas will still prompt for data until model tables are added. Reference these inputs in later queries to keep a single definition of each source.
+Phase 6.3 is approved. Open **Transform data → 02 Staging** to inspect the inputs. The 17 queries return tables in the editor. Each is a shared M expression with loading disabled. The report canvas will still prompt for data until model tables are added. Reference these inputs in later queries to keep a single definition of each source.
 
 ## What is connected
 
@@ -23,7 +23,6 @@ The default revision is main. The 17 CSV readers validate their complete header 
 | stgRentalPrices | processed/rental_prices.csv | Monthly rent and index |
 | stgGeography | lookups/geography.csv | Text codes and logical screening flag |
 | stgPropertyTypes | lookups/property_types.csv | Prefix-to-label lookup |
-| stgEvents | lookups/events.csv | Event date, label and source URL |
 | stgDataQuality | metadata/data_quality.csv | Preserve coverage, missing-pay and thin-market flags |
 | stgRefreshHistory | metadata/refresh_history.csv | UTC timestamp with time zone, text run ID and logical change flag |
 | stgCoverage | metadata/coverage.csv | Keep mixed annual and monthly period labels as text |

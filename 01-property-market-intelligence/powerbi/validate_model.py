@@ -27,7 +27,6 @@ METRICS = {
     "data_quality": [("Sales12M", "Trailing 12 month sales"), ("MedianPayGBP", "Median annual pay GBP"),
                      ("CVPct", "Coefficient of variation", 100), ("SalesMonths", "Sales months"),
                      ("PriceMonths", "Price months"), ("PayYear", "Pay year")],
-    "events": [],
 }
 for name in SEGMENTS:
     METRICS[name] = [("Price", "Price GBP"), ("Index", "House price index")]
@@ -36,7 +35,7 @@ for name in SEGMENTS:
 
 
 def source(name, root=DATA):
-    folder = {"events": "lookups", "data_quality": "metadata"}.get(name, "processed")
+    folder = {"data_quality": "metadata"}.get(name, "processed")
     frame = pd.read_csv(root / folder / (name + ".csv"))
     if name in SEGMENTS:
         metrics = [m[0] for m in METRICS[name]]
@@ -70,9 +69,6 @@ def audit(name, frame):
         tests.append(f"COALESCE(COUNT({field}),0) == {values.count()}")
         # Summation is a diagnostic control only, never a report aggregation.
         tests.append(f"ABS(COALESCE(SUM({field}),0) - ({values.sum():.6f})) < 0.0001")
-    if name == "events":
-        tests.append(f'DISTINCTCOUNT({table}[Event]) == {frame["Event"].nunique()}')
-        tests.append(f'COUNTROWS(FILTER({table},NOT ISBLANK({table}[Source URL]))) == {frame["Source"].count()}')
     if name == "data_quality":
         tests.append(f'COUNTROWS(FILTER({table},{table}[Thin market])) == {frame["ThinMarket"].sum()}')
         tests.append(f'COUNTROWS(FILTER({table},{table}[Missing pay])) == {frame["MissingPay"].sum()}')

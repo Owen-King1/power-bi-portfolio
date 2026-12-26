@@ -9,7 +9,7 @@ ROW(
         + COUNTROWS(FactPurchaseMethods) + COUNTROWS(FactPropertyConditions)
         + COUNTROWS(FactRentalPrices) + COUNTROWS(FactEarnings)
         + COUNTROWS(FactInterestRates) + COUNTROWS(FactBankRateChanges)
-        + COUNTROWS(FactInflation) + COUNTROWS(FactDataQuality) + COUNTROWS(FactEvents)
+        + COUNTROWS(FactInflation) + COUNTROWS(FactDataQuality)
 )
 
 -- Largest dictionaries in this refresh.

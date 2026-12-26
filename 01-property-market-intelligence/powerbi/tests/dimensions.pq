@@ -22,7 +22,7 @@ let
     Continuous = Earliest = Date.StartOfYear(Earliest) and Latest = Date.EndOfYear(Latest)
         and List.Count(Dates) = Duration.Days(Latest - Earliest) + 1,
     ValidDates = List.AllTrue(List.Transform({trHousePrices[Date],trSalesVolumes[Date],trRentalPrices[Date],
-        trBankRateChanges[EffectiveDate],trInterestRates[Date],trEvents[Date],trEarnings[PeriodEnd],trInflation[Date],
+        trBankRateChanges[EffectiveDate],trInterestRates[Date],trEarnings[PeriodEnd],trInflation[Date],
         stgPropertyPrices[Date],stgBuyerTypes[Date],stgPurchaseMethods[Date],stgPropertyConditions[Date]},
         (values) => List.Min(values) >= Earliest and List.Max(values) <= Latest)),
     Window = List.Min(Table.SelectRows(Calendar, each [InReportingWindow])[Date]) = pStartDate,

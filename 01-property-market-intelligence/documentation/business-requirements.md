@@ -111,4 +111,4 @@ Use Balanced by default. Confirm the earliest reliable date for each series duri
 
 ### Phase 3 decisions
 
-The scope includes January 2000 onward where available, buyer types, financing methods, new builds versus existing homes, and rent comparisons where areas match. The monthly shortlist starts from the 349 Great Britain authorities identified in the discovery snapshot and applies eligibility checks at each refresh. Flag fewer than 500 annual sales without automatically excluding the market. Add a historical events timeline to Market Trends, with dated sources and no assumption of causation.
+The scope includes January 2000 onward where available, buyer types, financing methods, new builds versus existing homes, and rent comparisons where areas match. The monthly shortlist starts from the 349 Great Britain authorities identified in the discovery snapshot and applies eligibility checks at each refresh. Flag fewer than 500 annual sales without automatically excluding the market. Market Trends compares the selected market with the UK over a shared period.

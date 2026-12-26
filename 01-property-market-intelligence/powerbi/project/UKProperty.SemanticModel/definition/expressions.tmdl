@@ -405,24 +405,6 @@ expression stgPropertyTypes =
 
 	annotation PBI_ResultType = Table
 
-/// lookups/events.csv | Dated historical context with source links.
-expression stgEvents =
-		let
-		    File = "lookups/events.csv",
-		    Types = {
-		        {"Date", type date},
-		        {"Event", type text},
-		        {"Source", type text}
-		    },
-		    Source = fnReadCsv(File, List.Transform(Types, each _{0}), true),
-		    Typed = fnApplyDataTypes(Source, Types, "en-GB", File)
-		in
-		    Typed
-	lineageTag: 5346ba5f-e5c0-4e3f-92bc-398bd3244d45
-	queryGroup: '02 Staging'
-
-	annotation PBI_ResultType = Table
-
 /// metadata/data_quality.csv | One row per GB screening district.
 expression stgDataQuality =
 		let
@@ -715,18 +697,6 @@ expression trDataQuality =
 		in
 		    Reason
 	lineageTag: 57a6b247-614a-4686-b3dd-2f9f0b6401fa
-	queryGroup: '02a Transformations'
-
-	annotation PBI_ResultType = Table
-
-/// Keep exact event dates and a separate monthly alignment key.
-expression trEvents =
-		let
-		    Month = Table.AddColumn(stgEvents, "MonthStart", each Date.StartOfMonth([Date]), type date),
-		    Flagged = Table.AddColumn(Month, "InReportingWindow", each [Date] >= pStartDate, type logical)
-		in
-		    Flagged
-	lineageTag: f11ff4df-b1c9-4673-8ace-cd5672830db0
 	queryGroup: '02a Transformations'
 
 	annotation PBI_ResultType = Table

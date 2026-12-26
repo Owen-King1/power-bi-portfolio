@@ -50,8 +50,7 @@ let
         Audit("trInflation", trInflation, Counts[inflation]),
         Audit("trEarnings", trEarnings, Counts[earnings]),
         Audit("trRentalPrices", trRentalPrices, Counts[rental_prices]),
-        Audit("trDataQuality", trDataQuality, Counts[data_quality]),
-        Audit("trEvents", trEvents, Counts[events])
+        Audit("trDataQuality", trDataQuality, Counts[data_quality])
     })),
     Failures = List.Select(Record.FieldNames(Samples), (key) => not Record.Field(Samples,key))
 in

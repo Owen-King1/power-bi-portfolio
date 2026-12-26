@@ -18,7 +18,7 @@ queryGroup '04 Facts'
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["pGitHubOwner","pRepository","pGitHubRef","pDataFolder","pStartDate","cfgDataPath","fnGetFile","fnReadCsv","fnReadJson","fnValidateSchema","fnApplyDataTypes","stgHousePrices","stgSalesVolumes","stgPropertyPrices","stgBuyerTypes","stgPurchaseMethods","stgPropertyConditions","stgInterestRates","stgBankRateChanges","stgInflation","stgEarnings","stgRentalPrices","stgGeography","stgPropertyTypes","stgEvents","stgDataQuality","stgRefreshHistory","stgCoverage","stgSourceManifest","fnUnpivotSegments","fnReportingPeriod","fnAddAreaKey","trPropertyPrices","trBuyerTypes","trPurchaseMethods","trPropertyConditions","trHousePrices","trSalesVolumes","trRentalPrices","trInflation","trInterestRates","trBankRateChanges","trEarnings","trDataQuality","trEvents","DimDate","DimGeography","DimPropertyType","DimBuyerType","DimPurchaseMethod","DimBuildStatus","FactHousePrices","FactSalesVolumes","FactPropertyPrices","FactBuyerTypes","FactPurchaseMethods","FactPropertyConditions","FactRentalPrices","FactEarnings","FactInterestRates","FactBankRateChanges","FactInflation","FactDataQuality","FactEvents"]
+annotation PBI_QueryOrder = ["pGitHubOwner","pRepository","pGitHubRef","pDataFolder","pStartDate","cfgDataPath","fnGetFile","fnReadCsv","fnReadJson","fnValidateSchema","fnApplyDataTypes","stgHousePrices","stgSalesVolumes","stgPropertyPrices","stgBuyerTypes","stgPurchaseMethods","stgPropertyConditions","stgInterestRates","stgBankRateChanges","stgInflation","stgEarnings","stgRentalPrices","stgGeography","stgPropertyTypes","stgDataQuality","stgRefreshHistory","stgCoverage","stgSourceManifest","fnUnpivotSegments","fnReportingPeriod","fnAddAreaKey","trPropertyPrices","trBuyerTypes","trPurchaseMethods","trPropertyConditions","trHousePrices","trSalesVolumes","trRentalPrices","trInflation","trInterestRates","trBankRateChanges","trEarnings","trDataQuality","DimDate","DimGeography","DimPropertyType","DimBuyerType","DimPurchaseMethod","DimBuildStatus","FactHousePrices","FactSalesVolumes","FactPropertyPrices","FactBuyerTypes","FactPurchaseMethods","FactPropertyConditions","FactRentalPrices","FactEarnings","FactInterestRates","FactBankRateChanges","FactInflation","FactDataQuality"]
 
 ref table DimDate
 ref table DimGeography
@@ -38,7 +38,6 @@ ref table FactInterestRates
 ref table FactBankRateChanges
 ref table FactInflation
 ref table FactDataQuality
-ref table FactEvents
 ref table 'Report Measures'
 ref table 'Purchase Budget'
 ref table 'Market Sensitivity'

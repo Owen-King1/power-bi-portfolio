@@ -485,22 +485,6 @@ table 'Report Measures'
 
 		annotation CatalogueID = T12
 
-	/// List all events within the visible month ordered by exact date. Retain source links in detail.
-	measure 'Timeline Events' =
-			VAR _At = SELECTEDVALUE ( DimDate[Month start] )
-			RETURN
-			    IF (
-			        NOT ISBLANK ( _At ),
-			        CALCULATE (
-			            CONCATENATEX ( FactEvents, FactEvents[Event], UNICHAR ( 10 ), FactEvents[Date], ASC, FactEvents[Event], ASC ),
-			            REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At
-			        )
-			    )
-		displayFolder: 02 Time and benchmarks
-		lineageTag: e7440b5c-c772-5d4d-bf93-29d327a71366
-
-		annotation CatalogueID = T13
-
 	/// Latest completed quarter with a positive closing index for every selected nation and UK.
 	measure 'Comparable Quarter' =
 			VAR _Selected = ALLSELECTED ( DimGeography )
@@ -2469,78 +2453,6 @@ table 'Report Measures'
 		lineageTag: 56846d73-c064-577c-b01c-c04a2b263eda
 
 		annotation CatalogueID = MT07
-
-	/// Month-specific context for plotted observations.
-	measure 'Trend Events' =
-			VAR _At = SELECTEDVALUE ( 'Trend Axis'[Month] )
-			RETURN IF ( NOT ISBLANK ( [Trend Local] ), CALCULATE ( [Timeline Events], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
-		displayFolder: 13 Market Trends
-		lineageTag: 623c7cb8-d057-5d40-ab8b-042047e08c09
-
-		annotation CatalogueID = MT08
-
-	/// Chronological event or month-end Bank Rate snapshot within the visible window.
-	measure 'Milestone 1' =
-			VAR _Start = [Trend Start]
-			VAR _End = [Trend End]
-			VAR _Events = TOPN ( 3, FILTER ( ALL ( FactEvents ), FactEvents[Date] >= _Start && FactEvents[Date] <= EOMONTH ( _End, 0 ) ), FactEvents[Date], DESC, FactEvents[Event], ASC )
-			VAR _Count = COUNTROWS ( _Events ) + 0
-			VAR _Slot = 1
-			VAR _Offset = IF ( _Count = 1, 1, IF ( _Count = 2, 1, 0 ) )
-			VAR _Pick = _Slot - _Offset
-			VAR _Event = TOPN ( 1, TOPN ( MAX ( 0, _Pick ), _Events, FactEvents[Date], ASC, FactEvents[Event], DESC ), FactEvents[Date], DESC, FactEvents[Event], ASC )
-			VAR _At = SWITCH ( _Slot, 1, _Start, 2, EDATE ( _Start, INT ( DATEDIFF ( _Start, _End, MONTH ) / 2 ) ), _End )
-			VAR _Rate = CALCULATE ( [Bank Rate %], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At )
-			RETURN IF ( ISBLANK ( _Start ), "No shared period",
-			    IF ( _Pick > 0 && _Pick <= _Count,
-			        CONCATENATEX ( _Event, FORMAT ( FactEvents[Date], "dd MMM yyyy" ) & "  ·  " & FactEvents[Event] ),
-			        FORMAT ( _At, "MMM yyyy" ) & "  ·  Bank Rate " & IF ( ISBLANK ( _Rate ), "unavailable", FORMAT ( _Rate, "0.00%" ) ) ) )
-		displayFolder: 13 Market Trends
-		lineageTag: 5bab242e-5a50-55b7-95a2-48f32c62e07b
-
-		annotation CatalogueID = MT09
-
-	/// Chronological event or month-end Bank Rate snapshot within the visible window.
-	measure 'Milestone 2' =
-			VAR _Start = [Trend Start]
-			VAR _End = [Trend End]
-			VAR _Events = TOPN ( 3, FILTER ( ALL ( FactEvents ), FactEvents[Date] >= _Start && FactEvents[Date] <= EOMONTH ( _End, 0 ) ), FactEvents[Date], DESC, FactEvents[Event], ASC )
-			VAR _Count = COUNTROWS ( _Events ) + 0
-			VAR _Slot = 2
-			VAR _Offset = IF ( _Count = 1, 1, IF ( _Count = 2, 1, 0 ) )
-			VAR _Pick = _Slot - _Offset
-			VAR _Event = TOPN ( 1, TOPN ( MAX ( 0, _Pick ), _Events, FactEvents[Date], ASC, FactEvents[Event], DESC ), FactEvents[Date], DESC, FactEvents[Event], ASC )
-			VAR _At = SWITCH ( _Slot, 1, _Start, 2, EDATE ( _Start, INT ( DATEDIFF ( _Start, _End, MONTH ) / 2 ) ), _End )
-			VAR _Rate = CALCULATE ( [Bank Rate %], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At )
-			RETURN IF ( ISBLANK ( _Start ), "No shared period",
-			    IF ( _Pick > 0 && _Pick <= _Count,
-			        CONCATENATEX ( _Event, FORMAT ( FactEvents[Date], "dd MMM yyyy" ) & "  ·  " & FactEvents[Event] ),
-			        FORMAT ( _At, "MMM yyyy" ) & "  ·  Bank Rate " & IF ( ISBLANK ( _Rate ), "unavailable", FORMAT ( _Rate, "0.00%" ) ) ) )
-		displayFolder: 13 Market Trends
-		lineageTag: 436137c4-37ab-53c7-b95c-039d3351e028
-
-		annotation CatalogueID = MT10
-
-	/// Chronological event or month-end Bank Rate snapshot within the visible window.
-	measure 'Milestone 3' =
-			VAR _Start = [Trend Start]
-			VAR _End = [Trend End]
-			VAR _Events = TOPN ( 3, FILTER ( ALL ( FactEvents ), FactEvents[Date] >= _Start && FactEvents[Date] <= EOMONTH ( _End, 0 ) ), FactEvents[Date], DESC, FactEvents[Event], ASC )
-			VAR _Count = COUNTROWS ( _Events ) + 0
-			VAR _Slot = 3
-			VAR _Offset = IF ( _Count = 1, 1, IF ( _Count = 2, 1, 0 ) )
-			VAR _Pick = _Slot - _Offset
-			VAR _Event = TOPN ( 1, TOPN ( MAX ( 0, _Pick ), _Events, FactEvents[Date], ASC, FactEvents[Event], DESC ), FactEvents[Date], DESC, FactEvents[Event], ASC )
-			VAR _At = SWITCH ( _Slot, 1, _Start, 2, EDATE ( _Start, INT ( DATEDIFF ( _Start, _End, MONTH ) / 2 ) ), _End )
-			VAR _Rate = CALCULATE ( [Bank Rate %], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At )
-			RETURN IF ( ISBLANK ( _Start ), "No shared period",
-			    IF ( _Pick > 0 && _Pick <= _Count,
-			        CONCATENATEX ( _Event, FORMAT ( FactEvents[Date], "dd MMM yyyy" ) & "  ·  " & FactEvents[Event] ),
-			        FORMAT ( _At, "MMM yyyy" ) & "  ·  Bank Rate " & IF ( ISBLANK ( _Rate ), "unavailable", FORMAT ( _Rate, "0.00%" ) ) ) )
-		displayFolder: 13 Market Trends
-		lineageTag: 6894ff91-cb14-5a14-bfcd-580b1c5e2316
-
-		annotation CatalogueID = MT11
 
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
