@@ -20,15 +20,48 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Trend Axis"
+                      "Entity": "Comparison Axis"
                     }
                   },
-                  "Property": "Month"
+                  "Property": "Year ending"
                 }
               },
-              "queryRef": "Trend Axis.Month",
-              "nativeQueryRef": "Month",
-              "displayName": "Month"
+              "queryRef": "Comparison Axis.Year ending",
+              "nativeQueryRef": "Year ending",
+              "displayName": "Year ending",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Comparison Axis"
+                    }
+                  },
+                  "Property": "Quarter ending"
+                }
+              },
+              "queryRef": "Comparison Axis.Quarter ending",
+              "nativeQueryRef": "Quarter ending",
+              "displayName": "Quarter ending",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Comparison Axis"
+                    }
+                  },
+                  "Property": "Month ending"
+                }
+              },
+              "queryRef": "Comparison Axis.Month ending",
+              "nativeQueryRef": "Month ending",
+              "displayName": "Month ending",
+              "active": false
             }
           ]
         },
@@ -42,10 +75,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Annual Lead"
+                  "Property": "Period Lead"
                 }
               },
-              "queryRef": "Report Measures.Annual Lead",
+              "queryRef": "Report Measures.Period Lead",
               "nativeQueryRef": "Ahead or level",
               "displayName": "Ahead or level"
             },
@@ -57,10 +90,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Annual Lag"
+                  "Property": "Period Lag"
                 }
               },
-              "queryRef": "Report Measures.Annual Lag",
+              "queryRef": "Report Measures.Period Lag",
               "nativeQueryRef": "Behind",
               "displayName": "Behind"
             },
@@ -72,12 +105,12 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Annual National"
+                  "Property": "Period National"
                 }
               },
-              "queryRef": "Report Measures.Annual National",
-              "nativeQueryRef": "UK annual change",
-              "displayName": "UK annual change"
+              "queryRef": "Report Measures.Period National",
+              "nativeQueryRef": "UK change",
+              "displayName": "UK change"
             }
           ]
         },
@@ -91,10 +124,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Annual Local"
+                  "Property": "Period Local"
                 }
               },
-              "queryRef": "Report Measures.Annual Local",
+              "queryRef": "Report Measures.Period Local",
               "nativeQueryRef": "Selection growth",
               "displayName": "Selection growth"
             },
@@ -106,10 +139,10 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Annual UK"
+                  "Property": "Period UK"
                 }
               },
-              "queryRef": "Report Measures.Annual UK",
+              "queryRef": "Report Measures.Period UK",
               "nativeQueryRef": "UK growth",
               "displayName": "UK growth"
             }
@@ -123,10 +156,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Trend Axis"
+                    "Entity": "Comparison Axis"
                   }
                 },
-                "Property": "Month"
+                "Property": "Year ending"
               }
             },
             "direction": "Ascending"
@@ -243,7 +276,7 @@
       "dataPoint": [
         {
           "selector": {
-            "metadata": "Report Measures.Annual Lead"
+            "metadata": "Report Measures.Period Lead"
           },
           "properties": {
             "fill": {
@@ -261,7 +294,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.Annual Lag"
+            "metadata": "Report Measures.Period Lag"
           },
           "properties": {
             "fill": {
@@ -279,7 +312,7 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.Annual National"
+            "metadata": "Report Measures.Period National"
           },
           "properties": {
             "fill": {
@@ -335,6 +368,48 @@
             "show": {
               "expr": {
                 "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showDrillUpButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showDrillToggleButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showDrillDownLevelButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showDrillDownExpandButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showFilterRestatementButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showFocusModeButton": {
+              "expr": {
+                "Literal": {
                   "Value": "false"
                 }
               }
@@ -348,7 +423,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Annual growth less UK growth in percentage points. Positive bars lead the UK, negative bars trail. The UK alone shows percentage growth. Hover for both annual rates.'"
+                  "Value": "'Right-click a year or quarter bar and choose Drill down for its periods. Drill up to return. Positive values lead the UK. UK alone shows growth.'"
                 }
               }
             },
@@ -380,7 +455,7 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Annual Title"
+                  "Property": "Comparison Title"
                 }
               }
             },
@@ -437,7 +512,7 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Annual Caption"
+                  "Property": "Comparison Caption"
                 }
               }
             },
@@ -496,7 +571,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "isHidden": true
 }

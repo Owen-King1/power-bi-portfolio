@@ -1,0 +1,29 @@
+-- Drill filters mirror the native right-click path. Only the bar chart groups by the child field.
+EVALUATE
+VAR _Window = TREATAS ( { 2024 }, DimDate[Year] )
+VAR _City = TREATAS ( { "Manchester" }, DimGeography[Area] )
+VAR _NI = TREATAS ( { "Northern Ireland" }, DimGeography[Area] )
+VAR _Year = TREATAS ( { DATE ( 2022, 12, 1 ) }, 'Comparison Axis'[Year ending] )
+VAR _Q = TREATAS ( { DATE ( 2022, 6, 1 ) }, 'Comparison Axis'[Quarter ending] )
+VAR _NIQ = SUMMARIZECOLUMNS ( 'Comparison Axis'[Quarter ending], _NI, _Window, _Year, "Gap", [Period Spread] )
+VAR _NIM = SUMMARIZECOLUMNS ( 'Comparison Axis'[Month ending], _NI, _Window, _Year, _Q, "Gap", [Period Spread], "Local", [Period Local], "UK", [Period UK] )
+VAR _UK = SUMMARIZECOLUMNS ( 'Comparison Axis'[Month ending], _Window, _Year, _Q, "Growth", [Period National], "Gap", [Period Spread] )
+VAR _Old = SUMMARIZECOLUMNS ( 'Comparison Axis'[Year ending], TREATAS ( { 2002 }, DimDate[Year] ), _City, "Gap", [Period Spread] )
+VAR _Bad = SUMMARIZECOLUMNS ( 'Comparison Axis'[Quarter ending], TREATAS ( { 2020 }, DimDate[Year] ), _City, _Year, "Gap", [Period Spread] )
+VAR _End = CALCULATE ( [Trend End], _City )
+VAR _Current = TREATAS ( { _End }, 'Comparison Axis'[Year ending] )
+VAR _CurrentQ = TREATAS ( { _End }, 'Comparison Axis'[Quarter ending] )
+VAR _Quarters = SUMMARIZECOLUMNS ( 'Comparison Axis'[Quarter ending], _City, _Current, "Gap", [Period Spread] )
+VAR _Months = SUMMARIZECOLUMNS ( 'Comparison Axis'[Month ending], _City, _Current, _CurrentQ, "Gap", [Period Spread] )
+RETURN UNION (
+    ROW ( "Case", "Annual insight and total", "Pass", CALCULATE ( CONTAINSSTRING ( [Comparison Insight], "4 of 5 years" ) && CONTAINSSTRING ( [Comparison Insight], "+28.8% vs UK +23.7%" ), _Window, DimGeography[Area] = "Leeds" ) ),
+    ROW ( "Case", "Other city quarter", "Pass", CALCULATE ( CONTAINSSTRING ( [Comparison Insight], "Manchester beat the UK in 2 of 4 quarters" ) && CONTAINSSTRING ( [Comparison Title], "Quarterly" ), _Window, _City, _Year ) ),
+    ROW ( "Case", "Other city month", "Pass", CALCULATE ( CONTAINSSTRING ( [Comparison Insight], "1 of 3 months" ) && CONTAINSSTRING ( [Comparison Insight], "Best  May 2022" ) && CONTAINSSTRING ( [Comparison Title], "Monthly" ), _Window, _City, _Year, _Q ) ),
+    ROW ( "Case", "NI quarterly", "Pass", COUNTROWS ( _NIQ ) = 4 && CALCULATE ( CONTAINSSTRING ( [Comparison Insight], "3 of 4 quarters" ), _NI, _Window, _Year ) ),
+    ROW ( "Case", "NI monthly unavailable", "Pass", ISEMPTY ( _NIM ) && CALCULATE ( CONTAINSSTRING ( [Comparison Insight], "unavailable" ), _NI, _Window, _Year, _Q ) ),
+    ROW ( "Case", "National change only", "Pass", COUNTX ( _UK, [Growth] ) = 3 && ISEMPTY ( FILTER ( _UK, NOT ISBLANK ( [Gap] ) ) ) && CALCULATE ( CONTAINSSTRING ( [Comparison Insight], "UK prices rose" ), _Window, _Year, _Q ) ),
+    ROW ( "Case", "Early coverage", "Pass", COUNTROWS ( _Old ) = 2 ),
+    ROW ( "Case", "Year changed outside drill path", "Pass", ISEMPTY ( _Bad ) && CALCULATE ( CONTAINSSTRING ( [Comparison Insight], "Drill up" ), DimDate[Year] = 2020, _City, _Year ) ),
+    ROW ( "Case", "Most recent rolling quarters", "Pass", COUNTROWS ( _Quarters ) = 4 && MINX ( _Quarters, 'Comparison Axis'[Quarter ending] ) = EDATE ( _End, -9 ) && MAXX ( _Quarters, 'Comparison Axis'[Quarter ending] ) = _End ),
+    ROW ( "Case", "Most recent rolling months", "Pass", COUNTROWS ( _Months ) = 3 && MINX ( _Months, 'Comparison Axis'[Month ending] ) = EDATE ( _End, -2 ) && MAXX ( _Months, 'Comparison Axis'[Month ending] ) = _End )
+)

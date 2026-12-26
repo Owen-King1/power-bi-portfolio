@@ -23,12 +23,12 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Trend Insight"
+                  "Property": "Comparison Insight"
                 }
               },
-              "queryRef": "Report Measures.Trend Insight",
-              "nativeQueryRef": "Annual comparison",
-              "displayName": "Annual comparison"
+              "queryRef": "Report Measures.Comparison Insight",
+              "nativeQueryRef": "Period comparison",
+              "displayName": "Period comparison"
             }
           ]
         }
@@ -138,7 +138,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Number of annual periods ahead of the UK, strongest relative year and cumulative growth for the chosen market and types.'"
+                  "Value": "'Count of periods ahead of the UK and best and weakest results for the current year, quarter or month level.'"
                 }
               }
             },
@@ -152,7 +152,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "isHidden": true
 }

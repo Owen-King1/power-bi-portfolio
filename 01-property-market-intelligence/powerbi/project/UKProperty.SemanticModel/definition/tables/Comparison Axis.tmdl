@@ -1,0 +1,37 @@
+/// Disconnected rolling periods. Each year has four three-month periods and twelve months.
+table 'Comparison Axis'
+	lineageTag: da52edaf-7f7d-59c1-8b6c-7d200cc1e616
+
+	/// First day of the final reference month of this period.
+	column 'Year ending'
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: ac64f634-45f5-55ad-8624-72952573ac2e
+		summarizeBy: none
+		sourceColumn: [Year ending]
+
+	/// First day of the final reference month of this period.
+	column 'Quarter ending'
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 3686c013-b1e3-5b64-8996-90d1ef191b6c
+		summarizeBy: none
+		sourceColumn: [Quarter ending]
+
+	/// First day of the final reference month of this period.
+	column 'Month ending'
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 672afa69-8353-57ab-a61b-7f8302d25da1
+		summarizeBy: none
+		sourceColumn: [Month ending]
+
+	partition 'Comparison Axis' = calculated
+		mode: import
+		source =
+			SELECTCOLUMNS (
+			    CROSSJOIN ( VALUES ( 'Trend Axis'[Month] ), GENERATESERIES ( 0, 11 ) ),
+			    "Year ending", 'Trend Axis'[Month],
+			    "Quarter ending", EDATE ( 'Trend Axis'[Month], -3 * INT ( [Value] / 3 ) ),
+			    "Month ending", EDATE ( 'Trend Axis'[Month], -[Value] )
+			)

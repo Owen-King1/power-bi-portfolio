@@ -151,7 +151,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Annual outperformance",
+                    "value": "Exploring annual, quarterly and monthly growth",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -163,7 +163,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Each bar compares 12 months ending in the same month. Positive gaps beat the UK. UK alone shows annual growth.",
+                    "value": "Right-click a bar and choose Drill down. Repeat for months. Use Drill up before choosing a different window.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -175,7 +175,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Wins use unrounded gaps. Only complete comparisons count. The most recent year wins a tie for best performance.",
+                    "value": "Each level compares consecutive periods. Only complete observations count. The latest period breaks ties.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

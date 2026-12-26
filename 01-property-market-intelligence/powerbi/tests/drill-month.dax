@@ -1,0 +1,81 @@
+-- Generated from the HPI snapshot by generate_drill.py. Mask 0 clears the property filter.
+EVALUATE
+VAR _Expected = DATATABLE ( "Mask", INTEGER, "Stamp", INTEGER, "LocalRate", DOUBLE, "UKRate", DOUBLE, {
+        { 0, 202206, 0.012618296530, 0.012282497441 },
+        { 0, 202205, 0.005285412262, 0.011387163561 },
+        { 0, 202204, 0.005313496281, 0.011518324607 },
+        { 1, 202206, 0.010515247108, 0.009287925697 },
+        { 1, 202205, 0.004223864836, 0.009375000000 },
+        { 1, 202204, 0.003177966102, 0.009463722397 },
+        { 2, 202206, 0.014553014553, 0.018054162487 },
+        { 2, 202205, 0.000000000000, 0.008088978766 },
+        { 2, 202204, 0.004175365344, 0.012282497441 },
+        { 3, 202206, 0.012545739676, 0.013733468973 },
+        { 3, 202205, 0.002095337873, 0.008722421755 },
+        { 3, 202204, 0.003680336488, 0.010892116183 },
+        { 4, 202206, 0.012644889357, 0.008230452675 },
+        { 4, 202205, 0.006362672322, 0.016736401674 },
+        { 4, 202204, 0.003191489362, 0.008438818565 },
+        { 5, 202206, 0.011578947368, 0.008758371973 },
+        { 5, 202205, 0.005291005291, 0.013048016701 },
+        { 5, 202204, 0.003184713376, 0.008952080042 },
+        { 6, 202206, 0.013605442177, 0.013204672423 },
+        { 6, 202205, 0.003149606299, 0.012339331620 },
+        { 6, 202204, 0.003688092729, 0.010389610390 },
+        { 7, 202206, 0.012578616352, 0.011912865895 },
+        { 7, 202205, 0.003506311360, 0.011359724613 },
+        { 7, 202204, 0.003518648839, 0.010083449235 },
+        { 8, 202206, 0.016895459345, 0.014300306435 },
+        { 8, 202205, 0.006376195537, 0.010319917441 },
+        { 8, 202204, 0.006417112299, 0.016789087093 },
+        { 9, 202206, 0.013698630137, 0.011806981520 },
+        { 9, 202205, 0.005296610169, 0.009849663038 },
+        { 9, 202204, 0.004789781799, 0.013130252101 },
+        { 10, 202206, 0.015715034049, 0.016194331984 },
+        { 10, 202205, 0.003152916448, 0.009193054137 },
+        { 10, 202204, 0.005282620180, 0.014507772021 },
+        { 11, 202206, 0.013986013986, 0.013921901528 },
+        { 11, 202205, 0.003508771930, 0.009252912954 },
+        { 11, 202204, 0.004582305252, 0.012842762930 },
+        { 12, 202206, 0.014767932489, 0.011276268580 },
+        { 12, 202205, 0.006369426752, 0.013506493506 },
+        { 12, 202204, 0.004800000000, 0.012624934245 },
+        { 13, 202206, 0.013347383210, 0.010616438356 },
+        { 13, 202205, 0.005651713176, 0.012131715771 },
+        { 13, 202204, 0.004256828663, 0.011570827489 },
+        { 14, 202206, 0.014695591323, 0.013568521031 },
+        { 14, 202205, 0.004216444132, 0.011667810570 },
+        { 14, 202204, 0.004588775150, 0.012508686588 },
+        { 15, 202206, 0.012618296530, 0.012282497441 },
+        { 15, 202205, 0.005285412262, 0.011387163561 },
+        { 15, 202204, 0.005313496281, 0.011518324607 }
+} )
+VAR _Kinds = DATATABLE ( "Kind", STRING, "Bit", INTEGER, {
+    { "Detached", 1 }, { "Flat", 2 }, { "SemiDetached", 4 }, { "Terraced", 8 }
+} )
+RETURN GENERATE (
+    GENERATESERIES ( 0, 15 ),
+    VAR _Mask = [Value]
+    VAR _Names = SELECTCOLUMNS ( FILTER ( _Kinds, _Mask = 0 || MOD ( INT ( _Mask / [Bit] ), 2 ) = 1 ), "Name", [Kind] )
+    VAR _Pick = TREATAS ( _Names, DimPropertyType[Property type code] )
+    VAR _Want = ADDCOLUMNS ( FILTER ( _Expected, [Mask] = _Mask ), "@Spread", ROUND ( 100 * ( [LocalRate] - [UKRate] ), 9 ) )
+    VAR _Bars = SUMMARIZECOLUMNS ( 'Comparison Axis'[Month ending], TREATAS ( { "Leeds" }, DimGeography[Area] ), TREATAS ( { 2024 }, DimDate[Year] ), TREATAS ( { DATE ( 2022, 12, 1 ) }, 'Comparison Axis'[Year ending] ), TREATAS ( { DATE ( 2022, 6, 1 ) }, 'Comparison Axis'[Quarter ending] ), _Pick,
+        "Local", [Period Local], "National", [Period UK], "Lead", [Period Lead], "Lag", [Period Lag], "UKOnly", [Period National] )
+    VAR _Match = FILTER ( _Bars,
+        VAR _Key = YEAR ( 'Comparison Axis'[Month ending] ) * 100 + MONTH ( 'Comparison Axis'[Month ending] )
+        VAR _Ref = FILTER ( _Want, [Stamp] = _Key )
+        VAR _Gap = MAXX ( _Ref, [@Spread] )
+        RETURN COUNTROWS ( _Ref ) = 1 && ISBLANK ( [UKOnly] ) &&
+            ABS ( [Local] - MAXX ( _Ref, [LocalRate] ) ) < 1E-7 &&
+            ABS ( [National] - MAXX ( _Ref, [UKRate] ) ) < 1E-7 &&
+            IF ( _Gap >= 0, ISBLANK ( [Lag] ) && NOT ISBLANK ( [Lead] ) && ABS ( [Lead] - _Gap ) < 1E-7,
+                ISBLANK ( [Lead] ) && NOT ISBLANK ( [Lag] ) && ABS ( [Lag] - _Gap ) < 1E-7 ) )
+    VAR _Text = CALCULATE ( [Comparison Insight], TREATAS ( { "Leeds" }, DimGeography[Area] ), TREATAS ( { 2024 }, DimDate[Year] ), TREATAS ( { DATE ( 2022, 12, 1 ) }, 'Comparison Axis'[Year ending] ), TREATAS ( { DATE ( 2022, 6, 1 ) }, 'Comparison Axis'[Quarter ending] ), _Pick )
+    VAR _Best = MAXX ( TOPN ( 1, _Want, [@Spread], DESC, [Stamp], DESC ), [Stamp] )
+    VAR _Worst = MAXX ( TOPN ( 1, _Want, [@Spread], ASC, [Stamp], DESC ), [Stamp] )
+    VAR _Wins = COUNTROWS ( FILTER ( _Want, [@Spread] > 0 ) ) + 0
+    RETURN ROW ( "Bars", COUNTROWS ( _Match ), "Pass", COUNTROWS ( _Bars ) = 3 && COUNTROWS ( _Match ) = 3 &&
+        CONTAINSSTRING ( _Text, _Wins & " of 3 months" ) &&
+        CONTAINSSTRING ( _Text, "Best  " & FORMAT ( DATE ( INT ( _Best / 100 ), MOD ( _Best, 100 ), 1 ), "MMM yyyy" ) ) &&
+        CONTAINSSTRING ( _Text, "Weakest  " & FORMAT ( DATE ( INT ( _Worst / 100 ), MOD ( _Worst, 100 ), 1 ), "MMM yyyy" ) ) )
+)

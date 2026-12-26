@@ -2582,6 +2582,189 @@ table 'Report Measures'
 
 		annotation CatalogueID = MT17
 
+	/// Column grouping takes priority over the parent filters passed to the insight.
+	measure 'Comparison Months' =
+			SWITCH ( TRUE (),
+			    ISINSCOPE ( 'Comparison Axis'[Month ending] ), 1,
+			    ISINSCOPE ( 'Comparison Axis'[Quarter ending] ), 3,
+			    ISINSCOPE ( 'Comparison Axis'[Year ending] ), 12,
+			    ISFILTERED ( 'Comparison Axis'[Quarter ending] ), 1,
+			    ISFILTERED ( 'Comparison Axis'[Year ending] ), 3,
+			    12
+			)
+		formatString: 0
+		displayFolder: 13 Market Trends
+		lineageTag: 3741f0c9-7f3a-57cb-8937-f60bac9d6f6f
+
+		annotation CatalogueID = MT18
+
+	/// Match each child to its parent and the selected five-year interval.
+	measure 'Comparison Date' =
+			VAR _N = [Comparison Months]
+			VAR _End = [Trend End]
+			VAR _At = SWITCH ( _N, 12, SELECTEDVALUE ( 'Comparison Axis'[Year ending] ), 3, SELECTEDVALUE ( 'Comparison Axis'[Quarter ending] ), SELECTEDVALUE ( 'Comparison Axis'[Month ending] ) )
+			VAR _Age = DATEDIFF ( _At, _End, MONTH )
+			VAR _Parent = EDATE ( _End, -12 * INT ( DIVIDE ( _Age, 12 ) ) )
+			RETURN IF ( NOT ISBLANK ( _At ) && NOT ISBLANK ( _End ) && _Age >= 0 && _Age < 60 && MOD ( _Age, _N ) = 0 &&
+			    _Parent IN VALUES ( 'Comparison Axis'[Year ending] ),
+			    VAR _Base = [Trend Start]
+			    RETURN IF ( NOT ISBLANK ( _Base ) && EDATE ( _Parent, -12 ) >= _Base && EDATE ( _At, -_N ) >= _Base, _At )
+			)
+		formatString: MMM yyyy
+		displayFolder: 13 Market Trends
+		lineageTag: 467295d4-73f5-5f86-b29f-5028fc410171
+
+		annotation CatalogueID = MT19
+
+	/// Growth between actual positive index observations for the selected types.
+	measure 'Period Local' =
+			VAR _At = [Comparison Date]
+			VAR _N = [Comparison Months]
+			RETURN IF ( NOT ISBLANK ( _At ),
+			    VAR _Prior = EDATE ( _At, -_N )
+			    VAR _Now = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At )
+			    VAR _Then = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _Prior )
+			    RETURN IF ( _Now > 0 && _Then > 0, DIVIDE ( _Now, _Then ) - 1 )
+			)
+		formatString: 0.00%
+		displayFolder: 13 Market Trends
+		lineageTag: c3829321-4db5-522c-aceb-47ad62384b6b
+
+		annotation CatalogueID = MT20
+
+	/// Growth between actual positive index observations for the selected types.
+	measure 'Period UK' =
+			VAR _At = [Comparison Date]
+			VAR _N = [Comparison Months]
+			RETURN IF ( NOT ISBLANK ( _At ) && NOT ISBLANK ( [Period Local] ),
+			    VAR _Prior = EDATE ( _At, -_N )
+			    VAR _Now = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At, REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001" )
+			    VAR _Then = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _Prior, REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001" )
+			    RETURN IF ( _Now > 0 && _Then > 0, DIVIDE ( _Now, _Then ) - 1 )
+			)
+		formatString: 0.00%
+		displayFolder: 13 Market Trends
+		lineageTag: 104c220e-c83a-5fec-86a2-512f902efbec
+
+		annotation CatalogueID = MT21
+
+	/// Matched local growth less UK growth in percentage points.
+	measure 'Period Spread' =
+			VAR _Local = [Period Local]
+			VAR _UK = [Period UK]
+			RETURN IF ( [Area Context] <> "K02000001" && NOT ISBLANK ( _Local ) && NOT ISBLANK ( _UK ),
+			    ROUND ( 100 * ( _Local - _UK ), 9 ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 13 Market Trends
+		lineageTag: 76d5664e-5973-5203-9c60-a1493309eab2
+
+		annotation CatalogueID = MT22
+
+	/// At or above benchmark.
+	measure 'Period Lead' =
+			VAR _Gap = [Period Spread]
+			RETURN IF ( NOT ISBLANK ( _Gap ) && _Gap >= 0, _Gap )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 13 Market Trends
+		lineageTag: 3a19b2a5-2919-54e4-8a10-493fb8756573
+
+		annotation CatalogueID = MT23
+
+	/// Below benchmark.
+	measure 'Period Lag' =
+			VAR _Gap = [Period Spread]
+			RETURN IF ( _Gap < 0, _Gap )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 13 Market Trends
+		lineageTag: 2aa27516-e158-5ebe-82ff-ef21c9f716a9
+
+		annotation CatalogueID = MT24
+
+	/// UK-only view reports actual growth.
+	measure 'Period National' =
+			IF ( [Area Context] = "K02000001", [Period Local] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 13 Market Trends
+		lineageTag: 9c885b0a-eced-5b02-bf6f-6ec56ef7189b
+
+		annotation CatalogueID = MT25
+
+	/// Identify the period and measure in the drill path.
+	measure 'Comparison Title' =
+			VAR _Label = SWITCH ( [Comparison Months], 1, "Monthly", 3, "Quarterly", "Annual" )
+			RETURN _Label & IF ( [Area Context] = "K02000001", " UK growth (%)", " outperformance vs UK (pp)" )
+		displayFolder: 13 Market Trends
+		lineageTag: 93b873da-7fb4-5a14-b2a9-39f5d9a36439
+
+		annotation CatalogueID = MT26
+
+	/// Show intervals and coverage guidance.
+	measure 'Comparison Caption' =
+			VAR _N = [Comparison Months]
+			VAR _Y = SELECTEDVALUE ( 'Comparison Axis'[Year ending] )
+			VAR _Q = SELECTEDVALUE ( 'Comparison Axis'[Quarter ending] )
+			RETURN SWITCH ( TRUE (),
+			    _N = 12, [Annual Caption],
+			    _N = 1 && [Observation Frequency] = "Quarterly", "Quarterly data only. Drill up to view quarters.",
+			    _N = 1, "Quarter to " & FORMAT ( _Q, "MMM yyyy" ) & "   /   Change from prior month",
+			    "Year to " & FORMAT ( _Y, "MMM yyyy" ) & "   /   Change from prior quarter"
+			)
+		displayFolder: 13 Market Trends
+		lineageTag: 3a70f122-4ec9-562c-a8e5-1f4f648b5510
+
+		annotation CatalogueID = MT27
+
+	/// Use the selected parent and compare only complete child periods. Include the highest and lowest changes.
+	measure 'Comparison Insight' =
+			VAR _N = [Comparison Months]
+			VAR _National = [Area Context] = "K02000001"
+			VAR _Name = SELECTEDVALUE ( DimGeography[Area], "UK" )
+			VAR _End = [Trend End]
+			VAR _Start = [Trend Start]
+			VAR _YearEnd = SELECTEDVALUE ( 'Comparison Axis'[Year ending] )
+			VAR _Parent = SWITCH ( _N, 1, SELECTEDVALUE ( 'Comparison Axis'[Quarter ending] ), 3, SELECTEDVALUE ( 'Comparison Axis'[Year ending] ), _End )
+			VAR _Steps = SWITCH ( _N, 1, 3, 3, 4, 5 )
+			VAR _Data = FILTER (
+			    ADDCOLUMNS ( GENERATESERIES ( 0, _Steps - 1 ),
+			        "@Result",
+			        VAR _At = EDATE ( _Parent, -_N * [Value] )
+			        VAR _Prev = EDATE ( _At, -_N )
+			        VAR _Base = _Start
+			        VAR _A = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At )
+			        VAR _B = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _Prev )
+			        VAR _C = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At, REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001" )
+			        VAR _D = CALCULATE ( [Index Observation], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _Prev, REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001" )
+			        RETURN IF ( _At <= _End && _Prev >= _Base && NOT ISBLANK ( _Base ) && _A > 0 && _B > 0 && _C > 0 && _D > 0,
+			            IF ( _National, DIVIDE ( _A, _B ) - 1, ROUND ( 100 * ( DIVIDE ( _A, _B ) - DIVIDE ( _C, _D ) ), 9 ) )
+			        )
+			    ), NOT ISBLANK ( [@Result] )
+			)
+			VAR _Count = COUNTROWS ( _Data ) + 0
+			VAR _Wins = COUNTROWS ( FILTER ( _Data, [@Result] > 0 ) ) + 0
+			VAR _Best = TOPN ( 1, _Data, [@Result], DESC, [Value], ASC )
+			VAR _Worst = TOPN ( 1, _Data, [@Result], ASC, [Value], ASC )
+			VAR _Unit = IF ( _National, "+0.0#%;-0.0#%;0.0%", IF ( _N = 12, "+0.0;-0.0;0.0", "+0.0#;-0.0#;0.0" ) )
+			VAR _Suffix = IF ( _National, "", " pp" )
+			VAR _Period = SWITCH ( _N, 1, "month", 3, "quarter", "year" )
+			VAR _Text = IF ( _National, "UK prices rose in ", _Name & " beat the UK in " ) &
+			    _Wins & " of " & _Count & " " & _Period & IF ( _Count <> 1, "s", "" )
+			VAR _LocalEnd = CALCULATE ( [Trend Local], 'Trend Axis'[Month] = _End )
+			VAR _UKEnd = CALCULATE ( [Trend UK], 'Trend Axis'[Month] = _End )
+			VAR _Totals = IF ( _N = 12 && NOT ISBLANK ( _LocalEnd ) && NOT ISBLANK ( _UKEnd ),
+			    "   /   Total " & FORMAT ( _LocalEnd - 100, "+0.0;-0.0;0.0" ) & "% vs UK " & FORMAT ( _UKEnd - 100, "+0.0;-0.0;0.0" ) & "%" )
+			VAR _BestText = CONCATENATEX ( _Best, FORMAT ( EDATE ( _Parent, -_N * [Value] ), "MMM yyyy" ) & "  " & FORMAT ( [@Result], _Unit ) & _Suffix )
+			VAR _WorstText = CONCATENATEX ( _Worst, FORMAT ( EDATE ( _Parent, -_N * [Value] ), "MMM yyyy" ) & "  " & FORMAT ( [@Result], _Unit ) & _Suffix )
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( _End ), "No observations for the selected filters.",
+			    _N = 1 && [Observation Frequency] = "Quarterly", "Monthly growth is unavailable for quarterly data. Drill up for the quarterly comparison.",
+			    (_N <> 12 && ( ISBLANK ( _YearEnd ) || MONTH ( _YearEnd ) <> MONTH ( _End ) || _YearEnd > _End || EDATE ( _YearEnd, -12 ) < _Start )) || ISBLANK ( _Parent ) || _Count = 0, IF ( _N = 12, "No complete annual comparison. Choose a later year.", "No matching periods. Drill up and choose a bar in the selected window." ),
+			    _Text & "    /    Best  " & _BestText & IF ( _Count > 1, "    /    Weakest  " & _WorstText, "" ) & _Totals
+			)
+		displayFolder: 13 Market Trends
+		lineageTag: b2d22672-f166-5d5d-92bb-c7e8bbf4d404
+
+		annotation CatalogueID = MT28
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64
