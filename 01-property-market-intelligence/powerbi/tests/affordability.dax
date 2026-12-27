@@ -1,0 +1,46 @@
+-- Run in Desktop DAX query view. Reconcile the October 2026 snapshot and 2025 annual inputs.
+EVALUATE
+VAR _Local = TREATAS ( { "Hartlepool" }, DimGeography[Area] )
+VAR _NI = TREATAS ( { "Northern Ireland" }, DimGeography[Area] )
+VAR _Year = TREATAS ( { 2026 }, DimDate[Year] )
+VAR _Pair = TREATAS ( { "Detached", "Flat" }, DimPropertyType[Property type code] )
+VAR _Oct = DATE ( 2026, 10, 1 )
+VAR _Nominal = 109.9 / 100.9 - 1
+VAR _Real = ( 109.9 / 100.9 ) / ( 144.9 / 139.8 ) - 1
+VAR _Series = SUMMARIZECOLUMNS ( 'Trend Axis'[Short month], _Local, _Year, "N", [Household Nominal], "R", [Household Adjusted] )
+VAR _Quarter = SUMMARIZECOLUMNS ( 'Trend Axis'[Short month], _NI, _Year, "N", [Household Nominal], "R", [Household Adjusted] )
+VAR _Rows = SUMMARIZECOLUMNS ( 'Household Metric'[Position], _Local, _Year, "P", [Household Period], "V", [Household Value] )
+VAR _Prices = DATATABLE ( "Code", STRING, "Annual", DOUBLE, "Current", DOUBLE, "Prior", DOUBLE, "Bit", INTEGER,
+    { { "Detached", 232129.166667, 108.3, 99.7, 1 }, { "SemiDetached", 139443.083333, 110.7, 101.2, 2 },
+      { "Terraced", 100043.416667, 111.4, 101.7, 4 }, { "Flat", 75202.583333, 101.4, 97.9, 8 } } )
+VAR _Sets =
+    SELECTCOLUMNS ( GENERATESERIES ( 1, 15 ),
+        "Case", "Type mask " & [Value],
+        "Pass",
+        VAR _Mask = [Value]
+        VAR _Selected = FILTER ( _Prices, BITAND ( _Mask, [Bit] ) > 0 )
+        VAR _Codes = TREATAS ( SELECTCOLUMNS ( _Selected, "Key", [Code] ), DimPropertyType[Property type code] )
+        VAR _Mean = IF ( _Mask = 15, 128810.583333, AVERAGEX ( _Selected, [Annual] ) )
+        VAR _Growth = IF ( _Mask = 15, _Nominal, SUMX ( _Selected, [Current] ) / SUMX ( _Selected, [Prior] ) - 1 )
+        VAR _Adjusted = ( 1 + _Growth ) / ( 144.9 / 139.8 ) - 1
+        RETURN CALCULATE (
+            ABS ( [Household Price] - _Mean ) < 0.001 && ABS ( [Household Multiple] - _Mean / 32118.5 ) < 0.00001 &&
+            ABS ( [Household Real] - _Adjusted ) < 0.00001 && ABS ( [Household Nominal] - _Growth ) < 0.00001 &&
+            ABS ( [Household Adjusted] - _Adjusted ) < 0.00001 && [Monthly Rent GBP] = 567 &&
+            ABS ( [Indicative Gross Yield %] - 12 * 567 / 140517 ) < 0.00001,
+            _Local, _Year, _Codes, 'Trend Axis'[Short month] = _Oct )
+    )
+RETURN UNION (
+    _Sets,
+    ROW ( "Case", "Matched UK", "Pass", CALCULATE ( [Household Year] = 2025 && ABS ( [Household UK] - 267126 / 39157.2 ) < 0.000001 && CONTAINSSTRING ( [Household Reading], "6.82" ), _Local, _Year ) ),
+    ROW ( "Case", "UK type selection", "Pass", CALCULATE ( ABS ( [Household UK] - 315700.5 / 39157.2 ) < 0.000001, _Local, _Year, _Pair ) ),
+    ROW ( "Case", "Rate anchored to October", "Pass", CALCULATE ( [Household Month] = _Oct && [Household Rate] = 0.0375 && ABS ( [Household CPI] - ( 144.9 / 139.8 - 1 ) ) < 0.000001, _Local, _Year ) ),
+    ROW ( "Case", "24 points", "Pass", COUNTROWS ( _Series ) = 24 && MINX ( _Series, 'Trend Axis'[Short month] ) = EDATE ( _Oct, -23 ) && MAXX ( _Series, 'Trend Axis'[Short month] ) = _Oct && ABS ( MAXX ( FILTER ( _Series, 'Trend Axis'[Short month] = _Oct ), [R] ) - _Real ) < 0.000001 ),
+    ROW ( "Case", "Quarterly", "Pass", COUNTROWS ( _Quarter ) = 8 && CALCULATE ( ISBLANK ( [Household Multiple] ) && CONTAINSSTRING ( [Household Reading], "quarterly" ), _NI, _Year ) ),
+    ROW ( "Case", "NI district type gap", "Pass", CALCULATE ( ISBLANK ( [Household Real] ) && NOT ISBLANK ( [Household CPI] ) && CONTAINSSTRING ( [Household Reading], "District prices" ), _Pair, DimGeography[Area] = "Belfast", _Year ) ),
+    ROW ( "Case", "Suppressed pay", "Pass", CALCULATE ( ISBLANK ( [Household Pay] ) && [Household Multiple Card] = "Unavailable" && CONTAINSSTRING ( [Household Reading], "Local pay" ), DimGeography[Area] = "City of London", _Year ) ),
+    ROW ( "Case", "Incomplete year", "Pass", CALCULATE ( ISBLANK ( [Household Multiple] ), _Local, _Year, _Pair, FactPropertyPrices[Date] <> DATE ( 2025, 2, 1 ) ) ),
+    ROW ( "Case", "Prior year", "Pass", CALCULATE ( [Household Year] = 2024 && [Household Month] = DATE ( 2024, 12, 1 ) && [Household Multiple] = [Price to Earnings Proxy], _Local, DimDate[Year] = 2024 ) ),
+    ROW ( "Case", "Early coverage", "Pass", CALCULATE ( ISBLANK ( [Household Multiple] ) && ISBLANK ( [Household Real] ), _Local, DimDate[Year] = 2000 ) ),
+    ROW ( "Case", "Rows", "Pass", COUNTROWS ( _Rows ) = 6 && COUNTROWS ( FILTER ( _Rows, [P] = "2025" ) ) = 3 && COUNTROWS ( FILTER ( _Rows, [P] = "Oct 2026" ) ) = 3 && COUNTROWS ( FILTER ( _Rows, [V] IN { "£128,811", "£32,119", "6.90%", "£567", "4.84%", "+2.41%" } ) ) = 6 )
+)

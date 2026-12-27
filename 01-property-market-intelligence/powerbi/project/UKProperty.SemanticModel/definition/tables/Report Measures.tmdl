@@ -3016,6 +3016,252 @@ table 'Report Measures'
 
 		annotation CatalogueID = PT13
 
+	/// Latest completed earnings period by the local headline month, independent of type availability.
+	measure 'Household Year' =
+			CALCULATE ( [Pay Year], REMOVEFILTERS ( DimPropertyType ) )
+		formatString: 0
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 506e53df-7eb9-5bb8-9781-02b4b512d6f1
+
+		annotation CatalogueID = AE01
+
+	/// Mean of twelve complete monthly prices for the selected types in the earnings year.
+	measure 'Household Price' =
+			VAR _Year = [Household Year]
+			RETURN IF ( NOT ISBLANK ( _Year ),
+			    IF ( [Segment Context] = "All", [Mean Annual Price GBP],
+			        VAR _Prices = ADDCOLUMNS ( GENERATESERIES ( 1, 12 ), "@Price",
+			            VAR _Month = DATE ( _Year, [Value], 1 )
+			            RETURN CALCULATE ( [Price Observation GBP], REMOVEFILTERS ( DimDate ), DimDate[Date] = _Month ) )
+			        RETURN IF ( COUNTX ( _Prices, [@Price] ) = 12, AVERAGEX ( _Prices, [@Price] ) )
+			    )
+			)
+		formatString: £#,0
+		displayFolder: 16 Affordability and Economics
+		lineageTag: e746bd6c-99a9-5297-a63e-4d29c47a7896
+
+		annotation CatalogueID = AE02
+
+	/// Published annual pay for the area, independent of property type.
+	measure 'Household Pay' =
+			CALCULATE ( [Median Annual Pay GBP], REMOVEFILTERS ( DimPropertyType ) )
+		formatString: £#,0
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 4449ba21-9387-566e-a121-60ddee1cc8e8
+
+		annotation CatalogueID = AE03
+
+	/// Price to median earnings proxy. Subsets retain the selected price series.
+	measure 'Household Multiple' =
+			IF ( [Household Pay] > 0, DIVIDE ( [Household Price], [Household Pay] ) )
+		formatString: 0.00"×"
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 775205e3-b590-5d7f-b50b-aca54dc5f861
+
+		annotation CatalogueID = AE04
+
+	/// UK benchmark using identical property types and earnings year.
+	measure 'Household UK' =
+			VAR _Year = [Household Year]
+			RETURN IF ( NOT ISBLANK ( _Year ),
+			    CALCULATE ( [Household Multiple], REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = "K02000001",
+			        REMOVEFILTERS ( DimDate ), DimDate[Date] = DATE ( _Year, 12, 1 ) ) )
+		formatString: 0.00"×"
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 26c9a013-7aec-53de-a5df-c94b31f5fba7
+
+		annotation CatalogueID = AE05
+
+	/// Use the latest local headline month in the chosen year, including quarter-end reporting.
+	measure 'Household Month' =
+			[Type Month]
+		formatString: MMM yyyy
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 667cbc3a-68d1-506c-8bf1-b645eb1a8fad
+
+		annotation CatalogueID = AE06
+
+	/// Match Annual CPI Inflation % to the local headline date without using a later release.
+	measure 'Household CPI' =
+			VAR _At = [Household Month]
+			RETURN IF ( NOT ISBLANK ( _At ), CALCULATE ( [Annual CPI Inflation %], REMOVEFILTERS ( DimPropertyType ), REMOVEFILTERS ( DimDate ), DimDate[Date] = _At ) )
+		formatString: 0.00%
+		displayFolder: 16 Affordability and Economics
+		lineageTag: ed2aff95-765c-5488-9292-086947408b22
+
+		annotation CatalogueID = AE07
+
+	/// Match Real Annual Growth % to the local headline date without using a later release.
+	measure 'Household Real' =
+			VAR _At = [Household Month]
+			RETURN IF ( NOT ISBLANK ( _At ), CALCULATE ( [Real Annual Growth %], REMOVEFILTERS ( DimDate ), DimDate[Date] = _At ) )
+		formatString: 0.00%
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 8b047655-119b-543b-8621-3617bbf784e1
+
+		annotation CatalogueID = AE08
+
+	/// Match Bank Rate % to the local headline date without using a later release.
+	measure 'Household Rate' =
+			VAR _At = [Household Month]
+			RETURN IF ( NOT ISBLANK ( _At ), CALCULATE ( [Bank Rate %], REMOVEFILTERS ( DimPropertyType ), REMOVEFILTERS ( DimDate ), DimDate[Date] = _At ) )
+		formatString: 0.00%
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 09232177-2ab2-5ce6-923b-7d6a0e3edbf4
+
+		annotation CatalogueID = AE09
+
+	/// Annual change for one observation in the trailing 24 calendar months.
+	measure 'Household Nominal' =
+			VAR _At = SELECTEDVALUE ( 'Trend Axis'[Month] )
+			VAR _Last = [Household Month]
+			RETURN IF ( NOT ISBLANK ( _Last ) && NOT ISBLANK ( _At ) && _At <= _Last && _At >= EDATE ( _Last, -23 ),
+			    CALCULATE ( [Month Rate], REMOVEFILTERS ( DimDate ), DimDate[Date] = _At ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 630922c8-443a-558e-be1c-dac7719631af
+
+		annotation CatalogueID = AE10
+
+	/// Annual change for one observation in the trailing 24 calendar months.
+	measure 'Household Adjusted' =
+			VAR _At = SELECTEDVALUE ( 'Trend Axis'[Month] )
+			VAR _Last = [Household Month]
+			RETURN IF ( NOT ISBLANK ( _Last ) && NOT ISBLANK ( _At ) && _At <= _Last && _At >= EDATE ( _Last, -23 ),
+			    CALCULATE ( [Real Annual Growth %], REMOVEFILTERS ( DimDate ), DimDate[Date] = _At ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 0f319d51-6b02-52bb-bf31-02d7610d10bd
+
+		annotation CatalogueID = AE11
+
+	/// Show Multiple with explicit coverage when missing.
+	measure 'Household Multiple Card' =
+			VAR _Value = [Household Multiple]
+			RETURN IF ( ISBLANK ( _Value ), "Unavailable", FORMAT ( _Value, "0.00" ) & "×" )
+		displayFolder: 16 Affordability and Economics
+		lineageTag: a7d4cfef-5768-5200-ba32-16415d999f0d
+
+		annotation CatalogueID = AE12
+
+	/// Show CPI with explicit coverage when missing.
+	measure 'Household CPI Card' =
+			VAR _Value = [Household CPI]
+			RETURN IF ( ISBLANK ( _Value ), "Unavailable", FORMAT ( _Value, "0.00%" ) )
+		displayFolder: 16 Affordability and Economics
+		lineageTag: ac2c922c-0a46-5b2f-bbfa-ea84971128d7
+
+		annotation CatalogueID = AE13
+
+	/// Show Real with explicit coverage when missing.
+	measure 'Household Real Card' =
+			VAR _Value = [Household Real]
+			RETURN IF ( ISBLANK ( _Value ), "Unavailable", FORMAT ( _Value, "+0.00%;-0.00%;0.00%" ) )
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 5ab6ba33-a0f2-5772-b8c6-172248f2d1f7
+
+		annotation CatalogueID = AE14
+
+	/// Show Rate with explicit coverage when missing.
+	measure 'Household Rate Card' =
+			VAR _Value = [Household Rate]
+			RETURN IF ( ISBLANK ( _Value ), "Unavailable", FORMAT ( _Value, "0.00%" ) )
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 7d2e85ec-c292-5db0-afda-f81ca30eca92
+
+		annotation CatalogueID = AE15
+
+	/// Label the local earnings reference year and same-year UK proxy.
+	measure 'Household Benchmark' =
+			VAR _UK = [Household UK]
+			RETURN IF ( ISBLANK ( [Household Year] ), "No matched pay year", FORMAT ( [Household Year], "0" ) &
+			    IF ( NOT ISBLANK ( _UK ) && [Area Context] <> "K02000001", "   /   UK " & FORMAT ( _UK, "0.00" ) & "×", "   /   Proxy" ) )
+		displayFolder: 16 Affordability and Economics
+		lineageTag: f003c3b3-0f8b-573a-9c55-387534b45e52
+
+		annotation CatalogueID = AE16
+
+	/// Date for the CPI indicator.
+	measure 'Household CPI Date' =
+			IF ( ISBLANK ( [Household Month] ), "No price month", "UK   /   " & FORMAT ( [Household Month], "mmm yyyy" ) )
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 002415f2-0e0c-5626-b186-b796586dabf2
+
+		annotation CatalogueID = AE17
+
+	/// Date for the Real indicator.
+	measure 'Household Real Date' =
+			IF ( ISBLANK ( [Household Month] ), "No price month", "Annual   /   " & FORMAT ( [Household Month], "mmm yyyy" ) )
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 1d6401fa-f734-5e30-a71a-24e8cd173f51
+
+		annotation CatalogueID = AE18
+
+	/// Date for the Rate indicator.
+	measure 'Household Rate Date' =
+			IF ( ISBLANK ( [Household Month] ), "No price month", "Month end   /   " & FORMAT ( [Household Month], "mmm yyyy" ) )
+		displayFolder: 16 Affordability and Economics
+		lineageTag: bd95470c-172f-535b-92d5-ee9935c1a93f
+
+		annotation CatalogueID = AE19
+
+	/// State the selected price basis and actual reporting frequency.
+	measure 'Household Chart Label' =
+			VAR _End = [Household Month]
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( _End ), "No prices for this area and year",
+			    ISBLANK ( [Annual Growth %] ), "No annual comparison for this selection",
+			    [Type Label] & IF ( [Observation Frequency] = "Quarterly", "   /   Quarterly", "   /   Monthly" ) & "   /   To " & FORMAT ( _End, "mmm yyyy" )
+			)
+		displayFolder: 16 Affordability and Economics
+		lineageTag: c908d741-211a-587b-9520-04a083004b4b
+
+		annotation CatalogueID = AE20
+
+	/// Show the reference year for the first three rows and matched rent month for the rest.
+	measure 'Household Period' =
+			VAR _Order = SELECTEDVALUE ( 'Household Metric'[Position] )
+			VAR _Text = IF ( _Order <= 3, FORMAT ( [Household Year], "0" ), FORMAT ( [Matched Rent Period], "mmm yyyy" ) )
+			RETURN IF ( _Text = "", "—", _Text )
+		displayFolder: 16 Affordability and Economics
+		lineageTag: 9ec4b89a-6c7d-5b1c-adc9-9c865fc79daa
+
+		annotation CatalogueID = AE21
+
+	/// Render each row with its own units and retain missing rows as dashes.
+	measure 'Household Value' =
+			VAR _Order = SELECTEDVALUE ( 'Household Metric'[Position] )
+			VAR _Value = SWITCH ( _Order,
+			    1, [Household Price], 2, [Household Pay], 3, CALCULATE ( [Pay Reliability %], REMOVEFILTERS ( DimPropertyType ) ),
+			    4, [Monthly Rent GBP], 5, [Indicative Gross Yield %], 6, [Annual Rent Growth %] )
+			RETURN IF ( ISBLANK ( _Value ), "—", FORMAT ( _Value, SWITCH ( _Order, 1, "£#,0", 2, "£#,0", 4, "£#,0", 6, "+0.00%;-0.00%;0.00%", "0.00%" ) ) )
+		displayFolder: 16 Affordability and Economics
+		lineageTag: b85c42f7-7053-527c-b2fa-4a11585196fc
+
+		annotation CatalogueID = AE22
+
+	/// Describe the earnings comparison and why an observation might be unavailable.
+	measure 'Household Reading' =
+			VAR _Local = [Household Multiple]
+			VAR _UK = [Household UK]
+			VAR _Year = FORMAT ( [Household Year], "0" )
+			VAR _Gap = _Local - _UK
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( [Household Month] ), "No house prices for this area and year. Try a later year or a different area.",
+			    LEFT ( [Area Context], 3 ) = "N09" && [Segment Context] = "Type", "District prices by type are unavailable. Choose Northern Ireland for quarterly figures or clear the type filter.",
+			    [Observation Frequency] = "Quarterly", "Northern Ireland reports quarterly. The price-to-pay proxy requires twelve monthly prices, so it is unavailable.",
+			    ISBLANK ( [Household Year] ), "No completed earnings year is available for this period. Choose a later year.",
+			    ISBLANK ( [Household Pay] ), "Local pay is unavailable for " & _Year & ". Choose another year to compare prices with earnings.",
+			    ISBLANK ( _Local ), "The proxy needs all twelve monthly prices in " & _Year & ". Try another property type or area.",
+			    ISBLANK ( _UK ) || [Area Context] = "K02000001", "In " & _Year & ", the mean price was " & FORMAT ( _Local, "0.00" ) & " times median annual pay. This proxy does not assess loan eligibility.",
+			    ABS ( _Gap ) < 0.005, "In " & _Year & ", the local price-to-pay multiple was in line with the UK. This proxy does not assess loan eligibility.",
+			    "In " & _Year & ", the mean price was " & FORMAT ( _Local, "0.00" ) & " times local pay versus " & FORMAT ( _UK, "0.00" ) & " across the UK. This proxy does not assess loan eligibility."
+			)
+		displayFolder: 16 Affordability and Economics
+		lineageTag: d59b2beb-ef1b-5f82-ab7a-ea771955fa36
+
+		annotation CatalogueID = AE23
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

@@ -55,7 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Market data",
+                    "value": "House prices and earnings",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -67,7 +67,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "UK House Price Index · Compare official price indices for the same geography, segment and month.",
+                    "value": "Choose one area, ending year and one or more property types. A subset uses equal weights. All restores the published index.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -79,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Northern Ireland uses quarter-end observations. Volume and price releases can cover different months.",
+                    "value": "The proxy divides the mean of twelve monthly prices by median annual pay. Both markets use the same pay year.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -103,7 +103,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Affordability and economics",
+                    "value": "Coverage and precision",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -115,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "ONS · Annual earnings, consumer prices, private rents and district boundaries. Bank of England · Bank Rate.",
+                    "value": "Missing pay or fewer than twelve prices means no multiple. Northern Ireland prices are quarterly.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -127,7 +127,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The price-to-earnings proxy compares twelve monthly prices with median pay for the same calendar year.",
+                    "value": "CV is the coefficient of variation of the pay estimate. A higher percentage means a less precise estimate.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -151,7 +151,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Investment screening",
+                    "value": "Inflation and interest rates",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -163,7 +163,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Five factors compare eligible GB markets. Low sales volume is a warning unless explicitly excluded.",
+                    "value": "Real growth divides one plus annual price growth by one plus annual UK CPI inflation, then subtracts one.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -175,7 +175,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Budget and location narrow the shortlist after ranking. Scores are relative and do not forecast returns.",
+                    "value": "The chart covers up to 24 months. Bank Rate is the policy rate at the end of the price month.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -199,7 +199,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Simulator",
+                    "value": "Rent and sources",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -211,7 +211,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Illustrative fixed-rate scenarios assume constant rent and expenses. Taxes, fees and overpayments are excluded.",
+                    "value": "Gross yield is twelve times monthly rent divided by the same-month price for all homes. Sources are UK HPI, ONS and Bank of England.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -276,7 +276,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Methods and sources. House prices, publication periods, affordability, screening rules and simulator assumptions. Use Back to report to return.'"
+                  "Value": "'Affordability proxy, pay reliability, inflation, Bank Rate, rent coverage and sources.'"
                 }
               }
             },

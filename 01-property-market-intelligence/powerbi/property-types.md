@@ -1,6 +1,6 @@
 # Property Type Analysis
 
-**Phase 9.4 ready for review**
+**Phase 9.4 approved**
 
 Open [UKProperty.pbip](project/UKProperty.pbip) in Power BI Desktop, refresh if prompted and select Property Type Analysis. In edit mode Ctrl-click the Property types button in the left menu.
 

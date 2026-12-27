@@ -10,6 +10,12 @@ table 'Trend Axis'
 		summarizeBy: none
 		sourceColumn: [Month]
 
+	/// Short date labels on the two-year affordability chart.
+	column 'Short month' = 'Trend Axis'[Month]
+		formatString: MMM yy
+		lineageTag: 7a364884-149c-4630-91aa-b7956e082d58
+		summarizeBy: none
+
 	partition 'Trend Axis' = calculated
 		mode: import
 		source =

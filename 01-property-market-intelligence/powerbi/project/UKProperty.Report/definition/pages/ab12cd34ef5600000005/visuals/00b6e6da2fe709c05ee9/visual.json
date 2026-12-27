@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "00b6e6da2fe709c05ee9",
   "position": {
-    "x": 90,
-    "y": 83,
-    "width": 1025,
-    "height": 40,
-    "z": 1037,
-    "tabOrder": 269
+    "x": 818,
+    "y": 563,
+    "width": 436,
+    "height": 38,
+    "z": 6164,
+    "tabOrder": 164
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "How do house prices compare with local pay and inflation?",
+                    "value": "Rent and yield cover all homes. A dash means unavailable.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#505958"
+                      "fontSize": "10pt",
+                      "color": "#123F39"
                     }
                   }
                 ]
@@ -84,7 +84,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'How do house prices compare with local pay and inflation?'"
+                  "Value": "'Rent and yield cover all homes. A dash means unavailable.'"
                 }
               }
             },

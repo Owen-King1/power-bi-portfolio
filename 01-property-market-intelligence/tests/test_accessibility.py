@@ -89,7 +89,9 @@ def check_content(item, page):
     if kind == "tableEx":
         columns = visual["query"]["queryState"]["Values"]["projections"]
         refs = {v["queryRef"] for v in columns}
-        if page == ORDER[3]:
+        if page == ORDER[4]:
+            assert refs == {"Household Metric.Metric", "Report Measures.Household Period", "Report Measures.Household Value"}
+        elif page == ORDER[3]:
             assert refs == {"DimPropertyType.Property type", "Report Measures.Type Gap", "Report Measures.Type Growth"}
         elif page == ORDER[2]:
             assert {"DimGeography.Area", "Report Measures.District Growth", "Report Measures.District Gap"} <= refs

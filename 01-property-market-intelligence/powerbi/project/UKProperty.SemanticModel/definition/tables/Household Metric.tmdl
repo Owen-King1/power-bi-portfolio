@@ -1,0 +1,26 @@
+/// Display rows for the household comparison. No relationship to the price or rent facts.
+table 'Household Metric'
+	lineageTag: 619b4ec7-805d-4737-945a-46bf72b4b47b
+
+	/// Display label for the selected affordability measure.
+	column 'Metric'
+		dataType: string
+		lineageTag: aa3701f7-2c6a-4e7b-9333-0765e9511483
+		summarizeBy: none
+		sourceColumn: [Metric]
+		sortByColumn: 'Position'
+
+	/// Fixed presentation order for pay and rental indicators.
+	column 'Position'
+		dataType: int64
+		lineageTag: 395ce51f-f5bd-4410-9850-a584ba1b7180
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Position]
+
+	partition 'Household Metric' = calculated
+		mode: import
+		source =
+			DATATABLE ( "Metric", STRING, "Position", INTEGER,
+			    { { "Mean property price", 1 }, { "Median annual pay", 2 }, { "Pay estimate CV", 3 },
+			      { "Monthly rent", 4 }, { "Indicative gross yield", 5 }, { "Annual rent growth", 6 } } )
