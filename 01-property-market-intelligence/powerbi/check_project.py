@@ -92,7 +92,16 @@ def check_metadata(definition):
                 f"Missing field descriptions in {path.name}")
         for block in blocks[1:]:
             props = dict(s.strip().split(": ", 1) for s in block.splitlines() if ": " in s)
-            key = props["sourceColumn"]
+            # DAX calculated columns infer their type and have an expression instead of a source column.
+            header = block.splitlines()[0]
+            if " = " in header:
+                name, expression = header.split(" = ", 1)
+                require(expression.strip() and "sourceColumn" not in props,
+                        f"Invalid calculated column in {path.name}")
+                key = name.strip()
+            else:
+                key = props["sourceColumn"]
+                require("dataType" in props, f"Missing type for {path.stem}.{key}")
             label = f"{path.stem}.{key}"
             total += 1
             hidden += "isHidden" in block
@@ -105,7 +114,7 @@ def check_metadata(definition):
                         and "isHidden" not in block, label)
             if key == "PeriodEnd":
                 require(path.stem == "FactEarnings", f"Redundant period end in {label}")
-            if props["dataType"] == "decimal":
+            if props.get("dataType") == "decimal":
                 require("£" in props.get("formatString", ""), label)
             if key in {"MonthlyGrowth", "AnnualGrowth", "CoefficientOfVariation", "BankRate"}:
                 require(props.get("formatString") == "0.00%", label)

@@ -2875,6 +2875,147 @@ table 'Report Measures'
 
 		annotation CatalogueID = GI10
 
+	/// Illustrative default when the page budget filter is cleared. Other pages retain their own budget rules.
+	measure 'Type Budget' =
+			IF ( NOT ISCROSSFILTERED ( 'Purchase Budget' ), 180000, [Purchase Budget GBP] )
+		formatString: £#,0
+		displayFolder: 15 Property Type Analysis
+		lineageTag: 793c960f-0d82-5906-b991-0dbf6f466513
+
+		annotation CatalogueID = PT01
+
+	/// Latest headline observation in the selected year. All type rows use this same month.
+	measure 'Type Month' =
+			VAR _Code = [Area Context]
+			RETURN IF ( NOT ISBLANK ( _Code ),
+			    CALCULATE ( MAX ( FactHousePrices[Date] ), KEEPFILTERS ( DimGeography[Area code] = _Code ), DimDate[In reporting window] = TRUE () ) )
+		formatString: mmm yyyy
+		displayFolder: 15 Property Type Analysis
+		lineageTag: d24d6ba5-75cc-5e95-bf52-243888b17a77
+
+		annotation CatalogueID = PT02
+
+	/// One property type at the area reporting month, with no headline substitution.
+	measure 'Type Price' =
+			VAR _At = [Type Month]
+			RETURN IF ( HASONEVALUE ( DimPropertyType[Property type] ) && NOT ISBLANK ( _At ),
+			    CALCULATE ( [Month Price], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		formatString: £#,0
+		displayFolder: 15 Property Type Analysis
+		lineageTag: 4ebc3fde-2df9-542b-990d-451f4bedafd5
+
+		annotation CatalogueID = PT03
+
+	/// One property type at the area reporting month, with no headline substitution.
+	measure 'Type Growth' =
+			VAR _At = [Type Month]
+			RETURN IF ( HASONEVALUE ( DimPropertyType[Property type] ) && NOT ISBLANK ( _At ),
+			    CALCULATE ( [Month Rate], REMOVEFILTERS ( DimDate ), DimDate[Month start] = _At ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 15 Property Type Analysis
+		lineageTag: 80acc28e-439d-5258-bcba-c7e9e19a778b
+
+		annotation CatalogueID = PT04
+
+	/// Remaining budget after subtracting the published average.
+	measure 'Type Gap' =
+			VAR _Price = [Type Price]
+			RETURN IF ( _Price > 0 && [Type Budget] > 0, [Type Budget] - _Price )
+		formatString: +£#,0;-£#,0;£0
+		displayFolder: 15 Property Type Analysis
+		lineageTag: a1ccf7ba-d8fc-5c33-a2c3-994a8cd1e3a1
+
+		annotation CatalogueID = PT05
+
+	/// Copper for a shortfall and pine for a nonnegative gap.
+	measure 'Type Ink' =
+			IF ( [Type Gap] < 0, "#A34E24", "#006E69" )
+		displayFolder: 15 Property Type Analysis
+		lineageTag: f78bf062-915a-548a-82ad-47c54be48847
+
+		annotation CatalogueID = PT06
+
+	/// Number of selected types with price coverage.
+	measure 'Type Count' =
+			COALESCE ( COUNTX ( VALUES ( DimPropertyType[Property type] ), [Type Price] ), 0 )
+		formatString: 0
+		displayFolder: 15 Property Type Analysis
+		lineageTag: 8a70866e-a224-5076-a1da-4b884085bc44
+
+		annotation CatalogueID = PT07
+
+	/// Count within budget out of the types with published prices.
+	measure 'Type Fit Count' =
+			VAR _N = [Type Count]
+			VAR _Fits = COUNTROWS ( FILTER ( VALUES ( DimPropertyType[Property type] ), NOT ISBLANK ( [Type Gap] ) && [Type Gap] >= 0 ) )
+			RETURN IF ( _N = 0, "Unavailable", FORMAT ( COALESCE ( _Fits, 0 ), "0" ) & " of " & FORMAT ( _N, "0" ) )
+		displayFolder: 15 Property Type Analysis
+		lineageTag: 90c6975b-8af1-54ee-a8bc-d69e044a7ca9
+
+		annotation CatalogueID = PT08
+
+	/// Most expensive average within budget, breaking price ties alphabetically.
+	measure 'Type Fit' =
+			VAR _Types = ADDCOLUMNS ( VALUES ( DimPropertyType[Property type] ), "@gap", [Type Gap] )
+			VAR _Fit = TOPN ( 1, FILTER ( _Types, NOT ISBLANK ( [@gap] ) && [@gap] >= 0 ), [@gap], ASC, DimPropertyType[Property type], ASC )
+			RETURN IF ( [Type Count] = 0, "Unavailable", COALESCE ( MAXX ( _Fit, DimPropertyType[Property type] ), "None" ) )
+		displayFolder: 15 Property Type Analysis
+		lineageTag: 93f10ff9-a786-5dd1-a268-4d933598b569
+
+		annotation CatalogueID = PT09
+
+	/// Smallest nonnegative difference or shortfall to cheapest available type.
+	measure 'Type Margin' =
+			VAR _Types = ADDCOLUMNS ( VALUES ( DimPropertyType[Property type] ), "@gap", [Type Gap] )
+			RETURN COALESCE ( MINX ( FILTER ( _Types, [@gap] >= 0 ), [@gap] ), MAXX ( _Types, [@gap] ) )
+		formatString: £#,0
+		displayFolder: 15 Property Type Analysis
+		lineageTag: 5cc1a8f2-6095-5fe8-8b09-45b214febb91
+
+		annotation CatalogueID = PT10
+
+	/// Explain the closest fit or shortfall.
+	measure 'Type Fit Caption' =
+			VAR _Gap = [Type Margin]
+			RETURN SWITCH ( TRUE (), ISBLANK ( _Gap ), "No published prices", _Gap = 0, "Exactly on budget",
+			    _Gap < 0, FORMAT ( -_Gap, "£#,0" ) & " more needed", FORMAT ( _Gap, "£#,0" ) & " remaining" )
+		displayFolder: 15 Property Type Analysis
+		lineageTag: 6dd15a32-3795-5c8d-ad48-bd23fd63e9ac
+
+		annotation CatalogueID = PT11
+
+	/// Area and shared reporting month for this comparison.
+	measure 'Type Date Label' =
+			VAR _At = [Type Month]
+			RETURN SELECTEDVALUE ( DimGeography[Area], "United Kingdom" ) & "   /   " & IF ( ISBLANK ( _At ), "No observation", FORMAT ( _At, "mmm yyyy" ) )
+		displayFolder: 15 Property Type Analysis
+		lineageTag: 77f3e533-6cd7-5db7-875b-df70e1c5b27a
+
+		annotation CatalogueID = PT12
+
+	/// Summarise the selected averages and flag missing observations.
+	measure 'Type Reading' =
+			VAR _Types = ADDCOLUMNS ( VALUES ( DimPropertyType[Property type] ), "@price", [Type Price] )
+			VAR _Available = FILTER ( _Types, [@price] > 0 )
+			VAR _Low = MINX ( _Available, [@price] )
+			VAR _High = MAXX ( _Available, [@price] )
+			VAR _Next = TOPN ( 1, FILTER ( _Available, [@price] > [Type Budget] ), [@price], ASC, DimPropertyType[Property type], ASC )
+			VAR _Cheapest = MAXX ( TOPN ( 1, _Available, [@price], ASC, DimPropertyType[Property type], ASC ), DimPropertyType[Property type] )
+			VAR _Gap = [Type Margin]
+			RETURN SWITCH ( TRUE (),
+			    LEFT ( [Area Context], 3 ) = "N09" && ISBLANK ( _Low ), "No district breakdown by property type. Choose Northern Ireland in Area for quarterly national figures.",
+			    ISBLANK ( _Low ), "No property type prices for this area and year. Try another year or area.",
+			    COUNTROWS ( _Available ) < COUNTROWS ( _Types ), "Some prices are unavailable. The comparison includes only selected types with published prices.",
+			    _Gap < 0, _Cheapest & " averaged " & FORMAT ( _Low, "£#,0" ) & ". The lowest selected average was " & FORMAT ( -_Gap, "£#,0" ) & " over budget.",
+			    _High > [Type Budget], [Type Fit] & " was the closest fit. " & MAXX ( _Next, DimPropertyType[Property type] ) & " averaged " & FORMAT ( MINX ( _Next, [@price] ) - [Type Budget], "£#,0" ) & " over budget.",
+			    COUNTROWS ( _Available ) = 1, _Cheapest & " averaged " & FORMAT ( _Low, "£#,0" ) & ", leaving " & FORMAT ( _Gap, "£#,0" ) & " of the budget.",
+			    "All selected averages fit the budget. The difference between the highest and lowest was " & FORMAT ( _High - _Low, "£#,0" ) & "."
+			)
+		displayFolder: 15 Property Type Analysis
+		lineageTag: e4e7ae6b-cc17-5c05-9ed5-1bd56ac2d80d
+
+		annotation CatalogueID = PT13
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

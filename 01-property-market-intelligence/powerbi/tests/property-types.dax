@@ -1,0 +1,39 @@
+-- Run in DAX query view. Expected values are Hartlepool UK HPI December 2024.
+EVALUATE
+VAR _Area = TREATAS ( { "Hartlepool" }, DimGeography[Area] )
+VAR _Year = TREATAS ( { 2024 }, DimDate[Year] )
+VAR _Budget = TREATAS ( { 180000 }, 'Purchase Budget'[Amount GBP] )
+VAR _Prices = DATATABLE ( "Code", STRING, "Pounds", INTEGER, "Name", STRING, "Bit", INTEGER,
+    { { "Detached", 235640, "Detached", 1 }, { "SemiDetached", 141309, "Semi-detached", 2 },
+      { "Terraced", 101420, "Terraced", 4 }, { "Flat", 77051, "Flats and maisonettes", 8 } } )
+VAR _Sets =
+    SELECTCOLUMNS ( GENERATESERIES ( 1, 15 ),
+        "Case", "Hartlepool type mask " & [Value],
+        "Pass",
+        VAR _Mask = [Value]
+        VAR _Selected = FILTER ( _Prices, BITAND ( _Mask, [Bit] ) > 0 )
+        VAR _Codes = TREATAS ( SELECTCOLUMNS ( _Selected, "Key", [Code] ), DimPropertyType[Property type code] )
+        VAR _Fits = FILTER ( _Selected, [Pounds] <= 180000 )
+        VAR _Best = MAXX ( _Fits, [Pounds] )
+        VAR _Name = COALESCE ( MAXX ( FILTER ( _Fits, [Pounds] = _Best ), [Name] ), "None" )
+        VAR _Count = FORMAT ( COALESCE ( COUNTROWS ( _Fits ), 0 ), "0" ) & " of " & COUNTROWS ( _Selected )
+        RETURN CALCULATE (
+            [Type Fit Count] = _Count && [Type Fit] = _Name &&
+            [Type Margin] = 180000 - COALESCE ( _Best, MINX ( _Selected, [Pounds] ) ) &&
+            SUMX ( VALUES ( DimPropertyType[Property type] ), [Type Price] ) = SUMX ( _Selected, [Pounds] ) &&
+            NOT ISBLANK ( [Type Reading] ), _Area, _Year, _Budget, _Codes )
+    )
+RETURN UNION (
+    _Sets,
+    ROW ( "Case", "Next type over budget", "Pass", CALCULATE ( CONTAINSSTRING ( [Type Reading], "Semi-detached averaged £21,309 over budget" ), _Area, _Year, 'Purchase Budget'[Amount GBP] = 120000 ) ),
+    ROW ( "Case", "Budget search", "Pass", CALCULATE ( [Type Budget] = 120000 && [Type Fit] = "Terraced" && [Type Fit Count] = "2 of 4" && [Type Margin] = 18580, _Area, _Year, 'Purchase Budget'[Budget label] = "£120,000" ) ),
+    ROW ( "Case", "All fit", "Pass", CALCULATE ( [Type Fit Count] = "4 of 4" && [Type Fit] = "Detached" && CONTAINSSTRING ( [Type Reading], "£158,589" ), _Area, _Year, 'Purchase Budget'[Amount GBP] = 300000 ) ),
+    ROW ( "Case", "None fit", "Pass", CALCULATE ( [Type Fit Count] = "0 of 4" && [Type Fit] = "None" && [Type Margin] = -27051 && CONTAINSSTRING ( [Type Reading], "£27,051" ), _Area, _Year, 'Purchase Budget'[Amount GBP] = 50000 ) ),
+    ROW ( "Case", "Gap and growth", "Pass", CALCULATE ( [Type Gap] = -55640 && [Type Ink] = "#A34E24" && ABS ( [Type Growth] - ( 101.6 / 97.7 - 1 ) ) < 0.000001, _Area, _Year, _Budget, DimPropertyType[Property type code] = "Detached" ) ),
+    ROW ( "Case", "First year", "Pass", CALCULATE ( [Type Price] = 78447 && ISBLANK ( [Type Growth] ) && [Type Ink] = "#006E69", _Area, DimDate[Year] = 2000, DimPropertyType[Property type code] = "Detached" ) ),
+    ROW ( "Case", "NI national", "Pass", CALCULATE ( [Type Fit Count] = "2 of 4" && [Type Margin] = 44555 && [Type Month] = DATE ( 2024, 12, 1 ), DimGeography[Area] = "Northern Ireland", _Year, _Budget ) ),
+    ROW ( "Case", "NI district", "Pass", CALCULATE ( [Type Count] = 0 && ISBLANK ( [Type Margin] ) && CONTAINSSTRING ( [Type Reading], "Northern Ireland" ), DimGeography[Area] = "Belfast", _Year, _Budget ) ),
+    ROW ( "Case", "Missing categories", "Pass", CALCULATE ( [Type Fit Count] = "0 of 2" && CONTAINSSTRING ( [Type Reading], "unavailable" ), DimGeography[Area] = "City of London", _Year, _Budget ) ),
+    ROW ( "Case", "Default confined to page", "Pass", [Type Budget] = 180000 && ISBLANK ( [Purchase Budget GBP] ) ),
+    ROW ( "Case", "No aggregation across types", "Pass", CALCULATE ( ISBLANK ( [Type Price] ) && ISBLANK ( [Type Growth] ) && ISBLANK ( [Type Gap] ), _Area, _Year ) )
+)

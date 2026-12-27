@@ -3,11 +3,11 @@
   "name": "ed374b4a89fe6163f3a8",
   "position": {
     "x": 210,
-    "y": 83,
-    "width": 905,
-    "height": 40,
-    "z": 1013,
-    "tabOrder": 270
+    "y": 566,
+    "width": 602,
+    "height": 35,
+    "z": 6185,
+    "tabOrder": 185
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which property types fit the selected budget?",
+                    "value": "Pine   /   Within budget     ·     Copper   /   Over budget     ·     Dashed line   /   Budget",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#505958"
+                      "fontSize": "10pt",
+                      "color": "#123F39"
                     }
                   }
                 ]
@@ -84,7 +84,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Which property types fit the selected budget?'"
+                  "Value": "'Pine   /   Within budget     ·     Copper   /   Over budget     ·     Dashed line   /   Budget'"
                 }
               }
             },

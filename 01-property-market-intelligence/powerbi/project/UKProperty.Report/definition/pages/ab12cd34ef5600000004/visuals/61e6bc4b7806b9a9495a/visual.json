@@ -228,7 +228,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reset filters'"
+                  "Value": "'Clear types'"
                 }
               }
             },
@@ -315,7 +315,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reset filters. Clear all slicers on this page.'"
+                  "Value": "'Clear property type selections. Keep the area, year and budget.'"
                 }
               }
             },
@@ -349,7 +349,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reset filters. Clear all slicers on this page.'"
+                  "Value": "'Clear property type selections. Keep the area, year and budget.'"
                 }
               }
             }

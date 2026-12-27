@@ -10,6 +10,12 @@ table 'Purchase Budget'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable pound amount, ordered numerically for the property comparison slicer.
+	column 'Budget label' = FORMAT ( 'Purchase Budget'[Amount GBP], "£#,0" )
+		lineageTag: 929cbaaa-934e-54c5-8d65-7ddc6fa973cd
+		summarizeBy: none
+		sortByColumn: 'Amount GBP'
+
 	partition 'Purchase Budget' = calculated
 		mode: import
 		source = GENERATESERIES ( 1000, 5000000, 1000 )
