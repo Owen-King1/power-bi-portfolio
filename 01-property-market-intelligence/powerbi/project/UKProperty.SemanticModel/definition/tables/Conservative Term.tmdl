@@ -10,6 +10,12 @@ table 'Conservative Term'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Conservative Term'[Years], "0" )
+		lineageTag: 9f0891ce-cc3e-5cc3-910c-a96d62d3e291
+		summarizeBy: none
+		sortByColumn: 'Years'
+
 	partition 'Conservative Term' = calculated
 		mode: import
 		source =

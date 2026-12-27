@@ -10,6 +10,12 @@ table 'Optimistic Growth'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Optimistic Growth'[Basis points] / 10000, "0.00%" )
+		lineageTag: 11e3494b-a4f9-5699-8b31-2b25b5d7cefa
+		summarizeBy: none
+		sortByColumn: 'Basis points'
+
 	partition 'Optimistic Growth' = calculated
 		mode: import
 		source =

@@ -55,7 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Market data",
+                    "value": "Set the assumptions",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -67,7 +67,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "UK House Price Index · Compare official price indices for the same geography, segment and month.",
+                    "value": "Each column is independent. Changing one case leaves the other two unchanged. Reset inputs restores all three.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -79,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Northern Ireland uses quarter-end observations. Volume and price releases can cover different months.",
+                    "value": "Enter monthly rent and operating costs before financing. Growth is the annual change in property value.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -103,7 +103,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Affordability and economics",
+                    "value": "Mortgage payments",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -115,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "ONS · Annual earnings, consumer prices, private rents and district boundaries. Bank of England · Bank Rate.",
+                    "value": "The deposit reduces the initial loan. A 100% deposit means a cash purchase. A zero rate spreads principal evenly.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -127,7 +127,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The price-to-earnings proxy compares twelve monthly prices with median pay for the same calendar year.",
+                    "value": "Each fixed monthly payment covers interest and principal. Payments stop at the end of the mortgage term.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -151,7 +151,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Investment screening",
+                    "value": "Cash flow and equity",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -163,7 +163,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Five factors compare eligible GB markets. Low sales volume is a warning unless explicitly excluded.",
+                    "value": "Monthly net is rent less costs and any payment due next month. Total cash flow adds the months already held.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -175,7 +175,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Budget and location narrow the shortlist after ranking. Scores are relative and do not forecast returns.",
+                    "value": "Equity is projected value less debt. It includes your deposit. Neither equity nor cash flow alone measures profit.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -199,7 +199,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Simulator",
+                    "value": "Scope",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -211,7 +211,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Illustrative fixed-rate scenarios assume constant rent and expenses. Taxes, fees and overpayments are excluded.",
+                    "value": "Illustrative inputs only. Rent and costs stay flat. Taxes, fees, overpayments and sale costs are excluded.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -276,7 +276,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Methods and sources. House prices, publication periods, affordability, screening rules and simulator assumptions. Use Back to report to return.'"
+                  "Value": "'How to set assumptions and interpret mortgage payments, cash flow and equity.'"
                 }
               }
             },

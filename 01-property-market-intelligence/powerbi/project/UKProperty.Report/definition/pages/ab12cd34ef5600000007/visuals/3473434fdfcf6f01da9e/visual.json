@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "3473434fdfcf6f01da9e",
   "position": {
-    "x": 210,
-    "y": 140,
-    "width": 526,
-    "height": 461,
-    "z": 1015,
-    "tabOrder": 180
+    "x": 562,
+    "y": 76,
+    "width": 336,
+    "height": 38,
+    "z": 6268,
+    "tabOrder": 268
   },
   "visual": {
     "visualType": "textbox",
@@ -19,14 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "Purchase assumptions",
+                    "value": "Base",
                     "textStyle": {
-                      "fontFamily": "Georgia",
-                      "fontSize": "17pt",
-                      "color": "#123F39"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               }
             ]
           }
@@ -49,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#123F39'"
                     }
                   }
                 }
@@ -84,7 +86,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Purchase assumptions'"
+                  "Value": "'Base assumptions'"
                 }
               }
             },

@@ -10,6 +10,12 @@ table 'Optimistic Holding'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Optimistic Holding'[Years], "0" )
+		lineageTag: 7ea354a2-5f6f-53ca-85e7-c3a4063b2f69
+		summarizeBy: none
+		sortByColumn: 'Years'
+
 	partition 'Optimistic Holding' = calculated
 		mode: import
 		source =

@@ -8,8 +8,17 @@ table 'Scenario'
 		lineageTag: b0f5a978-1545-5c0e-b79b-902f4fe58655
 		summarizeBy: none
 		sourceColumn: [Value]
+		sortByColumn: 'Case order'
+
+	/// Match the left to right input order.
+	column 'Case order'
+		dataType: int64
+		isHidden
+		lineageTag: 5c1aab15-f04d-41b7-a6bd-7a762a6e2393
+		summarizeBy: none
+		sourceColumn: [Position]
 
 	partition 'Scenario' = calculated
 		mode: import
 		source =
-			{ "Conservative", "Base", "Optimistic" }
+			DATATABLE ( "Value", STRING, "Position", INTEGER, { { "Conservative", 1 }, { "Base", 2 }, { "Optimistic", 3 } } )

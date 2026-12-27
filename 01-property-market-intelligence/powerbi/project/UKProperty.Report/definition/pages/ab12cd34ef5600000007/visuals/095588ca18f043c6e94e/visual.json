@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Illustrative assumptions   /   Excludes taxes, fees and overpayments",
+                    "value": "Illustrative only   /   Fixed rates, rent and costs. Excludes taxes, fees and overpayments.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -84,7 +84,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Illustrative assumptions   /   Excludes taxes, fees and overpayments'"
+                  "Value": "'Illustrative only   /   Fixed rates, rent and costs. Excludes taxes, fees and overpayments.'"
                 }
               }
             },

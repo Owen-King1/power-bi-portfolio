@@ -10,6 +10,12 @@ table 'Optimistic Mortgage'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Optimistic Mortgage'[Basis points] / 10000, "0.00%" )
+		lineageTag: fc7efad7-70c2-55c6-ba9a-972d193494f9
+		summarizeBy: none
+		sortByColumn: 'Basis points'
+
 	partition 'Optimistic Mortgage' = calculated
 		mode: import
 		source =

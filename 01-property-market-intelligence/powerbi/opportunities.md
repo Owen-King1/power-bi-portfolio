@@ -1,6 +1,6 @@
 # Investment Opportunities
 
-**Phase 9.6 ready for review**
+**Phase 9.6 approved**
 
 Open [UKProperty.pbip](project/UKProperty.pbip) and refresh if prompted. Select Investment Opportunities or Ctrl-click Opportunities in Desktop edit mode.
 

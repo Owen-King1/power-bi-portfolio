@@ -51,6 +51,11 @@ def test_page_navigation(page):
 
     books = {key: b for key, b in bookmarks().items()
              if b["explorationState"]["activeSection"] == page}
+    reset = set()
+    if page == ORDER[6]:
+        key, = [k for k, b in books.items() if b["options"].get("suppressDisplay")]
+        reset.add(key)
+        assert not books.pop(key)["options"]["suppressData"]
     states = {}
     for key, book in books.items():
         opts = book["options"]
@@ -81,8 +86,8 @@ def test_page_navigation(page):
             assert toggles == {wide} and not destinations
             continue
         assert sorted(destinations) == sorted(ORDER)
-        assert toggles == guides | {slim if state == wide else wide}
-        assert sum(literal(a, "type") == "ClearAllSlicers" for a in active) == 1
+        assert toggles == guides | reset | {slim if state == wide else wide}
+        assert sum(literal(a, "type") == "ClearAllSlicers" for a in active) == (0 if reset else 1)
         rail, = visible & images.keys()
         assert visuals[rail]["position"]["width"] == (184 if state == wide else 64)
         expected = f"WhitfellNav{ORDER.index(page) + 1}{'wide' if state == wide else 'slim'}.png"

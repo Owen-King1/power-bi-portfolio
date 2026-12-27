@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "3b9558790adc19732014",
   "position": {
-    "x": 90,
-    "y": 83,
-    "width": 1025,
-    "height": 40,
-    "z": 1033,
-    "tabOrder": 269
+    "x": 210,
+    "y": 76,
+    "width": 336,
+    "height": 38,
+    "z": 6268,
+    "tabOrder": 268
   },
   "visual": {
     "visualType": "textbox",
@@ -19,14 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "How do financing costs and growth affect equity and cash flow?",
+                    "value": "Conservative",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
-                      "color": "#505958"
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               }
             ]
           }
@@ -49,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#28594F'"
                     }
                   }
                 }
@@ -84,7 +86,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'How do financing costs and growth affect equity and cash flow?'"
+                  "Value": "'Conservative assumptions'"
                 }
               }
             },

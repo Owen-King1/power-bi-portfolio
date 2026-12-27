@@ -10,6 +10,12 @@ table 'Base Growth'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Base Growth'[Basis points] / 10000, "0.00%" )
+		lineageTag: 3903997d-323c-55e1-8101-af54d73ef225
+		summarizeBy: none
+		sortByColumn: 'Basis points'
+
 	partition 'Base Growth' = calculated
 		mode: import
 		source =

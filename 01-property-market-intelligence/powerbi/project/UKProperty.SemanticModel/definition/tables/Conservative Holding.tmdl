@@ -10,6 +10,12 @@ table 'Conservative Holding'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Conservative Holding'[Years], "0" )
+		lineageTag: 1370babc-0f42-5e2b-ae0d-3e3910e739e7
+		summarizeBy: none
+		sortByColumn: 'Years'
+
 	partition 'Conservative Holding' = calculated
 		mode: import
 		source =

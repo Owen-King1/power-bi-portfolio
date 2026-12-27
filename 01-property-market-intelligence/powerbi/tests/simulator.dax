@@ -1,0 +1,675 @@
+EVALUATE
+UNION (
+CALCULATETABLE ( ROW ( "Test", "Defaults", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ) ),
+CALCULATETABLE ( ROW ( "Test", "Defaults", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ) ),
+CALCULATETABLE ( ROW ( "Test", "Defaults", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Purchase", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 1522.1620610 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -922.1620610 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -55329.7236606 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 284735.0509920 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 212464.5551022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 72270.4958898 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "£315,000" }, 'Conservative Purchase'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Purchase", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "£315,000" }, 'Conservative Purchase'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Purchase", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "£315,000" }, 'Conservative Purchase'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Deposit", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 600.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 36000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 180784.1593600 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "100%" }, 'Conservative Deposit'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Deposit", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "100%" }, 'Conservative Deposit'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Deposit", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "100%" }, 'Conservative Deposit'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Mortgage", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 500.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 100.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 120000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 60784.1593600 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "0.00%" }, 'Conservative Mortgage'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Mortgage", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "0.00%" }, 'Conservative Mortgage'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Mortgage", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "0.00%" }, 'Conservative Mortgage'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Term", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 2899.9202294 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 600.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -137995.2137649 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 180784.1593600 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "5" }, 'Conservative Term'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Term", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "5" }, 'Conservative Term'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Term", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "5" }, 'Conservative Term'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Rent", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 233.5478978 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 14012.8738663 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "£1,500" }, 'Conservative Rent'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Rent", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "£1,500" }, 'Conservative Rent'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Rent", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "£1,500" }, 'Conservative Rent'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Costs", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -66.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -3987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "£0" }, 'Conservative Costs'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Costs", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "£0" }, 'Conservative Costs'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Costs", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "£0" }, 'Conservative Costs'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Growth", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 47460.9375000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( -87437.1927236 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "-25.00%" }, 'Conservative Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Growth", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "-25.00%" }, 'Conservative Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Growth", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "-25.00%" }, 'Conservative Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Holding", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 200000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 150000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 50000.0000000 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "0" }, 'Conservative Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Holding", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "0" }, 'Conservative Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Conservative Holding", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "0" }, 'Conservative Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Purchase", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "£315,000" }, 'Base Purchase'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Purchase", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 1381.0939731 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -631.0939731 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -37865.6383838 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 347785.4530080 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 209270.6966534 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 138514.7563546 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "£315,000" }, 'Base Purchase'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Purchase", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "£315,000" }, 'Base Purchase'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Deposit", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "100%" }, 'Base Deposit'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Deposit", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 750.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 45000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 220816.1606400 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "100%" }, 'Base Deposit'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Deposit", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "100%" }, 'Base Deposit'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Mortgage", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "0.00%" }, 'Base Mortgage'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Mortgage", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 500.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 250.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 15000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 120000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 100816.1606400 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "0.00%" }, 'Base Mortgage'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Mortgage", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "0.00%" }, 'Base Mortgage'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Term", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "5" }, 'Base Term'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Term", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 2830.6850466 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 750.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -124841.1027961 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 220816.1606400 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "5" }, 'Base Term'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Term", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "5" }, 'Base Term'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Rent", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "£1,500" }, 'Base Rent'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Rent", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 373.1149377 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 22386.8962643 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "£1,500" }, 'Base Rent'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Rent", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "£1,500" }, 'Base Rent'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Costs", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "£0" }, 'Base Costs'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Costs", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 123.1149377 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 7386.8962643 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "£0" }, 'Base Costs'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Costs", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "£0" }, 'Base Costs'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Growth", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "-25.00%" }, 'Base Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Growth", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 47460.9375000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( -85409.3460894 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "-25.00%" }, 'Base Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Growth", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "-25.00%" }, 'Base Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Holding", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "0" }, 'Base Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Holding", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 200000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 150000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 50000.0000000 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "0" }, 'Base Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Base Holding", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "0" }, 'Base Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Purchase", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "£315,000" }, 'Optimistic Purchase'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Purchase", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "£315,000" }, 'Optimistic Purchase'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Purchase", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 1247.0145352 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -347.0145352 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -20820.8721122 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 402028.6921875 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 205784.6558559 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 196244.0363316 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "£315,000" }, 'Optimistic Purchase'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Deposit", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "100%" }, 'Optimistic Deposit'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Deposit", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "100%" }, 'Optimistic Deposit'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Deposit", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 900.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 54000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 255256.3125000 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "100%" }, 'Optimistic Deposit'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Mortgage", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "0.00%" }, 'Optimistic Mortgage'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Mortgage", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "0.00%" }, 'Optimistic Mortgage'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Mortgage", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 500.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 400.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 24000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 120000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 135256.3125000 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "0.00%" }, 'Optimistic Mortgage'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Term", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "5" }, 'Optimistic Term'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Term", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "5" }, 'Optimistic Term'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Term", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 2762.4783083 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 900.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -111748.6984974 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 255256.3125000 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "5" }, 'Optimistic Term'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Rent", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "£1,500" }, 'Optimistic Rent'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Rent", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "£1,500" }, 'Optimistic Rent'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Rent", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 508.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 30494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "£1,500" }, 'Optimistic Rent'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Costs", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "£0" }, 'Optimistic Costs'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Costs", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "£0" }, 'Optimistic Costs'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Costs", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 308.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 18494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "£0" }, 'Optimistic Costs'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Growth", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "-25.00%" }, 'Optimistic Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Growth", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "-25.00%" }, 'Optimistic Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Growth", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 47460.9375000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( -83195.9868530 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "-25.00%" }, 'Optimistic Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Holding", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "0" }, 'Optimistic Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Holding", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -126.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -7613.1037357 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 132870.2835894 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87945.8770506 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "0" }, 'Optimistic Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Optimistic Holding", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 200000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 150000.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 50000.0000000 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "0" }, 'Optimistic Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "After maturity", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "30" }, 'Base Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "After maturity", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 876.8850623 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 750.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6934.4813214 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 362272.3168207 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 0.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 362272.3168207 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "30" }, 'Base Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "After maturity", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "30" }, 'Base Holding'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Negative equity", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 966.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -366.4521022 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -21987.1261337 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 180784.1593600 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 134898.1302236 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 45886.0291364 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "0%" }, 'Base Deposit'[Input] ), TREATAS ( { "-50.00%" }, 'Base Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Negative equity", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 1169.1800830 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -419.1800830 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -25150.8049810 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 6250.0000000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 177160.3781193 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( -170910.3781193 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "0%" }, 'Base Deposit'[Input] ), TREATAS ( { "-50.00%" }, 'Base Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Negative equity", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 255256.3125000 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 124599.3881470 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "0%" }, 'Base Deposit'[Input] ), TREATAS ( { "-50.00%" }, 'Base Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Mixed", "Case", "Conservative", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 797.3229843 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -197.3229843 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -11839.3790603 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 149146.9314720 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 111290.9574345 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 37855.9740375 ) ) < 0.005 ),
+    TREATAS ( { "Conservative" }, Scenario[Case name] ), TREATAS ( { "£165,000" }, 'Conservative Purchase'[Input] ), TREATAS ( { "5.35%" }, 'Base Mortgage'[Input] ), TREATAS ( { "2.75%" }, 'Optimistic Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Mixed", "Case", "Base", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 907.7429073 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( -157.7429073 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( -9464.5744395 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 220816.1606400 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 133601.0490628 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 87215.1115772 ) ) < 0.005 ),
+    TREATAS ( { "Base" }, Scenario[Case name] ), TREATAS ( { "£165,000" }, 'Conservative Purchase'[Input] ), TREATAS ( { "5.35%" }, 'Base Mortgage'[Input] ), TREATAS ( { "2.75%" }, 'Optimistic Growth'[Input] ) ),
+CALCULATETABLE ( ROW ( "Test", "Mixed", "Case", "Optimistic", "Pass",
+    NOT ISBLANK ( [Sim Monthly Repayment] ) && ABS ( [Sim Monthly Repayment] - ( 791.7552604 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Monthly Cash Flow] ) && ABS ( [Sim Monthly Cash Flow] - ( 108.2447396 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Cumulative Cash Flow] ) && ABS ( [Sim Cumulative Cash Flow] - ( 6494.6843732 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Value] ) && ABS ( [Sim Projected Value] - ( 229054.6688096 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Outstanding Debt] ) && ABS ( [Sim Outstanding Debt] - ( 130656.9243530 ) ) < 0.005 &&
+    NOT ISBLANK ( [Sim Projected Equity] ) && ABS ( [Sim Projected Equity] - ( 98397.7444566 ) ) < 0.005 ),
+    TREATAS ( { "Optimistic" }, Scenario[Case name] ), TREATAS ( { "£165,000" }, 'Conservative Purchase'[Input] ), TREATAS ( { "5.35%" }, 'Base Mortgage'[Input] ), TREATAS ( { "2.75%" }, 'Optimistic Growth'[Input] ) )
+)

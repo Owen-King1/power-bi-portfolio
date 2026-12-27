@@ -10,6 +10,12 @@ table 'Conservative Costs'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Conservative Costs'[GBP], "£#,0" )
+		lineageTag: 4de08293-87e6-5148-ae55-390aaeef6398
+		summarizeBy: none
+		sortByColumn: 'GBP'
+
 	partition 'Conservative Costs' = calculated
 		mode: import
 		source =

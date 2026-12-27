@@ -10,6 +10,12 @@ table 'Optimistic Rent'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Optimistic Rent'[GBP], "£#,0" )
+		lineageTag: 966a7f33-097d-53f2-aecd-3ecde3b17d3e
+		summarizeBy: none
+		sortByColumn: 'GBP'
+
 	partition 'Optimistic Rent' = calculated
 		mode: import
 		source =

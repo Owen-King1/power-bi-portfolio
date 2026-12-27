@@ -10,6 +10,12 @@ table 'Base Rent'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Base Rent'[GBP], "£#,0" )
+		lineageTag: cda0cb3c-297e-5a1e-990b-9e89617ed879
+		summarizeBy: none
+		sortByColumn: 'GBP'
+
 	partition 'Base Rent' = calculated
 		mode: import
 		source =

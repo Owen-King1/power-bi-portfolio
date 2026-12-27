@@ -10,6 +10,12 @@ table 'Base Term'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Base Term'[Years], "0" )
+		lineageTag: a747f538-49c8-5cdd-a7bf-787d9639a34f
+		summarizeBy: none
+		sortByColumn: 'Years'
+
 	partition 'Base Term' = calculated
 		mode: import
 		source =

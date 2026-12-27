@@ -48,7 +48,35 @@
       "82bd83a71927895e27f1",
       "82d96697eae791b5c433",
       "d593abe071076b0b25c3",
-      "ee451044980c4fcbec31"
+      "ee451044980c4fcbec31",
+      "fade9af38cd1d4350767",
+      "053634b9cdfdda0d13f0",
+      "5d062f0fbc14b9d988eb",
+      "e97c7a0f8208b2ba873c",
+      "e3dd3f3f3cedc2d84876",
+      "209515ad6f8d35594abe",
+      "e6f310046ffebcd21565",
+      "9728848704a680457f21",
+      "f8227fd7ba7a714010c5",
+      "0a043370149e896ec7a0",
+      "b736ea59eb5758594680",
+      "7688a36a2c169cf8fb18",
+      "95a4755ca414866d231c",
+      "e3b62e99359add6c3990",
+      "44623b3702fc0cb3515e",
+      "56fe2b72b96a823bb78f",
+      "3bcb31ee58f247650ee9",
+      "ac321c9bc5dcf6165744",
+      "08bfd51accd534b1d305",
+      "644f2d020025b221419c",
+      "90995008620722a5ae3a",
+      "f980abab9b57b6dc3d0f",
+      "efd4f2f66051dcb1ac22",
+      "4fdaffe7ca2941e58476",
+      "7d058fa23c252669a866",
+      "96d9908306d706f528ef",
+      "a76d19eed88a413ed1ae",
+      "7d29e00721272919b6d9"
     ]
   },
   "explorationState": {
@@ -139,12 +167,12 @@
           },
           "7ac12edcd5e827b1c088": {
             "singleVisual": {
-              "visualType": "textbox"
+              "visualType": "tableEx"
             }
           },
           "5a12d41ca8fa534332a8": {
             "singleVisual": {
-              "visualType": "textbox"
+              "visualType": "card"
             }
           },
           "095588ca18f043c6e94e": {
@@ -287,7 +315,7 @@
           },
           "4a031f95d2ae3759999a": {
             "singleVisual": {
-              "visualType": "textbox",
+              "visualType": "tableEx",
               "display": {
                 "mode": "hidden"
               }
@@ -295,7 +323,7 @@
           },
           "b80394aa59de2074c8f0": {
             "singleVisual": {
-              "visualType": "textbox",
+              "visualType": "card",
               "display": {
                 "mode": "hidden"
               }
@@ -328,6 +356,152 @@
           "ee451044980c4fcbec31": {
             "singleVisual": {
               "visualType": "actionButton",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "fade9af38cd1d4350767": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "053634b9cdfdda0d13f0": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "5d062f0fbc14b9d988eb": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "e97c7a0f8208b2ba873c": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "e3dd3f3f3cedc2d84876": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "209515ad6f8d35594abe": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "e6f310046ffebcd21565": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "9728848704a680457f21": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "f8227fd7ba7a714010c5": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "0a043370149e896ec7a0": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "b736ea59eb5758594680": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "7688a36a2c169cf8fb18": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "95a4755ca414866d231c": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "e3b62e99359add6c3990": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "44623b3702fc0cb3515e": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "56fe2b72b96a823bb78f": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "3bcb31ee58f247650ee9": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "ac321c9bc5dcf6165744": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "08bfd51accd534b1d305": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "644f2d020025b221419c": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "90995008620722a5ae3a": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "f980abab9b57b6dc3d0f": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "efd4f2f66051dcb1ac22": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "4fdaffe7ca2941e58476": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "7d058fa23c252669a866": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "96d9908306d706f528ef": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "a76d19eed88a413ed1ae": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "7d29e00721272919b6d9": {
+            "singleVisual": {
+              "visualType": "textbox",
               "display": {
                 "mode": "hidden"
               }

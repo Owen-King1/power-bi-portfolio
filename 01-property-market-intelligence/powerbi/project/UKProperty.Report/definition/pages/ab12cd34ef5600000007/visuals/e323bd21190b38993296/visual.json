@@ -3,11 +3,11 @@
   "name": "e323bd21190b38993296",
   "position": {
     "x": 210,
-    "y": 83,
-    "width": 905,
-    "height": 40,
-    "z": 1013,
-    "tabOrder": 270
+    "y": 76,
+    "width": 336,
+    "height": 38,
+    "z": 6269,
+    "tabOrder": 269
   },
   "visual": {
     "visualType": "textbox",
@@ -19,14 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "How do financing costs and growth affect equity and cash flow?",
+                    "value": "Conservative",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
-                      "color": "#505958"
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               }
             ]
           }
@@ -49,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#28594F'"
                     }
                   }
                 }
@@ -84,7 +86,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'How do financing costs and growth affect equity and cash flow?'"
+                  "Value": "'Conservative assumptions'"
                 }
               }
             },

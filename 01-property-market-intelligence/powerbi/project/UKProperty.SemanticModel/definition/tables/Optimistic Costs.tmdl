@@ -10,6 +10,12 @@ table 'Optimistic Costs'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Optimistic Costs'[GBP], "£#,0" )
+		lineageTag: 4a0b109c-857a-5978-92b8-f3c6e2489956
+		summarizeBy: none
+		sortByColumn: 'GBP'
+
 	partition 'Optimistic Costs' = calculated
 		mode: import
 		source =

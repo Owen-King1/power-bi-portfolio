@@ -10,6 +10,12 @@ table 'Base Deposit'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Base Deposit'[Percent] / 100, "0%" )
+		lineageTag: 09ed4cde-1fe5-57e2-9f5a-03b7db89a3b8
+		summarizeBy: none
+		sortByColumn: 'Percent'
+
 	partition 'Base Deposit' = calculated
 		mode: import
 		source =

@@ -10,6 +10,12 @@ table 'Optimistic Deposit'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Searchable display value in user units, sorted by the underlying input.
+	column 'Input' = FORMAT ( 'Optimistic Deposit'[Percent] / 100, "0%" )
+		lineageTag: dfb12cc8-22f9-582a-9ee5-eb9b96daecbd
+		summarizeBy: none
+		sortByColumn: 'Percent'
+
 	partition 'Optimistic Deposit' = calculated
 		mode: import
 		source =

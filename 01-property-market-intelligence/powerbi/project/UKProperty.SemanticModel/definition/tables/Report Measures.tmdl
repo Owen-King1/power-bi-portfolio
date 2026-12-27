@@ -1322,9 +1322,9 @@ table 'Report Measures'
 			VAR _Input =
 			    SWITCH (
 			        [Scenario Name],
-			        "Conservative", IF ( ISFILTERED ( 'Conservative Purchase'[GBP] ), SELECTEDVALUE ( 'Conservative Purchase'[GBP] ), 200000 ),
-			        "Base", IF ( ISFILTERED ( 'Base Purchase'[GBP] ), SELECTEDVALUE ( 'Base Purchase'[GBP] ), 200000 ),
-			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Purchase'[GBP] ), SELECTEDVALUE ( 'Optimistic Purchase'[GBP] ), 200000 )
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Purchase' ), SELECTEDVALUE ( 'Conservative Purchase'[GBP] ), 200000 ),
+			        "Base", IF ( ISFILTERED ( 'Base Purchase' ), SELECTEDVALUE ( 'Base Purchase'[GBP] ), 200000 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Purchase' ), SELECTEDVALUE ( 'Optimistic Purchase'[GBP] ), 200000 )
 			    )
 			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 1000 && _Input <= 5000000, DIVIDE ( _Input, 1 ) )
 		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
@@ -1338,9 +1338,9 @@ table 'Report Measures'
 			VAR _Input =
 			    SWITCH (
 			        [Scenario Name],
-			        "Conservative", IF ( ISFILTERED ( 'Conservative Deposit'[Percent] ), SELECTEDVALUE ( 'Conservative Deposit'[Percent] ), 25 ),
-			        "Base", IF ( ISFILTERED ( 'Base Deposit'[Percent] ), SELECTEDVALUE ( 'Base Deposit'[Percent] ), 25 ),
-			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Deposit'[Percent] ), SELECTEDVALUE ( 'Optimistic Deposit'[Percent] ), 25 )
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Deposit' ), SELECTEDVALUE ( 'Conservative Deposit'[Percent] ), 25 ),
+			        "Base", IF ( ISFILTERED ( 'Base Deposit' ), SELECTEDVALUE ( 'Base Deposit'[Percent] ), 25 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Deposit' ), SELECTEDVALUE ( 'Optimistic Deposit'[Percent] ), 25 )
 			    )
 			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 0 && _Input <= 100, DIVIDE ( _Input, 100 ) )
 		formatString: 0.00%
@@ -1354,9 +1354,9 @@ table 'Report Measures'
 			VAR _Input =
 			    SWITCH (
 			        [Scenario Name],
-			        "Conservative", IF ( ISFILTERED ( 'Conservative Mortgage'[Basis points] ), SELECTEDVALUE ( 'Conservative Mortgage'[Basis points] ), 600 ),
-			        "Base", IF ( ISFILTERED ( 'Base Mortgage'[Basis points] ), SELECTEDVALUE ( 'Base Mortgage'[Basis points] ), 500 ),
-			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Mortgage'[Basis points] ), SELECTEDVALUE ( 'Optimistic Mortgage'[Basis points] ), 400 )
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Mortgage' ), SELECTEDVALUE ( 'Conservative Mortgage'[Basis points] ), 600 ),
+			        "Base", IF ( ISFILTERED ( 'Base Mortgage' ), SELECTEDVALUE ( 'Base Mortgage'[Basis points] ), 500 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Mortgage' ), SELECTEDVALUE ( 'Optimistic Mortgage'[Basis points] ), 400 )
 			    )
 			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 0 && _Input <= 2000, DIVIDE ( _Input, 10000 ) )
 		formatString: 0.00%
@@ -1370,9 +1370,9 @@ table 'Report Measures'
 			VAR _Input =
 			    SWITCH (
 			        [Scenario Name],
-			        "Conservative", IF ( ISFILTERED ( 'Conservative Term'[Years] ), SELECTEDVALUE ( 'Conservative Term'[Years] ), 25 ),
-			        "Base", IF ( ISFILTERED ( 'Base Term'[Years] ), SELECTEDVALUE ( 'Base Term'[Years] ), 25 ),
-			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Term'[Years] ), SELECTEDVALUE ( 'Optimistic Term'[Years] ), 25 )
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Term' ), SELECTEDVALUE ( 'Conservative Term'[Years] ), 25 ),
+			        "Base", IF ( ISFILTERED ( 'Base Term' ), SELECTEDVALUE ( 'Base Term'[Years] ), 25 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Term' ), SELECTEDVALUE ( 'Optimistic Term'[Years] ), 25 )
 			    )
 			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 1 && _Input <= 40, DIVIDE ( _Input, 1 ) )
 		formatString: #,0
@@ -1386,9 +1386,9 @@ table 'Report Measures'
 			VAR _Input =
 			    SWITCH (
 			        [Scenario Name],
-			        "Conservative", IF ( ISFILTERED ( 'Conservative Holding'[Years] ), SELECTEDVALUE ( 'Conservative Holding'[Years] ), 5 ),
-			        "Base", IF ( ISFILTERED ( 'Base Holding'[Years] ), SELECTEDVALUE ( 'Base Holding'[Years] ), 5 ),
-			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Holding'[Years] ), SELECTEDVALUE ( 'Optimistic Holding'[Years] ), 5 )
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Holding' ), SELECTEDVALUE ( 'Conservative Holding'[Years] ), 5 ),
+			        "Base", IF ( ISFILTERED ( 'Base Holding' ), SELECTEDVALUE ( 'Base Holding'[Years] ), 5 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Holding' ), SELECTEDVALUE ( 'Optimistic Holding'[Years] ), 5 )
 			    )
 			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 0 && _Input <= 50, DIVIDE ( _Input, 1 ) )
 		formatString: #,0
@@ -1402,9 +1402,9 @@ table 'Report Measures'
 			VAR _Input =
 			    SWITCH (
 			        [Scenario Name],
-			        "Conservative", IF ( ISFILTERED ( 'Conservative Rent'[GBP] ), SELECTEDVALUE ( 'Conservative Rent'[GBP] ), 900 ),
-			        "Base", IF ( ISFILTERED ( 'Base Rent'[GBP] ), SELECTEDVALUE ( 'Base Rent'[GBP] ), 1000 ),
-			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Rent'[GBP] ), SELECTEDVALUE ( 'Optimistic Rent'[GBP] ), 1100 )
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Rent' ), SELECTEDVALUE ( 'Conservative Rent'[GBP] ), 900 ),
+			        "Base", IF ( ISFILTERED ( 'Base Rent' ), SELECTEDVALUE ( 'Base Rent'[GBP] ), 1000 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Rent' ), SELECTEDVALUE ( 'Optimistic Rent'[GBP] ), 1100 )
 			    )
 			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 0 && _Input <= 20000, DIVIDE ( _Input, 1 ) )
 		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
@@ -1418,9 +1418,9 @@ table 'Report Measures'
 			VAR _Input =
 			    SWITCH (
 			        [Scenario Name],
-			        "Conservative", IF ( ISFILTERED ( 'Conservative Costs'[GBP] ), SELECTEDVALUE ( 'Conservative Costs'[GBP] ), 300 ),
-			        "Base", IF ( ISFILTERED ( 'Base Costs'[GBP] ), SELECTEDVALUE ( 'Base Costs'[GBP] ), 250 ),
-			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Costs'[GBP] ), SELECTEDVALUE ( 'Optimistic Costs'[GBP] ), 200 )
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Costs' ), SELECTEDVALUE ( 'Conservative Costs'[GBP] ), 300 ),
+			        "Base", IF ( ISFILTERED ( 'Base Costs' ), SELECTEDVALUE ( 'Base Costs'[GBP] ), 250 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Costs' ), SELECTEDVALUE ( 'Optimistic Costs'[GBP] ), 200 )
 			    )
 			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= 0 && _Input <= 10000, DIVIDE ( _Input, 1 ) )
 		formatString: "£"#,0.00;("£"#,0.00);"£"0.00
@@ -1434,9 +1434,9 @@ table 'Report Measures'
 			VAR _Input =
 			    SWITCH (
 			        [Scenario Name],
-			        "Conservative", IF ( ISFILTERED ( 'Conservative Growth'[Basis points] ), SELECTEDVALUE ( 'Conservative Growth'[Basis points] ), -200 ),
-			        "Base", IF ( ISFILTERED ( 'Base Growth'[Basis points] ), SELECTEDVALUE ( 'Base Growth'[Basis points] ), 200 ),
-			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Growth'[Basis points] ), SELECTEDVALUE ( 'Optimistic Growth'[Basis points] ), 500 )
+			        "Conservative", IF ( ISFILTERED ( 'Conservative Growth' ), SELECTEDVALUE ( 'Conservative Growth'[Basis points] ), -200 ),
+			        "Base", IF ( ISFILTERED ( 'Base Growth' ), SELECTEDVALUE ( 'Base Growth'[Basis points] ), 200 ),
+			        "Optimistic", IF ( ISFILTERED ( 'Optimistic Growth' ), SELECTEDVALUE ( 'Optimistic Growth'[Basis points] ), 500 )
 			    )
 			RETURN IF ( NOT ISBLANK ( _Input ) && _Input >= -5000 && _Input <= 5000, DIVIDE ( _Input, 10000 ) )
 		formatString: 0.00%
@@ -3598,6 +3598,82 @@ table 'Report Measures'
 		lineageTag: 672992ea-1ae3-5613-92f6-92e8a6c95da4
 
 		annotation CatalogueID = IO27
+
+	/// Count scenarios with a monthly shortfall at their own horizon and quantify the base cash position independently of selected result rows.
+	measure 'Simulation Reading' =
+			VAR _Cases = ADDCOLUMNS ( ALL ( Scenario ), "@Flow", CALCULATE ( [Monthly Cash Flow GBP] ) )
+			VAR _Loss = COUNTROWS ( FILTER ( _Cases, [@Flow] < 0 ) ) + 0
+			VAR _Base = CALCULATE ( [Monthly Cash Flow GBP], REMOVEFILTERS ( Scenario ), Scenario[Case name] = "Base" )
+			RETURN IF ( COUNTX ( _Cases, [@Flow] ) <> 3, "Choose a single value for every input or reset all three cases.",
+			    FORMAT ( _Loss, "0" ) & " of 3 cases have negative monthly cash flow.    /    Base case " &
+			    SWITCH ( TRUE (), _Base < 0, "needs " & FORMAT ( -_Base, "£#,0.00" ) & " extra per month.", _Base > 0,
+			        "has " & FORMAT ( _Base, "£#,0.00" ) & " left each month.", "breaks even each month." ) )
+		displayFolder: 18 Investment Simulator
+		lineageTag: 1f5e67d0-80a5-5eed-8c8d-54d52b73ab74
+
+		annotation CatalogueID = IS01
+
+	/// Emphasise a monthly shortfall and retain an explicit minus sign.
+	measure 'Simulation Ink' =
+			IF ( [Monthly Cash Flow GBP] < 0, "#A34E24", "#123F39" )
+		displayFolder: 18 Investment Simulator
+		lineageTag: 4c5e41c0-d928-5f1d-b72e-6729247123fe
+
+		annotation CatalogueID = IS02
+
+	/// Illustrative monthly repayment in pounds for one scenario. Blank for invalid or mixed inputs.
+	measure 'Sim Monthly Repayment' =
+			[Monthly Repayment GBP]
+		formatString: "£"#,0.00;-"£"#,0.00;"£"0.00
+		displayFolder: 18 Investment Simulator
+		lineageTag: 41d2d6a0-69fc-51e8-8d46-a7c05b1e9bb0
+
+		annotation CatalogueID = IS03
+
+	/// Illustrative monthly cash flow in pounds for one scenario. Blank for invalid or mixed inputs.
+	measure 'Sim Monthly Cash Flow' =
+			[Monthly Cash Flow GBP]
+		formatString: "£"#,0.00;-"£"#,0.00;"£"0.00
+		displayFolder: 18 Investment Simulator
+		lineageTag: abbbd926-8077-5d26-b417-b09c1a3f98cf
+
+		annotation CatalogueID = IS04
+
+	/// Illustrative cumulative cash flow in pounds for one scenario. Blank for invalid or mixed inputs.
+	measure 'Sim Cumulative Cash Flow' =
+			[Cumulative Cash Flow GBP]
+		formatString: "£"#,0;-"£"#,0;"£"0
+		displayFolder: 18 Investment Simulator
+		lineageTag: d24ce5b9-3a8b-53f4-9062-d9928336120e
+
+		annotation CatalogueID = IS05
+
+	/// Illustrative projected value in pounds for one scenario. Blank for invalid or mixed inputs.
+	measure 'Sim Projected Value' =
+			[Projected Value GBP]
+		formatString: "£"#,0;-"£"#,0;"£"0
+		displayFolder: 18 Investment Simulator
+		lineageTag: f18f2604-9322-5ab2-a8bc-7a8d8e6cd8b5
+
+		annotation CatalogueID = IS06
+
+	/// Illustrative outstanding debt in pounds for one scenario. Blank for invalid or mixed inputs.
+	measure 'Sim Outstanding Debt' =
+			[Outstanding Debt GBP]
+		formatString: "£"#,0;-"£"#,0;"£"0
+		displayFolder: 18 Investment Simulator
+		lineageTag: 397d8914-8379-5a98-9f09-5b0ef4e664e2
+
+		annotation CatalogueID = IS07
+
+	/// Illustrative projected equity in pounds for one scenario. Blank for invalid or mixed inputs.
+	measure 'Sim Projected Equity' =
+			[Projected Equity GBP]
+		formatString: "£"#,0;-"£"#,0;"£"0
+		displayFolder: 18 Investment Simulator
+		lineageTag: e6e983b3-f99d-5ba0-b294-dce7c373a99e
+
+		annotation CatalogueID = IS08
 
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder

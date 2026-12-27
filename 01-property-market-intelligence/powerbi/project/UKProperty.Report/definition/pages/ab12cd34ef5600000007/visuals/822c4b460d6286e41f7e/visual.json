@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "822c4b460d6286e41f7e",
   "position": {
-    "x": 1130,
-    "y": 83,
-    "width": 124,
-    "height": 40,
-    "z": 5034,
-    "tabOrder": 229
+    "x": 997,
+    "y": 16,
+    "width": 148,
+    "height": 44,
+    "z": 6274,
+    "tabOrder": 274
   },
   "visual": {
     "visualType": "actionButton",
@@ -221,7 +221,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -271,7 +271,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -315,7 +315,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reset inputs. Clear all slicers on this page.'"
+                  "Value": "'Restore all 24 assumptions to their original values.'"
                 }
               }
             },
@@ -342,14 +342,21 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'ClearAllSlicers'"
+                  "Value": "'Bookmark'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reset inputs. Clear all slicers on this page.'"
+                  "Value": "'Restore all 24 assumptions to their original values.'"
+                }
+              }
+            },
+            "bookmark": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6f6837ee86b2be4b110b'"
                 }
               }
             }

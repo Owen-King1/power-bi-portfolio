@@ -89,7 +89,10 @@ def check_content(item, page):
     if kind == "tableEx":
         columns = visual["query"]["queryState"]["Values"]["projections"]
         refs = {v["queryRef"] for v in columns}
-        if page == ORDER[5]:
+        if page == ORDER[6]:
+            assert {"Scenario.Case name", "Report Measures.Sim Monthly Cash Flow",
+                    "Report Measures.Sim Projected Equity"} <= refs
+        elif page == ORDER[5]:
             if "DimGeography.Area" in refs:
                 assert {"Report Measures.Opportunity Sales", "Report Measures.Opportunity Rank"} <= refs
             else:
@@ -116,7 +119,7 @@ def test_accessible_views(page):
     views = []
     for f in BOOKS.glob("*.bookmark.json"):
         state = read(f)["explorationState"]
-        if state["activeSection"] == page:
+        if state["activeSection"] == page and not read(f)["options"].get("suppressDisplay"):
             settings = state["sections"][page]["visualContainers"]
             views.append([items[k] for k, obj in settings.items()
                           if obj["singleVisual"].get("display", {}).get("mode") != "hidden"])
