@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "beaba9e5149ed1e9c8d7",
   "position": {
-    "x": 834,
+    "x": 740,
     "y": 317,
-    "width": 420,
+    "width": 514,
     "height": 284,
     "z": 6169,
     "tabOrder": 169
@@ -23,10 +23,10 @@
                       "Entity": "Factor"
                     }
                   },
-                  "Property": "Component"
+                  "Property": "Label"
                 }
               },
-              "queryRef": "Factor.Component",
+              "queryRef": "Factor.Label",
               "nativeQueryRef": "Factor",
               "displayName": "Factor"
             },
@@ -38,12 +38,12 @@
                       "Entity": "Report Measures"
                     }
                   },
-                  "Property": "Opportunity Share"
+                  "Property": "Opportunity Actual Label"
                 }
               },
-              "queryRef": "Report Measures.Opportunity Share",
-              "nativeQueryRef": "Weight",
-              "displayName": "Weight"
+              "queryRef": "Report Measures.Opportunity Actual Label",
+              "nativeQueryRef": "Actual",
+              "displayName": "Actual"
             },
             {
               "field": {
@@ -59,6 +59,21 @@
               "queryRef": "Report Measures.Opportunity Percentile",
               "nativeQueryRef": "Percentile",
               "displayName": "Percentile"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Opportunity Share"
+                }
+              },
+              "queryRef": "Report Measures.Opportunity Share",
+              "nativeQueryRef": "Weight",
+              "displayName": "Weight"
             },
             {
               "field": {
@@ -203,13 +218,13 @@
       "columnWidth": [
         {
           "selector": {
-            "metadata": "Factor.Component"
+            "metadata": "Factor.Label"
           },
           "properties": {
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "132D"
+                  "Value": "155D"
                 }
               }
             }
@@ -217,13 +232,13 @@
         },
         {
           "selector": {
-            "metadata": "Report Measures.Opportunity Share"
+            "metadata": "Report Measures.Opportunity Actual Label"
           },
           "properties": {
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "84D"
+                  "Value": "83D"
                 }
               }
             }
@@ -237,7 +252,21 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "98D"
+                  "Value": "88D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Report Measures.Opportunity Share"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "73D"
                 }
               }
             }
@@ -251,7 +280,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "78D"
+                  "Value": "79D"
                 }
               }
             }
@@ -310,7 +339,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selected market or leading candidate. Each factor percentile multiplied by its normalised weight gives its points. The total uses unrounded values.'"
+                  "Value": "'Actual values, peer percentiles, weights and points for the selected market or leader. Lower price multiples and lower volatility score better. Hover for definitions or open How scoring works.'"
                 }
               }
             },
@@ -432,6 +461,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canvas'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1b224350fa5cc1f3d434'"
                 }
               }
             }

@@ -68,15 +68,20 @@ def test_page_navigation(page):
     assert set.union(*states.values()) == set(visuals)
     resources = {x["name"]: x["path"] for package in read(DEFINITION / "report.json")["resourcePackages"]
                  for x in package["items"] if x["type"] == "Image"}
+    guides = {help_view}
+    if page == ORDER[5]:
+        scoring, = [k for k, b in books.items() if "How scoring works" in b["displayName"]]
+        assert not states[scoring] & (states[wide] | states[slim] | states[help_view])
+        guides.add(scoring)
     for state, visible in states.items():
         active = [links[key] for key in visible if key in links]
         destinations = [literal(a, "navigationSection") for a in active if literal(a, "type") == "PageNavigation"]
         toggles = {literal(a, "bookmark") for a in active if literal(a, "type") == "Bookmark"}
-        if state == help_view:
+        if state in guides:
             assert toggles == {wide} and not destinations
             continue
         assert sorted(destinations) == sorted(ORDER)
-        assert toggles == {help_view, slim if state == wide else wide}
+        assert toggles == guides | {slim if state == wide else wide}
         assert sum(literal(a, "type") == "ClearAllSlicers" for a in active) == 1
         rail, = visible & images.keys()
         assert visuals[rail]["position"]["width"] == (184 if state == wide else 64)

@@ -3472,7 +3472,7 @@ table 'Report Measures'
 	measure 'Opportunity Basis' =
 			VAR _Total = [Active Weight %]
 			RETURN IF ( [Selected Strategy] = "Custom" && NOT ( _Total > 0 ), "Custom   /   No positive weights", IF ( [Selected Strategy] = "Custom", "Custom   /   " & FORMAT ( _Total * 100, "0" ) & " input points scaled to 100%",
-			    [Selected Strategy] & "   /   Select a market to inspect its score" ) )
+			    [Selected Strategy] & "   /   Select a market. Hover over a factor for details." ) )
 		displayFolder: 17 Investment Opportunities
 		lineageTag: 118df0f8-c721-5e81-bdc0-6a7f4c5f8e24
 
@@ -3494,14 +3494,110 @@ table 'Report Measures'
 			    ISBLANK ( _Code ) && _Excluded && SELECTEDVALUE ( 'Market Sensitivity'[Thin markets] ) = "Exclude", "This market has fewer than 500 sales. Include low-volume markets or choose another area.",
 			    ISBLANK ( _Code ), [Screening Guidance],
 			    _Thin, [Opportunity Name] & " recorded only " & FORMAT ( _Low, "#,0" ) & " sales in 12 months. Check the effect of excluding low-volume markets.",
-			    COUNTROWS ( FILTER ( _Parts, [@Points] > 0 ) ) = 1, [Opportunity Name] & "   /   " & MAXX ( FILTER ( _Parts, [@Points] > 0 ), Factor[Component] ) & " accounts for the entire score.",
-			    [Opportunity Name] & "   /   " & CONCATENATEX ( _Top, Factor[Component], " and ", [@Points], DESC, Factor[Component], ASC ) &
+			    COUNTROWS ( FILTER ( _Parts, [@Points] > 0 ) ) = 1, [Opportunity Name] & "   /   " & MAXX ( FILTER ( _Parts, [@Points] > 0 ), Factor[Label] ) & " accounts for the entire score.",
+			    [Opportunity Name] & "   /   " & CONCATENATEX ( _Top, Factor[Label], " and ", [@Points], DESC, Factor[Component], ASC ) &
 			        " contributed " & FORMAT ( SUMX ( _Top, [@Points] ), "0.00" ) & " points combined."
 			)
 		displayFolder: 17 Investment Opportunities
 		lineageTag: be50544f-fb57-5edd-bb26-1728dc305112
 
 		annotation CatalogueID = IO19
+
+	/// Unweighted observation for the same shortlisted code and volume rule as the points.
+	measure 'Opportunity Actual' =
+			VAR _Code = [Opportunity Focus]
+			RETURN IF ( NOT ISBLANK ( _Code ) && HASONEVALUE ( Factor[Component] ),
+			    CALCULATE ( [Factor Value], REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Code ) )
+		formatString: 0.000000
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 69cce64c-999d-5947-8fb2-6ef473d147d2
+
+		annotation CatalogueID = IO20
+
+	/// Prices relative to earnings are multiples. Stability is monthly volatility. Other changes are signed percentages.
+	measure 'Opportunity Actual Label' =
+			VAR _Value = [Opportunity Actual]
+			RETURN IF ( NOT ISBLANK ( _Value ),
+			    SWITCH ( SELECTEDVALUE ( Factor[Component] ),
+			        "Affordability", FORMAT ( _Value, "0.00" ) & "×",
+			        "Stability", FORMAT ( _Value, "0.00%" ),
+			        FORMAT ( _Value, "+0.00%;-0.00%;0.00%" ) ) )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 05b95994-1ffd-5282-a99d-46000d288d99
+
+		annotation CatalogueID = IO21
+
+	/// Name the hovered factor.
+	measure 'Opportunity Factor Heading' =
+			SELECTEDVALUE ( Factor[Label], "How to read the score" )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 88a4bcd1-4172-5835-b14b-26e634b64945
+
+		annotation CatalogueID = IO22
+
+	/// Line 1 of the factor explanation for the hover card.
+	measure 'Opportunity Explanation 1' =
+			SWITCH ( SELECTEDVALUE ( Factor[Component] ),
+			    "Growth", "The compound annual growth rate of",
+			    "Affordability", "Mean price across 12 months divided by",
+			    "Activity", "Change in total sales in the past year",
+			    "Stability", "Standard deviation of the last 36",
+			    "Momentum", "The price index change since the"
+			)
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 176438a3-f7cb-551f-bdb4-0b3af642136e
+
+		annotation CatalogueID = IO23
+
+	/// Line 2 of the factor explanation for the hover card.
+	measure 'Opportunity Explanation 2' =
+			SWITCH ( SELECTEDVALUE ( Factor[Component] ),
+			    "Growth", "the price index over five years.",
+			    "Affordability", "median annual pay for that year.",
+			    "Activity", "compared with the previous 12 months.",
+			    "Stability", "monthly price index changes.",
+			    "Momentum", "same month last year. It shows whether"
+			)
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 8e221cab-e3a6-540c-aa28-9f4100ccbefe
+
+		annotation CatalogueID = IO24
+
+	/// Line 3 of the factor explanation for the hover card.
+	measure 'Opportunity Explanation 3' =
+			SWITCH ( SELECTEDVALUE ( Factor[Component] ),
+			    "Growth", "It shows the longer-term trend.",
+			    "Affordability", "A value of 5× means five times pay.",
+			    "Activity", "It shows whether more homes are selling.",
+			    "Stability", "Less variation means steadier prices.",
+			    "Momentum", "prices have risen or fallen recently."
+			)
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 29a962bd-d9f8-507c-bd15-c3fcbde13090
+
+		annotation CatalogueID = IO25
+
+	/// Full factor explanation for validation and accessible reuse.
+	measure 'Opportunity Definition' =
+			IF ( HASONEVALUE ( Factor[Component] ), [Opportunity Explanation 1] & " " & [Opportunity Explanation 2] & " " & [Opportunity Explanation 3] )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: aa590c17-2a48-58d4-9cfa-90523b476d08
+
+		annotation CatalogueID = IO26
+
+	/// Explain which direction earns more points.
+	measure 'Opportunity Direction' =
+			SWITCH ( SELECTEDVALUE ( Factor[Component] ),
+			    "Growth", "Higher annualised growth scores better.",
+			    "Affordability", "Lower multiples score better.",
+			    "Activity", "Faster sales growth scores better.",
+			    "Stability", "Lower volatility scores better.",
+			    "Momentum", "Higher annual growth scores better.",
+			    "Points equal percentile times weight." )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 672992ea-1ae3-5613-92f6-92e8a6c95da4
+
+		annotation CatalogueID = IO27
 
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder

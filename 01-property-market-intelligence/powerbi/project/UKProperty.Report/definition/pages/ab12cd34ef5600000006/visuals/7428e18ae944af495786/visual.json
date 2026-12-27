@@ -127,7 +127,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Higher five-year growth, annual growth and sales change help. Lower price-to-pay ratios and volatility help.",
+                    "value": "Lower volatility and price-to-pay ratios score higher. Higher price and sales growth score higher.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -211,7 +211,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "UK HPI and ONS pay. GB districts need complete inputs. Growth and momentum overlap. Activity does not guarantee resale.",
+                    "value": "UK HPI and ONS pay. The one-year and five-year periods overlap. More sales do not guarantee resale.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

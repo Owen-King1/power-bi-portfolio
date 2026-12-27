@@ -65,7 +65,14 @@
       "2619d76b1602474157f1",
       "e318cac1f84a39eb7e53",
       "289f662f5c7335e8de78",
-      "78b6a524f5163db7ac4b"
+      "78b6a524f5163db7ac4b",
+      "a5d9d28c8691cc1ac5fa",
+      "1d4bff5093b650ad070c",
+      "ed50b628d122c8a3b936",
+      "691d9c5c85e7be3d74c8",
+      "cf19f498584a3abf0814",
+      "45b702fd607575d5f9b4",
+      "c141da46c54ebe8c749a"
     ]
   },
   "explorationState": {
@@ -445,6 +452,56 @@
           "78b6a524f5163db7ac4b": {
             "singleVisual": {
               "visualType": "slicer"
+            }
+          },
+          "a5d9d28c8691cc1ac5fa": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "1d4bff5093b650ad070c": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "ed50b628d122c8a3b936": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "691d9c5c85e7be3d74c8": {
+            "singleVisual": {
+              "visualType": "actionButton"
+            }
+          },
+          "cf19f498584a3abf0814": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "45b702fd607575d5f9b4": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c141da46c54ebe8c749a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "display": {
+                "mode": "hidden"
+              }
             }
           }
         }

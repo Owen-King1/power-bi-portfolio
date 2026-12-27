@@ -4,7 +4,7 @@
   "position": {
     "x": 90,
     "y": 317,
-    "width": 728,
+    "width": 634,
     "height": 284,
     "z": 6179,
     "tabOrder": 179
@@ -42,8 +42,8 @@
                 }
               },
               "queryRef": "Report Measures.Opportunity Rank",
-              "nativeQueryRef": "GB rank",
-              "displayName": "GB rank"
+              "nativeQueryRef": "Rank",
+              "displayName": "Rank"
             },
             {
               "field": {
@@ -269,7 +269,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "302D"
+                  "Value": "253D"
                 }
               }
             }
@@ -283,7 +283,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "78D"
+                  "Value": "60D"
                 }
               }
             }
@@ -297,7 +297,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "98D"
+                  "Value": "86D"
                 }
               }
             }
@@ -311,7 +311,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "78D"
+                  "Value": "67D"
                 }
               }
             }
@@ -325,7 +325,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "70D"
+                  "Value": "65D"
                 }
               }
             }
@@ -339,7 +339,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "72D"
+                  "Value": "66D"
                 }
               }
             }

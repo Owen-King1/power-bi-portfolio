@@ -9,6 +9,11 @@ table 'Factor'
 		summarizeBy: none
 		sourceColumn: [Value]
 
+	/// Plain-language investment factor labels. Stable component keys still drive scoring.
+	column 'Label' = SWITCH ( Factor[Component], "Growth", "5-Year Price Growth", "Affordability", "Price vs Earnings", "Activity", "Sales Growth", "Stability", "Price Stability", "Momentum", "1-Year Price Growth" )
+		lineageTag: 58acf12c-8f4c-4900-b8b9-f2bce02bfac1
+		summarizeBy: none
+
 	partition 'Factor' = calculated
 		mode: import
 		source =

@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "289f662f5c7335e8de78",
   "position": {
-    "x": 917,
+    "x": 898,
     "y": 154,
-    "width": 163,
+    "width": 151,
     "height": 72,
     "z": 6220,
     "tabOrder": 220
@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "Stability Weight.Points",
-              "nativeQueryRef": "Stability",
-              "displayName": "Stability"
+              "nativeQueryRef": "Price Stability",
+              "displayName": "Price Stability"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Stability'"
+                  "Value": "'Price Stability'"
                 }
               }
             },
@@ -243,7 +243,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Stability weight from zero to 100. Only applied when the strategy is Custom.'"
+                  "Value": "'Price Stability weight from zero to 100. Only applied when the strategy is Custom.'"
                 }
               }
             },
