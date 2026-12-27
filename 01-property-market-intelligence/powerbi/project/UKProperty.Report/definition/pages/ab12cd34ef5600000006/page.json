@@ -4,5 +4,27 @@
   "displayName": "Investment Opportunities",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "3e8eba207988e01768ea",
+      "target": "f85f1205d76a19dd9b58",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3e8eba207988e01768ea",
+      "target": "bc89bf7232709ab17e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "beaba9e5149ed1e9c8d7",
+      "target": "0cbfa776a9e3e1cc335a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "beaba9e5149ed1e9c8d7",
+      "target": "ea09e4aa384154b29032",
+      "type": "NoFilter"
+    }
+  ]
 }

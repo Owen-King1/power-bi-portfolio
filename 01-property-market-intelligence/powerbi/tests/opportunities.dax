@@ -1,0 +1,82 @@
+-- Independent expectations from the August 2026 CSV inputs and reconcile_strategy.py midranks.
+-- Custom uses 5,25,20,15,10. The three presets must ignore this Growth input.
+EVALUATE
+VAR _Expected = DATATABLE ( "Plan", STRING, "Rule", STRING, "Place", STRING, "Slot", INTEGER, "GB", INTEGER, "ExpectedScore", DOUBLE, {
+        { "Balanced", "Include", "Falkirk", 1, 1, 91.74351585 },
+        { "Balanced", "Include", "East Ayrshire", 2, 2, 90.4610951 },
+        { "Balanced", "Include", "South Lanarkshire", 3, 3, 89.23631124 },
+        { "Balanced", "Include", "North Lanarkshire", 4, 4, 88.87608069 },
+        { "Balanced", "Include", "Rochdale", 5, 5, 88.14121037 },
+        { "Growth focused", "Include", "East Ayrshire", 1, 1, 94.09221902 },
+        { "Growth focused", "Include", "St Helens", 2, 2, 92.68011527 },
+        { "Growth focused", "Include", "Rhondda Cynon Taf", 3, 3, 91.55619597 },
+        { "Growth focused", "Include", "North Lanarkshire", 4, 4, 90.9221902 },
+        { "Growth focused", "Include", "South Lanarkshire", 5, 5, 90.41786744 },
+        { "Risk averse", "Include", "Falkirk", 1, 1, 93.59510086 },
+        { "Risk averse", "Include", "Rochdale", 2, 2, 88.18443804 },
+        { "Risk averse", "Include", "West Lothian", 3, 3, 85.99423631 },
+        { "Risk averse", "Include", "South Lanarkshire", 4, 4, 85.70605187 },
+        { "Risk averse", "Include", "City of Glasgow", 5, 5, 85.53314121 },
+        { "Custom", "Include", "Falkirk", 1, 1, 93.69836695 },
+        { "Custom", "Include", "East Ayrshire", 2, 2, 87.85782901 },
+        { "Custom", "Include", "South Lanarkshire", 3, 2, 87.85782901 },
+        { "Custom", "Include", "North Lanarkshire", 4, 4, 86.41690682 },
+        { "Custom", "Include", "West Lothian", 5, 5, 85.14889529 },
+        { "Balanced", "Exclude", "Falkirk", 1, 1, 91.90406977 },
+        { "Balanced", "Exclude", "East Ayrshire", 2, 2, 90.40697674 },
+        { "Balanced", "Exclude", "South Lanarkshire", 3, 3, 89.375 },
+        { "Balanced", "Exclude", "North Lanarkshire", 4, 4, 88.98255814 },
+        { "Balanced", "Exclude", "Rochdale", 5, 5, 88.45930233 },
+        { "Growth focused", "Exclude", "East Ayrshire", 1, 1, 94.09883721 },
+        { "Growth focused", "Exclude", "St Helens", 2, 2, 92.89244186 },
+        { "Growth focused", "Exclude", "Rhondda Cynon Taf", 3, 3, 91.7005814 },
+        { "Growth focused", "Exclude", "North Lanarkshire", 4, 4, 91.03197674 },
+        { "Growth focused", "Exclude", "South Lanarkshire", 5, 5, 90.52325581 },
+        { "Risk averse", "Exclude", "Falkirk", 1, 1, 93.75726744 },
+        { "Risk averse", "Exclude", "Rochdale", 2, 2, 88.48837209 },
+        { "Risk averse", "Exclude", "West Lothian", 3, 3, 86.19186047 },
+        { "Risk averse", "Exclude", "South Lanarkshire", 4, 4, 85.7994186 },
+        { "Risk averse", "Exclude", "City of Glasgow", 5, 5, 85.61046512 },
+        { "Custom", "Exclude", "Falkirk", 1, 1, 93.95348837 },
+        { "Custom", "Exclude", "South Lanarkshire", 2, 2, 88.0620155 },
+        { "Custom", "Exclude", "East Ayrshire", 3, 3, 87.79069767 },
+        { "Custom", "Exclude", "North Lanarkshire", 4, 4, 86.56976744 },
+        { "Custom", "Exclude", "West Lothian", 5, 5, 85.3875969 }
+} )
+VAR _RankChecks =
+    SELECTCOLUMNS ( _Expected,
+        "Case", [Plan] & " / " & [Rule] & " / " & [Place],
+        "Pass",
+        VAR _Plan = [Plan]
+        VAR _Mode = [Rule]
+        VAR _Market = [Place]
+        VAR _Score = [ExpectedScore]
+        VAR _Rank = [GB]
+        VAR _Slot = [Slot]
+        RETURN CALCULATE (
+            [Opportunity Name] = _Market && [Shortlist Position] = _Slot && [Opportunity Rank] = _Rank &&
+            ABS ( [Opportunity Score] - _Score ) < 0.000001 &&
+            ABS ( SUMX ( ALL ( Factor ), [Opportunity Points] ) - _Score ) < 0.000001 &&
+            ABS ( SUMX ( ALL ( Factor ), [Opportunity Share] ) - 1 ) < 0.000001,
+            Strategy[Preference] = _Plan, 'Growth Weight'[Points] = 5,
+            'Market Sensitivity'[Thin markets] = _Mode, DimGeography[Area] = _Market ) )
+VAR _Budget = TREATAS ( { "£150,000" }, 'Purchase Budget'[Budget label] )
+VAR _Strict = TREATAS ( { "Exclude" }, 'Market Sensitivity'[Thin markets] )
+VAR _Island = TREATAS ( { "Shetland Islands" }, 'Candidate Location'[Market] )
+VAR _Custom = TREATAS ( { "Custom" }, Strategy[Preference] )
+VAR _List = SUMMARIZECOLUMNS ( DimGeography[Area], _Budget, "Price", [Opportunity Price], "Rank", [Opportunity Rank], "Score", [Opportunity Score] )
+RETURN UNION (
+    _RankChecks,
+    ROW ( "Case", "GB counts", "Pass", [Opportunity Universe] = 349 && [Opportunity Eligible] = 348 && [Opportunity Missing] = 1 && [Opportunity Thin] = 4 ),
+    ROW ( "Case", "Exclusion changes peers", "Pass", CALCULATE ( [Opportunity Eligible] = 345 && [Opportunity Thin] = 4 && [Opportunity Universe] = 349, _Strict ) ),
+    ROW ( "Case", "Default breakdown", "Pass", [Opportunity Name] = "Falkirk" && CONTAINSSTRING ( [Opportunity Reading], "48.89" ) ),
+    ROW ( "Case", "Select second row", "Pass", CALCULATE ( [Opportunity Name] = "East Ayrshire" && CONTAINSSTRING ( [Opportunity Reading], "54.27" ) && [Opportunity Eligible] = 348, DimGeography[Area] = "East Ayrshire" ) ),
+    ROW ( "Case", "Budget preserves ranks", "Pass", COUNTROWS ( _List ) = 5 && MAXX ( _List, [Price] ) <= 150000 && MINX ( _List, [Rank] ) = 2 && MAXX ( _List, [Rank] ) = 45 && CALCULATE ( [Opportunity Name] = "East Ayrshire", _Budget ) ),
+    ROW ( "Case", "Market only", "Pass", CALCULATE ( [Opportunity Name] = "Rochdale" && [Candidate Count] = 1 && [Opportunity Eligible] = 348, 'Candidate Location'[Market] = "Rochdale" ) ),
+    ROW ( "Case", "No matches", "Pass", CALCULATE ( ISBLANK ( [Opportunity Name] ) && CONTAINSSTRING ( [Opportunity Reading], "No matches" ), _Budget, 'Candidate Location'[Market] = "Rochdale" ) ),
+    ROW ( "Case", "Missing pay message", "Pass", CALCULATE ( ISBLANK ( [Opportunity Focus] ) && CONTAINSSTRING ( [Opportunity Reading], "no matched pay" ), 'Candidate Location'[Market] = "City of London" ) ),
+    ROW ( "Case", "Low sales", "Pass", CALCULATE ( CONTAINSSTRING ( [Opportunity Reading], "253 sales" ) && [Opportunity Sales] = "Low", _Island, DimGeography[Area] = "Shetland Islands" ) ),
+    ROW ( "Case", "Excluded warning", "Pass", CALCULATE ( ISBLANK ( [Opportunity Name] ) && CONTAINSSTRING ( [Opportunity Reading], "fewer than 500" ), _Island, _Strict ) ),
+    ROW ( "Case", "Custom leader normalised", "Pass", CALCULATE ( [Opportunity Name] = "Falkirk" && ABS ( [Opportunity Share] - 5 / 75 ) < 0.00001 && CONTAINSSTRING ( [Opportunity Reading], "56.04" ), _Custom, 'Growth Weight'[Points] = 5, Factor[Component] = "Growth" ) ),
+    ROW ( "Case", "All zero", "Pass", CALCULATE ( ISBLANK ( [Opportunity Focus] ) && [Candidate Count] = 0 && CONTAINSSTRING ( [Opportunity Reading], "positive" ), _Custom, 'Growth Weight'[Points] = 0, 'Affordability Weight'[Points] = 0, 'Activity Weight'[Points] = 0, 'Stability Weight'[Points] = 0, 'Momentum Weight'[Points] = 0 ) )
+)

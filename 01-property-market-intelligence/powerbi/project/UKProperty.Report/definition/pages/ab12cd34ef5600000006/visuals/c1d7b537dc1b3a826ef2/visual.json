@@ -3,11 +3,11 @@
   "name": "c1d7b537dc1b3a826ef2",
   "position": {
     "x": 90,
-    "y": 83,
-    "width": 1025,
-    "height": 40,
-    "z": 1037,
-    "tabOrder": 269
+    "y": 154,
+    "width": 301,
+    "height": 72,
+    "z": 6227,
+    "tabOrder": 227
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which factors explain the shortlist?",
+                    "value": "Custom weights",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
-                      "color": "#505958"
+                      "color": "#123F39",
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -84,7 +85,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Which factors explain the shortlist?'"
+                  "Value": "'These inputs apply to the Custom strategy only. Weights are scaled to total 100 percent.'"
                 }
               }
             },

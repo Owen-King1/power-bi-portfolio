@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "GB screening   /   Relative scores do not predict investment returns",
+                    "value": "GB screening   /   All homes   ·   Low means fewer than 500 sales in 12 months. Scores do not predict returns.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -84,7 +84,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'GB screening   /   Relative scores do not predict investment returns'"
+                  "Value": "'GB screening   /   All homes   ·   Low means fewer than 500 sales in 12 months. Scores do not predict returns.'"
                 }
               }
             },

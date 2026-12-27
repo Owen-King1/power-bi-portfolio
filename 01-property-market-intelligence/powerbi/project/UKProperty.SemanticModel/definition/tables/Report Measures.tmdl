@@ -3262,6 +3262,247 @@ table 'Report Measures'
 
 		annotation CatalogueID = AE23
 
+	/// Count GB screening areas independently of candidate filters and row selections.
+	measure 'Opportunity Universe' =
+			COUNTROWS ( FILTER ( ALL ( DimGeography ), DimGeography[Screening area] ) )
+		formatString: #,0
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 634364c3-38bb-5fc1-8804-fb19ad6b3d6a
+
+		annotation CatalogueID = IO01
+
+	/// Count Missing pay flags in the entire GB snapshot before optional exclusions.
+	measure 'Opportunity Missing' =
+			CALCULATE ( COUNTROWS ( FactDataQuality ) + 0,
+			    FILTER ( ALL ( DimGeography ), DimGeography[Screening area] ), FactDataQuality[Missing pay] = TRUE () )
+		formatString: #,0
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 2f0fe404-1b1c-51f3-ba39-8380128503dc
+
+		annotation CatalogueID = IO02
+
+	/// Count Thin market flags in the entire GB snapshot before optional exclusions.
+	measure 'Opportunity Thin' =
+			CALCULATE ( COUNTROWS ( FactDataQuality ) + 0,
+			    FILTER ( ALL ( DimGeography ), DimGeography[Screening area] ), FactDataQuality[Thin market] = TRUE () )
+		formatString: #,0
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 987d5355-96b5-5bb7-896c-35aa2508d0ca
+
+		annotation CatalogueID = IO03
+
+	/// Count accessible eligible GB peers for the active low-volume rule.
+	measure 'Opportunity Eligible' =
+			VAR _Mode = SELECTEDVALUE ( 'Market Sensitivity'[Thin markets], "Include" )
+			VAR _Access = CALCULATETABLE ( VALUES ( DimGeography[Area code] ), REMOVEFILTERS ( DimGeography ) )
+			RETURN COUNTROWS ( FILTER ( ALL ( 'Peer Percentiles' ), 'Peer Percentiles'[Mode] = _Mode && 'Peer Percentiles'[Code] IN _Access ) ) + 0
+		formatString: #,0
+		displayFolder: 17 Investment Opportunities
+		lineageTag: be998d9c-ef6c-52ad-9b78-79869e905aa1
+
+		annotation CatalogueID = IO04
+
+	/// Show Rank for the five highest-scoring qualifying markets only.
+	measure 'Opportunity Rank' =
+			IF ( NOT ISBLANK ( [Shortlist Position] ), [Peer Rank] )
+		formatString: 0
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 29a787ba-530d-5be5-814b-6e760bea8e03
+
+		annotation CatalogueID = IO05
+
+	/// Show Score for the five highest-scoring qualifying markets only.
+	measure 'Opportunity Score' =
+			IF ( NOT ISBLANK ( [Shortlist Position] ), [Screening Score] )
+		formatString: 0.00
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 49727088-554e-5f81-9666-c18120e92664
+
+		annotation CatalogueID = IO06
+
+	/// Show Price for the five highest-scoring qualifying markets only.
+	measure 'Opportunity Price' =
+			IF ( NOT ISBLANK ( [Shortlist Position] ), [Screening Price GBP] )
+		formatString: £#,0
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 5956961d-401d-5472-a169-b5ca0fd888ec
+
+		annotation CatalogueID = IO07
+
+	/// Show Growth for the five highest-scoring qualifying markets only.
+	measure 'Opportunity Growth' =
+			IF ( NOT ISBLANK ( [Shortlist Position] ), CALCULATE ( [Factor Value], REMOVEFILTERS ( Factor ), Factor[Component] = "Momentum" ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 89f72ae9-cec8-5664-b920-79b98d29ec8a
+
+		annotation CatalogueID = IO08
+
+	/// Show Sales for the five highest-scoring qualifying markets only.
+	measure 'Opportunity Sales' =
+			IF ( NOT ISBLANK ( [Shortlist Position] ), IF ( [Thin Market Flag], "Low", FORMAT ( SELECTEDVALUE ( FactDataQuality[Trailing 12 month sales] ), "#,0" ) ) )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: f497df9f-89c4-5ba0-8952-cffd84d0cb75
+
+		annotation CatalogueID = IO09
+
+	/// Emphasise low transaction volumes with text and colour.
+	measure 'Opportunity Ink' =
+			IF ( [Opportunity Sales] = "Low", "#A34E24", "#123F39" )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: b289be2a-0c87-5070-9bee-efe1c798a1df
+
+		annotation CatalogueID = IO10
+
+	/// Find the selected market among the current five or use the leader. Reuse the exact peer ordering key.
+	measure 'Opportunity Focus' =
+			VAR _Mode = SELECTEDVALUE ( 'Market Sensitivity'[Thin markets], "Include" )
+			VAR _Code = SELECTEDVALUE ( DimGeography[Area code] )
+			VAR _AllCodes = CALCULATETABLE ( VALUES ( DimGeography[Area code] ), REMOVEFILTERS ( DimGeography ) )
+			VAR _Universe = FILTER ( ALL ( 'Peer Percentiles' ), 'Peer Percentiles'[Mode] = _Mode )
+			VAR _Visible = FILTER ( _Universe, 'Peer Percentiles'[Code] IN _AllCodes )
+			VAR _Full = COUNTROWS ( _Visible ) = COUNTROWS ( _Universe )
+			VAR _Limit = [Purchase Budget GBP]
+			VAR _Restricted = ISFILTERED ( 'Purchase Budget' )
+			VAR _Locations = VALUES ( 'Candidate Location'[Code] )
+			VAR _Total = [Active Weight %]
+			VAR _Candidates =
+			    FILTER (
+			        _Visible,
+			        'Peer Percentiles'[Code] IN _Locations &&
+			        ( NOT _Restricted || ( _Limit > 0 && 'Peer Percentiles'[Price] <= _Limit ) )
+			    )
+			VAR _W0 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Growth" )
+			VAR _W1 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Affordability" )
+			VAR _W2 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Activity" )
+			VAR _W3 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Stability" )
+			VAR _W4 = CALCULATE ( [Factor Weight %], REMOVEFILTERS ( Factor ), Factor[Component] = "Momentum" )
+			VAR _N = COUNTROWS ( _Visible )
+			VAR _Scores =
+			    ADDCOLUMNS (
+			        _Candidates,
+			        "@Score",
+			            IF (
+			                _Full,
+			                // Twice the midrank times whole weight points is an exact ordering key.
+			                ROUND ( 'Peer Percentiles'[Growth] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W0 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Affordability] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W1 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Activity] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W2 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Stability] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W3 * 100, 0 ) +
+			                ROUND ( 'Peer Percentiles'[Momentum] * ( _N - 1 ) / 50, 0 ) * ROUND ( _W4 * 100, 0 ),
+			                VAR _Other = 'Peer Percentiles'[Code]
+			                VAR _Scoped = CALCULATE (
+			                    [Screening Score], REMOVEFILTERS ( 'Peer Percentiles' ),
+			                    REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Other
+			                )
+			                RETURN ROUND ( _Scoped * ( _N - 1 ) * _Total * 2, 0 )
+			            )
+			    )
+			VAR _Top = TOPN ( 5, _Scores, [@Score], DESC, 'Peer Percentiles'[Code], ASC )
+			VAR _First = TOPN ( 1, _Top, [@Score], DESC, 'Peer Percentiles'[Code], ASC )
+			RETURN IF ( _Total > 0 && _N > 1,
+			    COALESCE ( MAXX ( FILTER ( _Top, 'Peer Percentiles'[Code] = _Code ), 'Peer Percentiles'[Code] ),
+			        MAXX ( _First, 'Peer Percentiles'[Code] ) ) )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 0df8cf60-555b-5345-ac02-6e2b71bf0bc0
+
+		annotation CatalogueID = IO11
+
+	/// Display the focus area without applying the location filter to the peer set.
+	measure 'Opportunity Name' =
+			VAR _Code = [Opportunity Focus]
+			RETURN IF ( NOT ISBLANK ( _Code ), CALCULATE ( SELECTEDVALUE ( DimGeography[Area] ),
+			    REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Code ) )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 7047eead-f7b0-539f-8bcb-fe3a00537630
+
+		annotation CatalogueID = IO12
+
+	/// Selected or leading market Score Contribution for the current factor.
+	measure 'Opportunity Points' =
+			VAR _Code = [Opportunity Focus]
+			RETURN IF ( NOT ISBLANK ( _Code ), CALCULATE ( [Score Contribution], REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Code ) )
+		formatString: 0.00
+		displayFolder: 17 Investment Opportunities
+		lineageTag: f17e9fc2-fa55-5b46-a570-1a86ba3e230a
+
+		annotation CatalogueID = IO13
+
+	/// Selected or leading market Factor Percentile for the current factor.
+	measure 'Opportunity Percentile' =
+			VAR _Code = [Opportunity Focus]
+			RETURN IF ( NOT ISBLANK ( _Code ), CALCULATE ( [Factor Percentile], REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Code ) )
+		formatString: 0.0
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 10dea1ab-3304-572d-a76b-423aca77eaf4
+
+		annotation CatalogueID = IO14
+
+	/// Effective share after normalising the five weights.
+	measure 'Opportunity Share' =
+			DIVIDE ( [Factor Weight %], [Active Weight %] )
+		formatString: 0.0%
+		displayFolder: 17 Investment Opportunities
+		lineageTag: e4e14e9a-2467-5e93-ad64-06e039dd6a50
+
+		annotation CatalogueID = IO15
+
+	/// Show the current market and its full precision total rounded for display.
+	measure 'Opportunity Title' =
+			VAR _Code = [Opportunity Focus]
+			VAR _Score = CALCULATE ( [Screening Score], REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Code )
+			RETURN IF ( ISBLANK ( _Code ), "Score breakdown", [Opportunity Name] & "   /   " & FORMAT ( _Score, "0.00" ) & " points" )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: bc42c4c6-624d-5d5f-929f-a7f1c598e097
+
+		annotation CatalogueID = IO16
+
+	/// Show the common date, pay year and remaining candidate count.
+	measure 'Opportunity Caption' =
+			VAR _Year = CALCULATE ( SELECTEDVALUE ( FactDataQuality[Pay year] ), FILTER ( ALL ( DimGeography ), DimGeography[Screening area] ) )
+			VAR _N = [Candidate Count]
+			RETURN FORMAT ( [Screening Period], "mmm yyyy" ) & " prices and sales   /   " & FORMAT ( _Year, "0" ) & " pay   /   " &
+			    FORMAT ( _N, "0" ) & IF ( _N = 1, " match", " matches" )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: ad107986-7d0b-5a70-8ec3-d35f38a658c0
+
+		annotation CatalogueID = IO17
+
+	/// Identify the strategy and distinguish custom inputs from normalised shares.
+	measure 'Opportunity Basis' =
+			VAR _Total = [Active Weight %]
+			RETURN IF ( [Selected Strategy] = "Custom" && NOT ( _Total > 0 ), "Custom   /   No positive weights", IF ( [Selected Strategy] = "Custom", "Custom   /   " & FORMAT ( _Total * 100, "0" ) & " input points scaled to 100%",
+			    [Selected Strategy] & "   /   Select a market to inspect its score" ) )
+		displayFolder: 17 Investment Opportunities
+		lineageTag: 118df0f8-c721-5e81-bdc0-6a7f4c5f8e24
+
+		annotation CatalogueID = IO18
+
+	/// Explain no matches or name the two largest contributions, including a warning for low sales.
+	measure 'Opportunity Reading' =
+			VAR _Code = [Opportunity Focus]
+			VAR _Parts = ADDCOLUMNS ( ALL ( Factor ), "@Points", CALCULATE ( [Score Contribution], REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Code ) )
+			VAR _Top = TOPN ( 2, _Parts, [@Points], DESC, Factor[Component], ASC )
+			VAR _Thin = CALCULATE ( [Thin Market Flag], REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Code )
+			VAR _Low = CALCULATE ( SELECTEDVALUE ( FactDataQuality[Trailing 12 month sales] ), REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Code )
+			VAR _Market = SELECTEDVALUE ( 'Candidate Location'[Code] )
+			VAR _Missing = CALCULATE ( SELECTEDVALUE ( FactDataQuality[Missing pay] ), REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Market )
+			VAR _Excluded = CALCULATE ( [Thin Market Flag], REMOVEFILTERS ( DimGeography ), DimGeography[Area code] = _Market )
+			RETURN SWITCH ( TRUE (),
+			    NOT ( [Active Weight %] > 0 ), "Choose at least one positive custom weight to calculate a score.",
+			    ISBLANK ( _Code ) && _Missing, "This market has no matched pay estimate. Clear the market filter to see eligible areas.",
+			    ISBLANK ( _Code ) && _Excluded && SELECTEDVALUE ( 'Market Sensitivity'[Thin markets] ) = "Exclude", "This market has fewer than 500 sales. Include low-volume markets or choose another area.",
+			    ISBLANK ( _Code ), [Screening Guidance],
+			    _Thin, [Opportunity Name] & " recorded only " & FORMAT ( _Low, "#,0" ) & " sales in 12 months. Check the effect of excluding low-volume markets.",
+			    COUNTROWS ( FILTER ( _Parts, [@Points] > 0 ) ) = 1, [Opportunity Name] & "   /   " & MAXX ( FILTER ( _Parts, [@Points] > 0 ), Factor[Component] ) & " accounts for the entire score.",
+			    [Opportunity Name] & "   /   " & CONCATENATEX ( _Top, Factor[Component], " and ", [@Points], DESC, Factor[Component], ASC ) &
+			        " contributed " & FORMAT ( SUMX ( _Top, [@Points] ), "0.00" ) & " points combined."
+			)
+		displayFolder: 17 Investment Opportunities
+		lineageTag: be50544f-fb57-5edd-bb26-1728dc305112
+
+		annotation CatalogueID = IO19
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

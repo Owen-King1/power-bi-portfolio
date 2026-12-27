@@ -1,6 +1,6 @@
 # Affordability & Economics
 
-**Phase 9.5 ready for review**
+**Phase 9.5 approved**
 
 Open [UKProperty.pbip](project/UKProperty.pbip), refresh if prompted and select Affordability & Economics. In Desktop edit mode Ctrl-click Affordability on the left menu.
 
