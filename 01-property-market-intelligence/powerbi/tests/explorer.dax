@@ -1,0 +1,83 @@
+-- Run against the reviewed snapshot. Each check sets one KPI just like the Explorer slicer.
+EVALUATE
+VAR _Aug = TREATAS ( { DATE ( 2026, 8, 1 ) }, DimDate[Month start] )
+VAR _Oct = TREATAS ( { DATE ( 2026, 10, 1 ) }, DimDate[Month start] )
+VAR _Local = TREATAS ( { "E06000001" }, DimGeography[Area code] )
+VAR _Leeds = TREATAS ( { "Leeds" }, DimGeography[Area] )
+VAR _Pair = TREATAS ( { "Detached", "Flats and maisonettes" }, DimPropertyType[Property type] )
+VAR _Flat = TREATAS ( { "Flats and maisonettes" }, DimPropertyType[Property type] )
+VAR _Winner = TREATAS ( { "S12000014" }, DimGeography[Area code] )
+RETURN UNION (
+    ROW ( "Case", "Price", "Pass", CALCULATE (
+        [Explorer Row] == 140517 && CONTAINSSTRING ( [Explorer Period], "Oct 2026" ),
+        'Explorer Metric'[KPI] = "Average Price GBP", _Local, _Oct ) ),
+    ROW ( "Case", "Index", "Pass", CALCULATE (
+        ABS ( [Explorer Row] - 108.30 ) < 1E-6 && [Explorer Status] == "Available",
+        'Explorer Metric'[KPI] = "House Price Index", _Leeds, _Oct ) ),
+    ROW ( "Case", "Annual", "Pass", CALCULATE (
+        [Explorer Row] == [Month Rate] && NOT ISBLANK ( [Month Rate] ),
+        'Explorer Metric'[KPI] = "Annual Growth %", _Leeds, _Oct ) ),
+    ROW ( "Case", "Annualised", "Pass", CALCULATE (
+        ABS ( [Explorer Row] - 0.02852276533612 ) < 1E-9,
+        'Explorer Metric'[KPI] = "Five Year CAGR %", _Aug ) ),
+    ROW ( "Case", "Benchmark", "Pass", CALCULATE (
+        ABS ( [Explorer Row] - [Month Gap] ) < 1E-8 && NOT ISBLANK ( [Explorer Row] ),
+        'Explorer Metric'[KPI] = "UK Performance Gap pp", _Leeds, _Aug ) ),
+    ROW ( "Case", "Sales", "Pass", CALCULATE (
+        [Explorer Row] == 1284 && CONTAINSSTRING ( [Explorer Period], "Aug 2026" ),
+        'Explorer Metric'[KPI] = "Sales 12M", _Local, _Aug ) ),
+    ROW ( "Case", "Sales change", "Pass", CALCULATE (
+        ABS ( [Explorer Row] - ( 847557 / 961193 - 1 ) ) < 1E-9,
+        'Explorer Metric'[KPI] = "Sales Change %", _Aug ) ),
+    ROW ( "Case", "Pay vintage", "Pass", CALCULATE (
+        ABS ( [Explorer Selection] - 4.01047942 ) < 1E-7 && ISBLANK ( [Explorer Row] ),
+        'Explorer Metric'[KPI] = "Price to Earnings Proxy", _Local, _Aug ) ),
+    ROW ( "Case", "December only", "Pass", CALCULATE (
+        ABS ( [Explorer Row] - 4.01047942 ) < 1E-7,
+        'Explorer Metric'[KPI] = "Price to Earnings Proxy", _Local, DimDate[Month start] = DATE ( 2025, 12, 1 ) ) ),
+    ROW ( "Case", "Real change", "Pass", CALCULATE (
+        ABS ( [Explorer Row] - 0.037513061366 ) < 1E-9,
+        'Explorer Metric'[KPI] = "Real Annual Growth %", _Local, _Aug ) ),
+    ROW ( "Case", "Rent", "Pass", CALCULATE (
+        [Explorer Row] == 558,
+        'Explorer Metric'[KPI] = "Monthly Rent GBP", _Local, _Aug ) ),
+    ROW ( "Case", "Yield", "Pass", CALCULATE (
+        ABS ( [Explorer Row] - 6696 / 139620 ) < 1E-9,
+        'Explorer Metric'[KPI] = "Indicative Gross Yield %", _Local, _Aug ) ),
+    ROW ( "Case", "Balanced score", "Pass", CALCULATE (
+        ABS ( [Explorer Row] - 91.74351585 ) < 1E-7,
+        'Explorer Metric'[KPI] = "Screening Score", _Winner, _Aug, _Pair ) ),
+    ROW ( "Case", "No historical scores", "Pass", CALCULATE (
+        ISBLANK ( [Explorer Selection] ) && [Explorer Status] == "Choose the screening year",
+        'Explorer Metric'[KPI] = "Screening Score", _Winner, DimDate[Year] = 2024 ) ),
+    ROW ( "Case", "No future score", "Pass", CALCULATE (
+        ISBLANK ( [Explorer Row] ),
+        'Explorer Metric'[KPI] = "Screening Score", _Winner, _Oct ) ),
+    ROW ( "Case", "Two types", "Pass", CALCULATE (
+        [Explorer Row] == [Month Price] && NOT ISBLANK ( [Explorer Row] ) && CONTAINSSTRING ( [Explorer Heading], "2 types" ),
+        'Explorer Metric'[KPI] = "Average Price GBP", _Leeds, _Pair, _Aug ) ),
+    ROW ( "Case", "One type", "Pass", CALCULATE (
+        [Explorer Row] == [Month Price] && NOT ISBLANK ( [Explorer Row] ) && CONTAINSSTRING ( [Explorer Heading], "Flats" ),
+        'Explorer Metric'[KPI] = "Average Price GBP", _Leeds, _Flat, _Aug ) ),
+    ROW ( "Case", "Sales independent of types", "Pass", CALCULATE (
+        [Explorer Row] == 1284 && [Explorer Status] == "Available · all types",
+        'Explorer Metric'[KPI] = "Sales 12M", _Local, _Pair, _Aug ) ),
+    ROW ( "Case", "Unreleased sales", "Pass", CALCULATE (
+        ISBLANK ( [Explorer Row] ) && ISBLANK ( [Area Monthly Sales] ),
+        'Explorer Metric'[KPI] = "Sales 12M", _Local, _Oct ) ),
+    ROW ( "Case", "Rent scope", "Pass", CALCULATE (
+        ISBLANK ( [Explorer Selection] ) && CONTAINSSTRING ( [Explorer Status], "all properties" ),
+        'Explorer Metric'[KPI] = "Monthly Rent GBP", _Local, _Flat, _Aug ) ),
+    ROW ( "Case", "Missing pay", "Pass", CALCULATE (
+        ISBLANK ( [Explorer Selection] ) && [Explorer Status] == "Pay missing or suppressed",
+        'Explorer Metric'[KPI] = "Price to Earnings Proxy", DimGeography[Area code] = "E09000001", _Aug ) ),
+    ROW ( "Case", "NI types", "Pass", CALCULATE (
+        ISBLANK ( [Explorer Row] ) && [Explorer Display] == "Unavailable",
+        'Explorer Metric'[KPI] = "House Price Index", DimGeography[Area code] = "N92000002", _Flat, _Aug ) ),
+    ROW ( "Case", "Missing release", "Pass", CALCULATE (
+        ISBLANK ( [Source Release Date] ) && [Explorer Evidence] == "UK HPI",
+        'Explorer Metric'[KPI] = "House Price Index", _Leeds, _Oct ) ),
+    ROW ( "Case", "Historic year", "Pass", CALCULATE (
+        [Explorer Row] > 0 && CONTAINSSTRING ( [Explorer Period], "2000" ),
+        'Explorer Metric'[KPI] = "Average Price GBP", _Leeds, DimDate[Month start] = DATE ( 2000, 12, 1 ) ) )
+)

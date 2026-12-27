@@ -41,11 +41,11 @@ def test_text_search_and_kpi_spacing():
         page = PAGES / read(PAGES / "pages.json")["pageOrder"][idx]
         visuals = [read(f) for f in (page / "visuals").glob("*/visual.json")]
         slicers = [v for v in visuals if v["visual"]["visualType"] == "slicer"]
-        assert len(slicers) == 3
+        assert len(slicers) == (4 if idx == 7 else 3)
         for item in slicers:
             visual = item["visual"]
             column = visual["query"]["queryState"]["Values"]["projections"][0]["field"]["Column"]
-            if column["Property"] in {"Area", "Property type"}:
+            if column["Property"] in {"Area", "Property type", "KPI"}:
                 enabled = visual["objects"]["general"][0]["properties"]["selfFilterEnabled"]
                 assert enabled["expr"]["Literal"]["Value"] == "true"
             assert item["position"]["height"] >= 76

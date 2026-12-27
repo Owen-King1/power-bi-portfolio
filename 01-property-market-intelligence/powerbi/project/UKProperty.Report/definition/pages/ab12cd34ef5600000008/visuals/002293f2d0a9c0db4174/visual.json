@@ -55,7 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Market data",
+                    "value": "Choose your comparison",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -67,7 +67,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "UK House Price Index · Compare official price indices for the same geography, segment and month.",
+                    "value": "Choose one area and a year. Select multiple types for an equal-weight comparison. All types uses the published aggregate.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -79,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Northern Ireland uses quarter-end observations. Volume and price releases can cover different months.",
+                    "value": "The selected KPI follows the metric. Growth compares with a year earlier. Gap subtracts UK growth in percentage points.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -103,7 +103,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Affordability and economics",
+                    "value": "Read the dates",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -115,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "ONS · Annual earnings, consumer prices, private rents and district boundaries. Bank of England · Bank Rate.",
+                    "value": "UK HPI prices and sales can end in different months. Northern Ireland prices are quarterly. Blank cells mean no value.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -127,7 +127,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The price-to-earnings proxy compares twelve monthly prices with median pay for the same calendar year.",
+                    "value": "Rolling sales need 12 months. Sales and the latest balanced GB screening score always cover all property types.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -151,7 +151,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Investment screening",
+                    "value": "Other series",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -163,7 +163,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Five factors compare eligible GB markets. Low sales volume is a warning unless explicitly excluded.",
+                    "value": "ONS earnings use the last complete calendar year. Find that year’s ratio in December. Rent and yield use matched months.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -175,7 +175,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Budget and location narrow the shortlist after ranking. Scores are relative and do not forecast returns.",
+                    "value": "Select all property types for pay, rent or yield. The source appears when the release date is unknown.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -199,7 +199,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Simulator",
+                    "value": "Export the comparison",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "16pt",
@@ -211,7 +211,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Illustrative fixed-rate scenarios assume constant rent and expenses. Taxes, fees and overpayments are excluded.",
+                    "value": "Use More options on the matrix and choose Export data. Record the area, types and metric with your export.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -276,7 +276,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Methods and sources. House prices, publication periods, affordability, screening rules and simulator assumptions. Use Back to report to return.'"
+                  "Value": "'Metric definitions, period alignment, source coverage and export instructions.'"
                 }
               }
             },

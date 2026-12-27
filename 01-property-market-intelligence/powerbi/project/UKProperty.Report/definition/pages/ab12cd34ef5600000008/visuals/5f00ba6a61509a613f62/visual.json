@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "5f00ba6a61509a613f62",
   "position": {
-    "x": 90,
-    "y": 83,
-    "width": 110,
-    "height": 40,
-    "z": 1032,
-    "tabOrder": -1
+    "x": 997,
+    "y": 16,
+    "width": 148,
+    "height": 44,
+    "z": 6272,
+    "tabOrder": 272
   },
   "visual": {
     "visualType": "textbox",
@@ -19,14 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "Filters",
+                    "value": "Reset filters",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "11pt",
                       "color": "#123F39"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               }
             ]
           }
@@ -49,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#E4F0EC'"
                     }
                   }
                 }
@@ -84,7 +85,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter group'"
+                  "Value": "'Reset filters'"
                 }
               }
             },

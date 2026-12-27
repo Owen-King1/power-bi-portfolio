@@ -1,6 +1,6 @@
 # Investment Simulator
 
-**Phase 9.7 ready for review**
+**Phase 9.7 approved**
 
 Open [UKProperty.pbip](project/UKProperty.pbip), refresh if prompted and select Investment Simulator. In Desktop edit mode use Ctrl-click for navigation, Methods & sources and Reset inputs.
 

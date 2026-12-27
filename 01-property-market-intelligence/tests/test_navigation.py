@@ -52,7 +52,7 @@ def test_page_navigation(page):
     books = {key: b for key, b in bookmarks().items()
              if b["explorationState"]["activeSection"] == page}
     reset = set()
-    if page == ORDER[6]:
+    if page in (ORDER[6], ORDER[7]):
         key, = [k for k, b in books.items() if b["options"].get("suppressDisplay")]
         reset.add(key)
         assert not books.pop(key)["options"]["suppressData"]

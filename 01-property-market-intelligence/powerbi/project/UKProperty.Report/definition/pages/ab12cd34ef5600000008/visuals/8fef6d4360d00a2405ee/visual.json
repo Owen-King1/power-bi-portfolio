@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "8fef6d4360d00a2405ee",
   "position": {
-    "x": 1130,
-    "y": 90,
-    "width": 124,
-    "height": 48,
-    "z": 5033,
-    "tabOrder": 229
+    "x": 997,
+    "y": 16,
+    "width": 148,
+    "height": 44,
+    "z": 6274,
+    "tabOrder": 274
   },
   "visual": {
     "visualType": "actionButton",
@@ -221,7 +221,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -271,7 +271,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -315,7 +315,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reset filters. Clear all slicers on this page. Clearing the area shows the UK.'"
+                  "Value": "'Reset to United Kingdom, all years, all property types and House Price Index.'"
                 }
               }
             },
@@ -342,14 +342,21 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'ClearAllSlicers'"
+                  "Value": "'Bookmark'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reset filters. Clear all slicers on this page. Clearing the area shows the UK.'"
+                  "Value": "'Reset to United Kingdom, all years, all property types and House Price Index.'"
+                }
+              }
+            },
+            "bookmark": {
+              "expr": {
+                "Literal": {
+                  "Value": "'df2465f3cc7fcf81f1c9'"
                 }
               }
             }

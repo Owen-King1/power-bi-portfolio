@@ -5,5 +5,56 @@
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
-  "visualInteractions": []
+  "visualInteractions": [
+    {
+      "source": "854500580f1241003099",
+      "target": "170b57d6880b938d126d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "854500580f1241003099",
+      "target": "3fa7eaf399c6b0395121",
+      "type": "NoFilter"
+    },
+    {
+      "source": "854500580f1241003099",
+      "target": "435210e17a6bcfd3624e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "854500580f1241003099",
+      "target": "022499de13355493649b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "854500580f1241003099",
+      "target": "5fa8596bbc2512f4676a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1091166ea05aa171037c",
+      "target": "25bfe689047f3a13949a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1091166ea05aa171037c",
+      "target": "ff630fa0e1b590c8d29e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1091166ea05aa171037c",
+      "target": "9009e426e861c20850ef",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1091166ea05aa171037c",
+      "target": "60068f35854922290686",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1091166ea05aa171037c",
+      "target": "d1ef4276440d197d4cf1",
+      "type": "NoFilter"
+    }
+  ]
 }

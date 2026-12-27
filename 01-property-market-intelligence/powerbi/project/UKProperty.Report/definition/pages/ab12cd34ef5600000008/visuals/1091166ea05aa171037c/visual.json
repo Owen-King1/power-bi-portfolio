@@ -3,10 +3,10 @@
   "name": "1091166ea05aa171037c",
   "position": {
     "x": 90,
-    "y": 168,
+    "y": 258,
     "width": 1164,
-    "height": 433,
-    "z": 5006,
+    "height": 343,
+    "z": 6179,
     "tabOrder": 179
   },
   "visual": {
@@ -34,6 +34,21 @@
         },
         "Values": {
           "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Explorer Row"
+                }
+              },
+              "queryRef": "Report Measures.Explorer Row",
+              "nativeQueryRef": "Selected KPI",
+              "displayName": "Selected KPI"
+            },
             {
               "field": {
                 "Measure": {
@@ -152,7 +167,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "4D"
                 }
               }
             },
@@ -194,7 +209,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             }
@@ -207,7 +222,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -322,7 +337,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             }
@@ -338,7 +353,21 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "132D"
+                  "Value": "123D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Report Measures.Explorer Row"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "147D"
                 }
               }
             }
@@ -352,7 +381,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "172D"
+                  "Value": "144D"
                 }
               }
             }
@@ -366,7 +395,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "137D"
+                  "Value": "116D"
                 }
               }
             }
@@ -380,7 +409,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "142D"
+                  "Value": "123D"
                 }
               }
             }
@@ -394,7 +423,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "137D"
+                  "Value": "124D"
                 }
               }
             }
@@ -422,7 +451,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "280D"
+                  "Value": "225D"
                 }
               }
             }
@@ -468,7 +497,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -481,7 +510,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly prices, annual local and UK growth, gap in percentage points, sales and coverage. Read the coverage column for missing data.'"
+                  "Value": "'Monthly rows newest first. Selected KPI follows the metric. Price and annual growth use the chosen types. The gap is local less UK growth in percentage points. Sales cover all types. Coverage describes price and sales.'"
                 }
               }
             },
@@ -507,8 +536,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Monthly observations'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Explorer Heading"
                 }
               }
             },

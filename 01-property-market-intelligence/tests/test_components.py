@@ -39,7 +39,7 @@ def test_component_interactions():
     for page in [ORDER[0], ORDER[7]]:
         items = visuals(page)
         filters = {v["name"] for v in items if v["visual"]["visualType"] == "slicer"}
-        assert len(filters) == 3
+        assert len(filters) == (4 if page == ORDER[7] else 3)
         for hidden in [True, False]:
             view = [v for v in items if bool(v.get("isHidden")) == hidden]
             types = [v["visual"]["visualType"] for v in view]

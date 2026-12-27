@@ -3675,6 +3675,128 @@ table 'Report Measures'
 
 		annotation CatalogueID = IS08
 
+	/// Use the selected metric and its own reporting period. Area sales are always all types. The score is confined to the common snapshot.
+	measure 'Explorer Selection' =
+			VAR _K = SELECTEDVALUE ( 'Explorer Metric'[KPI] )
+			RETURN SWITCH ( TRUE (),
+			    _K = "Screening Score", IF ( [Screening Period] IN VALUES ( DimDate[Month start] ),
+			        CALCULATE ( [Explorer Value], REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimPropertyType ) ) ),
+			    _K IN { "Sales 12M", "Sales Change %" }, CALCULATE ( [Explorer Value], REMOVEFILTERS ( DimPropertyType ) ),
+			    [Explorer Value] )
+		displayFolder: 19 Market Explorer
+		lineageTag: 5d926cdc-bf8f-5753-88c6-747f153c061d
+
+		annotation CatalogueID = ME01
+
+	/// Numeric export column. Annual pay is shown once in December. The screening score appears only in the common month.
+	measure 'Explorer Row' =
+			VAR _K = SELECTEDVALUE ( 'Explorer Metric'[KPI] )
+			VAR _At = SELECTEDVALUE ( DimDate[Month start] )
+			RETURN IF ( SELECTEDVALUE ( DimDate[In reporting window] ) && NOT ISBLANK ( _At ),
+			    SWITCH ( TRUE (),
+			        _K = "Price to Earnings Proxy", IF ( MONTH ( _At ) = 12 && YEAR ( _At ) = [Pay Year], [Explorer Selection] ),
+			        [Explorer Selection] ) )
+		displayFolder: 19 Market Explorer
+		lineageTag: ac09316c-12d4-56a9-b1fd-b4256fa406b5
+
+		formatStringDefinition =
+				SWITCH (
+				    SELECTEDVALUE ( 'Explorer Metric'[KPI] ),
+				    "Average Price GBP", "£#,0.00",
+				    "House Price Index", "0.00",
+				    "Annual Growth %", "0.0%",
+				    "Five Year CAGR %", "0.0%",
+				    "UK Performance Gap pp", "+0.0"" pp"";-0.0"" pp"";0.0"" pp""",
+				    "Sales 12M", "#,0",
+				    "Sales Change %", "0.0%",
+				    "Price to Earnings Proxy", "0.00""×""",
+				    "Real Annual Growth %", "0.0%",
+				    "Monthly Rent GBP", "£#,0.00",
+				    "Indicative Gross Yield %", "0.0%",
+				    "Screening Score", "0.00"
+				)
+
+		annotation CatalogueID = ME02
+
+	/// Format the summary with the same units as the numeric matrix.
+	measure 'Explorer Display' =
+			VAR _Value = [Explorer Selection]
+			VAR _Fmt = SWITCH (
+			    SELECTEDVALUE ( 'Explorer Metric'[KPI] ),
+			    "Average Price GBP", "£#,0.00",
+			    "House Price Index", "0.00",
+			    "Annual Growth %", "0.0%",
+			    "Five Year CAGR %", "0.0%",
+			    "UK Performance Gap pp", "+0.0"" pp"";-0.0"" pp"";0.0"" pp""",
+			    "Sales 12M", "#,0",
+			    "Sales Change %", "0.0%",
+			    "Price to Earnings Proxy", "0.00""×""",
+			    "Real Annual Growth %", "0.0%",
+			    "Monthly Rent GBP", "£#,0.00",
+			    "Indicative Gross Yield %", "0.0%",
+			    "Screening Score", "0.00"
+			)
+			RETURN IF ( ISBLANK ( _Value ), "Unavailable", FORMAT ( _Value, _Fmt ) )
+		displayFolder: 19 Market Explorer
+		lineageTag: e9486265-abbd-5082-a50b-8fe2ad04efa7
+
+		annotation CatalogueID = ME03
+
+	/// Use the true observation date, including a prior pay year or the common score snapshot.
+	measure 'Explorer Period' =
+			VAR _K = SELECTEDVALUE ( 'Explorer Metric'[KPI] )
+			RETURN COALESCE ( SWITCH ( TRUE (),
+			    _K IN { "Sales 12M", "Sales Change %" }, CALCULATE ( [Observation Label], REMOVEFILTERS ( DimPropertyType ) ),
+			    _K = "Screening Score", CALCULATE ( [Observation Label], REMOVEFILTERS ( DimDate ) ),
+			    _K IN { "Monthly Rent GBP", "Indicative Gross Yield %", "Price to Earnings Proxy" } && [Segment Context] <> "All", BLANK (),
+			    [Observation Label] ), "No matching period" )
+		displayFolder: 19 Market Explorer
+		lineageTag: bcd11bf9-2bb2-50e4-90ac-3a23b6a8a7e3
+
+		annotation CatalogueID = ME04
+
+	/// Describe restrictions on the selected metric without reporting missing values as zeros.
+	measure 'Explorer Status' =
+			VAR _K = SELECTEDVALUE ( 'Explorer Metric'[KPI] )
+			VAR _Sales = _K IN { "Sales 12M", "Sales Change %" }
+			RETURN SWITCH ( TRUE (),
+			    _K = "Screening Score" && NOT ( [Screening Period] IN VALUES ( DimDate[Month start] ) ), "Choose the screening year",
+			    _K = "Screening Score" && NOT ISBLANK ( [Explorer Selection] ), "Balanced · all types",
+			    _K = "Screening Score", COALESCE ( [Screening Exclusion], "Choose a GB district" ),
+			    _Sales && NOT ISBLANK ( [Explorer Selection] ), "Available · all types",
+			    _Sales, CALCULATE ( [Data Availability], REMOVEFILTERS ( DimPropertyType ) ),
+			    _K = "Price to Earnings Proxy" && NOT ISBLANK ( [Explorer Selection] ), "Annual · see December",
+			    [Data Availability] )
+		displayFolder: 19 Market Explorer
+		lineageTag: 84cbeb7c-f2c6-5db4-96d2-30baac04b5ef
+
+		annotation CatalogueID = ME05
+
+	/// Name the dynamic numeric column, area and active price segment. Preserve equal weighting for multiple selections.
+	measure 'Explorer Heading' =
+			VAR _Area = LOOKUPVALUE ( DimGeography[Area], DimGeography[Area code], [Area Context] )
+			RETURN SELECTEDVALUE ( 'Explorer Metric'[KPI] ) & "   /   " & _Area & "   /   " & [Type Label]
+		displayFolder: 19 Market Explorer
+		lineageTag: edfe3f3a-effb-56ea-a7ee-2cef68cb8d67
+
+		annotation CatalogueID = ME06
+
+	/// Show the verified release date when supplied, otherwise identify the source series.
+	measure 'Explorer Evidence' =
+			VAR _Release = [Source Release Date]
+			VAR _K = SELECTEDVALUE ( 'Explorer Metric'[KPI] )
+			VAR _Source = SWITCH ( TRUE (),
+			    _K = "Monthly Rent GBP", "ONS rents",
+			    _K IN { "Price to Earnings Proxy", "Screening Score" }, "HPI + ONS pay",
+			    _K = "Real Annual Growth %", "HPI + ONS CPI",
+			    _K = "Indicative Gross Yield %", "HPI + ONS rents",
+			    "UK HPI" )
+			RETURN IF ( ISBLANK ( _Release ), _Source, FORMAT ( _Release, "dd MMM yyyy" ) )
+		displayFolder: 19 Market Explorer
+		lineageTag: edad6b90-7130-5b47-bfd3-7ffcbd727637
+
+		annotation CatalogueID = ME07
+
 	/// Hidden single-row placeholder for the disconnected measure table.
 	column Placeholder
 		dataType: int64

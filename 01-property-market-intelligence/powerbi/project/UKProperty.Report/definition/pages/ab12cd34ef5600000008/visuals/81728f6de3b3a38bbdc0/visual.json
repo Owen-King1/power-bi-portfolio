@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source series varies by metric   /   See Methods & sources",
+                    "value": "UK HPI and ONS   /   Sales cover all types. Coverage describes monthly prices and sales.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -84,7 +84,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source series varies by metric   /   See Methods & sources'"
+                  "Value": "'UK HPI and ONS   /   Sales cover all types. Coverage describes monthly prices and sales.'"
                 }
               }
             },

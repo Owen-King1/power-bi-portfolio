@@ -49,7 +49,16 @@
       "4f60f2b1be6075b4afd0",
       "d725449174b466fc193d",
       "2228ff0aa04e9d40fee3",
-      "25b7d9452800d4938a73"
+      "25b7d9452800d4938a73",
+      "3d3591dea0fb16ed8ec8",
+      "170b57d6880b938d126d",
+      "3fa7eaf399c6b0395121",
+      "435210e17a6bcfd3624e",
+      "022499de13355493649b",
+      "25bfe689047f3a13949a",
+      "ff630fa0e1b590c8d29e",
+      "9009e426e861c20850ef",
+      "60068f35854922290686"
     ]
   },
   "explorationState": {
@@ -334,6 +343,63 @@
           "25b7d9452800d4938a73": {
             "singleVisual": {
               "visualType": "slicer"
+            }
+          },
+          "3d3591dea0fb16ed8ec8": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "170b57d6880b938d126d": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "3fa7eaf399c6b0395121": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "435210e17a6bcfd3624e": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "022499de13355493649b": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "25bfe689047f3a13949a": {
+            "singleVisual": {
+              "visualType": "card"
+            }
+          },
+          "ff630fa0e1b590c8d29e": {
+            "singleVisual": {
+              "visualType": "card"
+            }
+          },
+          "9009e426e861c20850ef": {
+            "singleVisual": {
+              "visualType": "card"
+            }
+          },
+          "60068f35854922290686": {
+            "singleVisual": {
+              "visualType": "card"
             }
           }
         }
