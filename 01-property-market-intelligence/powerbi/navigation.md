@@ -1,6 +1,8 @@
 # Navigation and page templates
 
-**Phase 8 approved** · [Executive Overview approved](overview.md) · [Market Trends approved](trends.md) · [Geographic Intelligence approved](geography.md) · [Phase 9.4 Property Type Analysis approved](property-types.md) · [Phase 9.5 Affordability & Economics approved](affordability.md) · [Phase 9.6 Investment Opportunities approved](opportunities.md) · [Phase 9.7 Investment Simulator approved](simulator.md) · [Phase 9.8 Market Explorer ready for review](explorer.md) · [Reusable components](components.md) · [Accessibility and design standards](accessibility.md)
+**Phase 9 approved** · [Report-wide QA review](qa.md)
+
+**Phase 8 approved** · [Executive Overview approved](overview.md) · [Market Trends approved](trends.md) · [Geographic Intelligence approved](geography.md) · [Phase 9.4 Property Type Analysis approved](property-types.md) · [Phase 9.5 Affordability & Economics approved](affordability.md) · [Phase 9.6 Investment Opportunities approved](opportunities.md) · [Phase 9.7 Investment Simulator approved](simulator.md) · [Phase 9.8 Market Explorer approved](explorer.md) · [Reusable components](components.md) · [Accessibility and design standards](accessibility.md)
 
 Open [UKProperty.pbip](project/UKProperty.pbip). In Desktop edit mode, Ctrl-click the left menu buttons to follow their actions. Alternatively select the button and press Ctrl+Enter. The link text and icons are part of the embedded menu artwork. Native Power BI buttons above the artwork provide the destinations and accessible names.
 
@@ -15,7 +17,7 @@ The controls use display bookmarks with data capture disabled. Overview and Tren
 
 ## Template structure
 
-Each 1280 × 720 page retains its original identifier. The report uses the [Pine & Copper theme](../../brand/theme.md). The page title, question, KPI spaces, chart headings, commentary and sources are editable text boxes. The approved wireframes below illustrate the intended finished pages. Executive Overview is approved. Market Trends is approved. Geographic Intelligence is approved. Property Type Analysis is approved. Affordability & Economics is approved. Investment Opportunities is approved. Investment Simulator is approved. Market Explorer is ready for review. The figures shown in the wireframes are design examples.
+Each 1280 × 720 page retains its original identifier. The report uses the [Pine & Copper theme](../../brand/theme.md). The page title, question, KPI spaces, chart headings, commentary and sources are editable text boxes. The approved wireframes below illustrate the intended finished pages. Executive Overview is approved. Market Trends is approved. Geographic Intelligence is approved. Property Type Analysis is approved. Affordability & Economics is approved. Investment Opportunities is approved. Investment Simulator is approved. Market Explorer and Phase 9 overall are approved. The figures shown in the wireframes are design examples.
 
 ![Approved eight-page wireframes](wireframes.png)
 

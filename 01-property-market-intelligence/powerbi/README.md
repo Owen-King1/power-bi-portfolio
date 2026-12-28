@@ -6,13 +6,15 @@
 
 Keep the complete [project folder](project/) together. Open **UKProperty.pbip** in Power BI Desktop. For a new checkout, use a short local path to leave room for nested visual files. The entry file points to UKProperty.Report, which uses a relative path to UKProperty.SemanticModel. No Python installation is needed to open the report.
 
-**Phase 8 approved** · [Executive Overview approved](overview.md) · [Market Trends approved](trends.md) · [Geographic Intelligence approved](geography.md) · [Phase 9.4 Property Type Analysis approved](property-types.md) · [Phase 9.5 Affordability & Economics approved](affordability.md) · [Phase 9.6 Investment Opportunities approved](opportunities.md) · [Phase 9.7 Investment Simulator approved](simulator.md) · [Phase 9.8 Market Explorer ready for review](explorer.md) · [Reusable components](components.md) · [Accessibility and design standards](accessibility.md) · [Review the navigation, page templates and approved wireframes](navigation.md).
+**Phase 9 approved** · [Report-wide QA review](qa.md)
+
+**Phase 8 approved** · [Executive Overview approved](overview.md) · [Market Trends approved](trends.md) · [Geographic Intelligence approved](geography.md) · [Phase 9.4 Property Type Analysis approved](property-types.md) · [Phase 9.5 Affordability & Economics approved](affordability.md) · [Phase 9.6 Investment Opportunities approved](opportunities.md) · [Phase 9.7 Investment Simulator approved](simulator.md) · [Phase 9.8 Market Explorer approved](explorer.md) · [Reusable components](components.md) · [Accessibility and design standards](accessibility.md) · [Review the navigation, page templates and approved wireframes](navigation.md).
 
 **Phase 8.3 approved** · The [Whitfell Analytics theme](../../brand/theme.md) is embedded in this report. Phase 8.2 approved Pine & Copper with Georgia and Segoe UI.
 
 **Phase 7 approved** · The original 87 measures were approved. Phase 9.2 retired T13. See the [integrated review](dax/review.md), [development standards](dax/) and [measure catalogue](dax/measures.csv).
 
-Phase 6.10 and phase 6 overall are approved. Six [dimension tables](dimensions.md) and 13 [fact tables](facts.md) are configured for Import. The opening page is Executive Overview. All eight pages have navigation and layout templates. Reopen the project after pulling model changes and refresh in Desktop to populate the local cache. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
+Phase 6.10 and phase 6 overall are approved. Six [dimension tables](dimensions.md) and 12 [fact tables](facts.md) are configured for Import. The opening page is Executive Overview. All eight report pages are implemented. Reopen the project after pulling model changes and refresh in Desktop to populate the local cache. The GitHub refresh workflow is operational. Desktop and service refresh have separate setup steps.
 
 [Final model validation](validation.md) covers the refreshed Desktop model, source reconciliation and coverage exceptions. [Semantic model optimisation](optimisation.md) reduced measured column storage by 20.2% in the review snapshot. [Review the star schema](relationships.md) and its four Model view layouts. The [17 GitHub staging queries](staging.md) feed [12 transformation queries](transformations.md). Both groups have model loading disabled.
 
@@ -32,7 +34,7 @@ For a reproducible check, set pGitHubRef to `7bc7a0d0bd313e6141d3ae465ca00bb4d2e
 
 The generated path ends with a slash. For example, appending `processed/inflation.csv` selects the CPI file. The [reader functions](functions.md) use the literal host `https://raw.githubusercontent.com` with the RelativePath option. Keep the host fixed so queries share a single source. The date parameter is independent of the URL. Apply it only after retaining necessary history for growth and rate calculations.
 
-**Verification** · Desktop evaluated the default relative path. An independent anonymous HTTP check matched the CPI file to the published SHA-256 manifest on main and the pinned revision. The [five source functions](functions.md) passed 18 checks in the Power Query engine. All six dimension and 13 fact queries passed the Power Query SDK audit. Nine DAX filter checks passed in a refreshed Desktop review copy. Service refresh remains unconfigured.
+**Verification** · Desktop evaluated the default relative path. An independent anonymous HTTP check matched the CPI file to the published SHA-256 manifest on main and the pinned revision. The [five source functions](functions.md) passed 18 checks in the Power Query engine. At Phase 6, all six dimension and 13 original fact queries passed the Power Query SDK audit. Nine DAX filter checks passed in a refreshed Desktop review copy. Service refresh remains unconfigured.
 
 ## Page plan
 

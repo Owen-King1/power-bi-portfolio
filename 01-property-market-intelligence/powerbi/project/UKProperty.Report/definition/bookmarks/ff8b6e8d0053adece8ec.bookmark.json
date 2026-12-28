@@ -59,7 +59,8 @@
       "bd02a4d3cf69cf89564c",
       "1b26e665d1bb81306c4e",
       "713307c57b9b35ef83f1",
-      "8715708525f7e7f8bdec"
+      "8715708525f7e7f8bdec",
+      "2d8ccd40cac0fd508bfa"
     ]
   },
   "explorationState": {
@@ -409,6 +410,14 @@
           "8715708525f7e7f8bdec": {
             "singleVisual": {
               "visualType": "slicer"
+            }
+          },
+          "2d8ccd40cac0fd508bfa": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
             }
           }
         }

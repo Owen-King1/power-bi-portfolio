@@ -1,6 +1,6 @@
 # Market Explorer
 
-**Phase 9.8 ready for review**
+**Phase 9.8 approved**
 
 Open [UKProperty.pbip](project/UKProperty.pbip), refresh if prompted and select Market Explorer. The page opens on Leeds. In Desktop edit mode, Ctrl-click **Reset filters** for the United Kingdom, all years, all types and House Price Index. The sidebar and Methods & sources keep the current selections. Other pages have independent filters.
 

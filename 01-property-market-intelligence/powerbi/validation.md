@@ -4,6 +4,8 @@
 
 [Reviewed source revision](https://github.com/Owen-King1/power-bi-portfolio/tree/0db84cbd5af76f3bef34e04d78180ff9d5e73497/01-property-market-intelligence/data) · [Reconciliation query](tests/reconciliation.dax) · [Relationship tests](tests/relationships.dax) · [Coverage query](tests/coverage.dax)
 
+This historical review predates the removal of the events timeline. See [report-wide QA](qa.md) for current counts.
+
 The refreshed model retained **1,331,125 observations** across 13 fact tables. The six dimensions and 27 relationships passed their structural checks. Price, activity and earnings have different reporting periods. A combined comparison should use the latest period supported by every required input.
 
 ## What the evidence covers

@@ -49,7 +49,8 @@
       "ec86fbbf73a017a31a27",
       "0e0e9ed53d197c6964b6",
       "311281e1a1ab8a553e33",
-      "b1383f90c888b0f1546c"
+      "b1383f90c888b0f1546c",
+      "2e145b966e4cadeea0b0"
     ]
   },
   "explorationState": {
@@ -334,6 +335,14 @@
           "b1383f90c888b0f1546c": {
             "singleVisual": {
               "visualType": "columnChart"
+            }
+          },
+          "2e145b966e4cadeea0b0": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
             }
           }
         }

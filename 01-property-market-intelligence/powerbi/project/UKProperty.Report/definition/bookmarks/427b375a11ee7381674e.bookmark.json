@@ -58,7 +58,8 @@
       "ad16981071a59c50615e",
       "4de78926f677926782ed",
       "19e3ebd9efc65fb7bd3f",
-      "0464b5353bfafc96dd79"
+      "0464b5353bfafc96dd79",
+      "ce23d1d4375d606a053d"
     ]
   },
   "explorationState": {
@@ -475,6 +476,11 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "ce23d1d4375d606a053d": {
+            "singleVisual": {
+              "visualType": "textbox"
             }
           }
         }

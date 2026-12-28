@@ -29,4 +29,4 @@ The [benchmark](tests/optimisation.dax) groups four fact counts by year and coun
 1. Open separate copies of the baseline and current project. Set pGitHubRef to the same data revision in each, for example cbd600a765427b0cb0b341d734958c8cac12302a. Refresh both in Desktop.
 2. Run each [benchmark query](tests/optimisation.dax) individually in DAX query view. Compare row counts before comparing bytes. Warm the grouping query and record five more runs per model.
 3. Run the [relationship tests](tests/relationships.dax). All nine returned True after optimisation. The [dimension audit](tests/dimensions.pq) confirms unique geography keys and codes. The fact audit checks row counts, dates, uniqueness and dimension membership.
-4. Run python powerbi/check_project.py from the property project folder to check descriptions, formats, source projections and all 27 relationships. Desktop caches stay local.
+4. Run python powerbi/check_project.py from the property project folder to check descriptions, formats, source projections and all 26 current relationships. Desktop caches stay local.

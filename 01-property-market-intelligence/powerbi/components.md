@@ -2,7 +2,7 @@
 
 **Phase 8.6 approved** · [Phase 8.7 accessibility and design standards](accessibility.md)
 
-Open [UKProperty.pbip](project/UKProperty.pbip) and refresh if prompted. The two live examples use the same Pine & Copper theme as the six remaining templates. The two extra tabs in Desktop are hidden report tooltip pages.
+Open [UKProperty.pbip](project/UKProperty.pbip) and refresh if prompted. All eight pages use the Pine & Copper theme. Desktop also shows three hidden tooltip pages and one hidden district drill-through page.
 
 ## Review in Desktop
 

@@ -58,7 +58,8 @@
       "25bfe689047f3a13949a",
       "ff630fa0e1b590c8d29e",
       "9009e426e861c20850ef",
-      "60068f35854922290686"
+      "60068f35854922290686",
+      "d89859cccc1e21e0d893"
     ]
   },
   "explorationState": {
@@ -400,6 +401,14 @@
           "60068f35854922290686": {
             "singleVisual": {
               "visualType": "card"
+            }
+          },
+          "d89859cccc1e21e0d893": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
             }
           }
         }
