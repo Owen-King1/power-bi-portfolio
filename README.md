@@ -1,22 +1,23 @@
 # Whitfell Analytics
-## Independent data and automation consulting
 
-I help teams answer business questions and reduce the manual work around them. My work spans data analysis, Microsoft Fabric, Power BI and Power Automate.
+**Independent data and automation consulting**
 
-[Consulting services and identity](brand/) · [Reusable Power BI theme](brand/theme.md)
+I help teams decide where to focus, explain the numbers behind a decision and automate repetitive work. My practice covers Python, Power BI, Microsoft Fabric and Power Automate.
 
-## [01 · UK Property Market Intelligence](01-property-market-intelligence/)
+## [UK Property Market Intelligence](01-property-market-intelligence/portfolio/)
 
-**Which five local markets should a residential investment team investigate next?**
+**Which five markets should a residential investment team investigate next?**
 
-For this illustrative engagement, I built a Python pipeline to collect and validate public UK data, scheduled updates with GitHub Actions and developed a Power BI model with 87 measures. The model shows how a change in investment priorities alters the shortlist. An independent Python calculation checks the rankings.
+For this illustrative engagement, I built an eight-page Power BI report that screens 349 Great Britain districts and compares housing trends across the UK. The choice of strategy matters. In the reviewed snapshot, Falkirk led the balanced shortlist. When the committee put more weight on price growth, East Ayrshire moved to first place.
 
-[Read the business brief and KPI definitions](01-property-market-intelligence/documentation/business-requirements.md) · [Explore the project](01-property-market-intelligence/)
+[**Read the case study**](01-property-market-intelligence/portfolio/) · [**Download the 69-second walkthrough**](https://github.com/Owen-King1/power-bi-portfolio/raw/refs/heads/main/01-property-market-intelligence/portfolio/walkthrough.mp4) · [**Download the Power BI project**](https://github.com/Owen-King1/power-bi-portfolio/raw/refs/heads/main/01-property-market-intelligence/portfolio/UKProperty.zip)
 
-[Power BI project](01-property-market-intelligence/powerbi/) · [Explore the data](01-property-market-intelligence/data/) · [Reproduce the refresh](01-property-market-intelligence/documentation/refresh.md)
+[![Executive Overview showing Leeds prices, UK growth and the five shortlisted markets](01-property-market-intelligence/portfolio/screens/01.png)](01-property-market-intelligence/portfolio/#report-gallery)
 
-[Weekly data refresh and run history](01-property-market-intelligence/documentation/automation.md) · [Latest successful checks](01-property-market-intelligence/data/metadata/refresh_history.csv)
+### How the analysis holds up
 
-**Report design in progress** · [Review the shortlist and simulator](01-property-market-intelligence/powerbi/dax/review.md). Source discovery and [Python environment setup](01-property-market-intelligence/documentation/python-setup.md) are complete. The [UK House Price Index](01-property-market-intelligence/documentation/hpi-collection.md) and [Bank Rate](01-property-market-intelligence/documentation/bank-rate-collection.md) collectors are available on demand.
+- **Data collection** — [Python collectors](01-property-market-intelligence/python/) retrieve public datasets. [GitHub Actions](.github/workflows/refresh-property-data.yml) runs the weekly update.
+- **Modelling** — [Power Query](01-property-market-intelligence/powerbi/functions.md) standardises source files. [DAX measures](01-property-market-intelligence/powerbi/project/UKProperty.SemanticModel/definition/tables/Report%20Measures.tmdl) align reporting periods, calculate rankings and model mortgage payments.
+- **Verification** — [Independent Python calculations](01-property-market-intelligence/powerbi/tests/reconcile_strategy.py) reproduced 2,079 ranking results across three strategies and two sales-volume settings.
 
-[Data sources, coverage checks and screening rules](01-property-market-intelligence/documentation/data-sources.md)
+[Explore the project files](01-property-market-intelligence/) · [Review the QA findings](01-property-market-intelligence/powerbi/qa.md) · [Consulting services](brand/) · [Reusable Power BI theme](brand/theme.md)
